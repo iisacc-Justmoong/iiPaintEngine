@@ -66,18 +66,16 @@ resets guidance, pixel history and unfinished input. Failed create/replace
 preserves the previous session. Core mask factories throw on invalid input;
 session mutation methods return bool and explain failure through `lastError()`.
 
-| Option | Default | Domain and effect |
-|---|---:|---|
-| `sizePixels` | 24 | Diameter [0.01,4096] document pixels |
-| `feather` | 1 | [0,1], radial edge transition fraction |
-| `flow` | 1 | [0,1], per-dab rate; zero is inert |
-| `density` | 1 | [0,1], absolute Add coverage ceiling |
-| `strokeOpacity` | 1 | [0,1], entire stroke's maximum contribution |
-| `pressureAffectsSize` | false | Reuse existing pressure-to-size dynamics |
-| `pressureAffectsOpacity` | false | Reuse per-dab pressure opacity ceiling |
-| `autoMask` | false | Enable fixed start-color guidance |
-| `autoMaskTolerance` | .15 | [0,1], normalized RGB RMS distance threshold |
-| `mode` | Add | Add or Erase; eraser pointer forces Erase for its stroke |
+- Option: `sizePixels`; Default: 24; Domain and effect: Diameter [0.01,4096] document pixels
+- Option: `feather`; Default: 1; Domain and effect: [0,1], radial edge transition fraction
+- Option: `flow`; Default: 1; Domain and effect: [0,1], per-dab rate; zero is inert
+- Option: `density`; Default: 1; Domain and effect: [0,1], absolute Add coverage ceiling
+- Option: `strokeOpacity`; Default: 1; Domain and effect: [0,1], entire stroke's maximum contribution
+- Option: `pressureAffectsSize`; Default: false; Domain and effect: Reuse existing pressure-to-size dynamics
+- Option: `pressureAffectsOpacity`; Default: false; Domain and effect: Reuse per-dab pressure opacity ceiling
+- Option: `autoMask`; Default: false; Domain and effect: Enable fixed start-color guidance
+- Option: `autoMaskTolerance`; Default: .15; Domain and effect: [0,1], normalized RGB RMS distance threshold
+- Option: `mode`; Default: Add; Domain and effect: Add or Erase; eraser pointer forces Erase for its stroke
 
 Invalid enum, nonfinite and out-of-domain options are rejected without replacing
 selected settings. Selecting options during a stroke affects the next stroke;

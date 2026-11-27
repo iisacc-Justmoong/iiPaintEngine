@@ -162,6 +162,7 @@ int checkEventBudgets()
 
     BitmapPaintSession copies(files.io, {.maxDabsPerEvent = 2});
     CHECK(copies.openFile(files.path / "source.png"));
+    const auto beforeCopies = copies.file().pixels().pixels;
     auto scatter = fine;
     scatter.material.scatter.enabled = true;
     scatter.material.scatter.count = 3;
@@ -172,7 +173,7 @@ int checkEventBudgets()
     CHECK(copies.setBrushPreset(symmetry));
     const auto offAxis = input(PointerEventPhase::Press, 8, 7, 1);
     CHECK(rejectedWithinScratchBudget(measure([&] { return copies.processPointerEvent(offAxis); }), false));
-    CHECK(copies.previewPixels().pixels == committedBitmap && !copies.canUndo());
+    CHECK(copies.previewPixels().pixels == beforeCopies && !copies.canUndo());
     BrushDynamicsBinding suppressScatter;
     suppressScatter.target = BrushDynamicsTarget::ScatterCount;
     suppressScatter.combineMode = BrushDynamicsCombineMode::Replace;
@@ -247,11 +248,12 @@ int checkCanvasReuse(int canvasSize)
     auto reference = makeRasterLayer(64, 64, background);
     auto beforeLastCommit = reference;
     std::uint32_t seed = 1;
-    std::size_t largestAllocation = 0;
-    const auto reusedStorage = [&](AllocationCounts allocations) {
-        largestAllocation = std::max(largestAllocation, allocations.largest);
+    std::size_t largestInteractiveAllocation = 0, largestSaveAllocation = 0;
+    const auto reusedStorage = [&](AllocationCounts allocations, bool saved = false) {
+        if (saved) largestSaveAllocation = std::max(largestSaveAllocation, allocations.largest);
+        else largestInteractiveAllocation = std::max(largestInteractiveAllocation, allocations.largest);
         return bitmap.previewPixels().pixels.data() == previewStorage
-                && (!engineAllocationsVisible || allocations.largest < canvasBytes);
+                && (saved || !engineAllocationsVisible || allocations.largest < canvasBytes);
     };
     for (int stroke = 0; stroke < 100; ++stroke) {
         const bool cancel = stroke % 9 == 3;
@@ -277,7 +279,8 @@ int checkCanvasReuse(int canvasSize)
             const auto [update, allocated] = measure([&] { return bitmap.processPointerEvent(event); });
             CHECK(update.accepted && update.committed == (event.phase == PointerEventPhase::Release));
             if (event.phase == PointerEventPhase::Cancel) CHECK(!isEmpty(update.dirtyBounds));
-            CHECK(reusedStorage(allocated));
+            // Successful release includes full-image codec and provider allocations for automatic save.
+            CHECK(reusedStorage(allocated, event.phase == PointerEventPhase::Release));
             const auto &expected = event.phase == PointerEventPhase::Cancel ? reference : preview;
             CHECK(matchesReference(bitmap.previewPixels(), expected, background));
         }
@@ -303,8 +306,9 @@ int checkCanvasReuse(int canvasSize)
     CHECK(matchesReference(bitmap.previewPixels(), reference, background, true));
     CHECK(bitmap.previewPixels().pixels == bitmap.file().pixels().pixels);
     if (engineAllocationsVisible) {
-        std::cout << canvasSize << "x" << canvasSize << ": 100 strokes match full-reset pixels; largest allocation "
-                  << largestAllocation << " bytes (canvas pixels " << canvasBytes << " bytes)\n";
+        std::cout << canvasSize << "x" << canvasSize << ": 100 strokes match full-reset pixels; largest interactive allocation "
+                  << largestInteractiveAllocation << " bytes; largest save allocation " << largestSaveAllocation
+                  << " bytes (canvas pixels " << canvasBytes << " bytes)\n";
     }
     return 0;
 }
@@ -439,10 +443,11 @@ int checkOversizedEdit()
     const auto history = bounded.historyStatistics();
     CHECK(!bounded.clear(replacement) && bounded.lastError().find("history budget") != std::string::npos);
     CHECK(bounded.strokeActive() && bounded.previewPixels().pixels == preview);
-    CHECK(bounded.file().pixels().pixels == noisy.pixels);
+    CHECK(bounded.file().pixels().pixels == preview);
     CHECK(!bounded.canUndo() && bounded.canRedo() && bounded.historyStatistics().retainedBytes == history.retainedBytes);
     CHECK(bounded.redo() && bounded.file().pixels().pixels == strokePixels && bounded.previewPixels().pixels == strokePixels);
 
+    CHECK(source.save()); // Restore the independent noisy fixture after the automatically saved stroke.
     BitmapPaintSession noHistory(files.io, {}, {.maximumBytes = 0});
     CHECK(noHistory.openFile(path) && noHistory.setBrushPreset(brush));
     CHECK(noHistory.processPointerEvent(input(PointerEventPhase::Press, 5, 8, 1)).accepted);

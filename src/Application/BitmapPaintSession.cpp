@@ -8,22 +8,38 @@
 void BitmapPaintSession::initializePixels()
 {
     m_pending = makeStrokeCompositeBuffer(m_file.width(), m_file.height());
-    m_preview = m_file.pixels();
+    m_strokeStart = m_file.pixels();
 }
 
-void BitmapPaintSession::synchronizePreview(DevicePixelRect bounds) noexcept
+void BitmapPaintSession::synchronizeStrokeStart(DevicePixelRect bounds) noexcept
 {
-    const auto &committed = m_file.pixels().pixels;
+    const auto &pixels = m_file.pixels().pixels;
     for (int y = 0; y < bounds.height; ++y) {
-        const auto start = static_cast<std::size_t>(bounds.origin.y + y) * m_preview.width + bounds.origin.x;
-        std::copy_n(committed.data() + start, bounds.width, m_preview.pixels.data() + start);
+        const auto start = static_cast<std::size_t>(bounds.origin.y + y) * m_strokeStart.width + bounds.origin.x;
+        std::copy_n(pixels.data() + start, bounds.width, m_strokeStart.pixels.data() + start);
     }
 }
 
-void BitmapPaintSession::resetStrokePixels(bool restorePreview) noexcept
+void BitmapPaintSession::noteSavedStrokePixels() noexcept
 {
+    if (!m_strokeTransaction) return;
+    m_modifiedOnRollback = false;
+    const auto &pixels = m_file.pixels().pixels;
+    for (int y = 0; y < m_dirty.height; ++y) {
+        const auto start = static_cast<std::size_t>(m_dirty.origin.y + y) * m_strokeStart.width + m_dirty.origin.x;
+        if (!std::equal(pixels.data() + start, pixels.data() + start + m_dirty.width,
+                        m_strokeStart.pixels.data() + start)) {
+            m_modifiedOnRollback = true;
+            break;
+        }
+    }
+}
+
+void BitmapPaintSession::resetStrokePixels(bool restoreBitmap) noexcept
+{
+    if (restoreBitmap && m_strokeTransaction)
+        m_file.restoreStrokePixels(m_strokeStart, m_dirty, m_modifiedOnRollback);
     if (!isEmpty(m_dirty)) {
-        if (restorePreview) synchronizePreview(m_dirty);
         for (int y = 0; y < m_dirty.height; ++y) {
             const auto start = static_cast<std::size_t>(m_dirty.origin.y + y) * m_pending.width + m_dirty.origin.x;
             std::fill_n(m_pending.pixels.data() + start, m_dirty.width, PremultipliedPixel{});
@@ -32,6 +48,8 @@ void BitmapPaintSession::resetStrokePixels(bool restorePreview) noexcept
     m_dirty = {};
     m_stream = {};
     m_input = {};
+    m_strokeTransaction = false;
+    m_modifiedOnRollback = false;
 }
 
 bool BitmapPaintSession::createFile(const std::filesystem::path &path,int width,int height,
@@ -44,7 +62,7 @@ bool BitmapPaintSession::createFile(const std::filesystem::path &path,int width,
         }
         BitmapPaintSession candidate(m_file.fileIO(), m_limits, m_historyLimits);
         candidate.m_pending = makeStrokeCompositeBuffer(width,height);
-        candidate.m_preview = makeRasterLayer(width,height,clearArgb);
+        candidate.m_strokeStart = makeRasterLayer(width,height,clearArgb);
         if (!candidate.m_file.create(path,width,height,format,clearArgb)) { m_error = candidate.m_file.lastError(); return false; }
         candidate.m_preset = m_preset; candidate.m_color = m_color; candidate.m_eraser = m_eraser;
         *this = std::move(candidate); return true;
@@ -62,24 +80,28 @@ bool BitmapPaintSession::openFile(const std::filesystem::path &path)
 bool BitmapPaintSession::save(const BitmapFileWriteOptions &options)
 {
     if (!m_file.save(options)) { m_error = m_file.lastError(); return false; }
+    noteSavedStrokePixels();
     m_error.clear(); return true;
 }
 bool BitmapPaintSession::saveAs(const std::filesystem::path &path,std::string_view format,const BitmapFileWriteOptions &options)
 {
     if (!m_file.saveAs(path,format,options)) { m_error = m_file.lastError(); return false; }
+    noteSavedStrokePixels();
     m_error.clear(); return true;
 }
 void BitmapPaintSession::closeFile()
 {
-    m_file.close(); m_pending = {}; m_preview = {}; m_input = {}; m_stream = {};
+    m_file.close(); m_pending = {}; m_strokeStart = {}; m_input = {}; m_stream = {};
     m_dirty = {};
+    m_strokeTransaction = false;
+    m_modifiedOnRollback = false;
     m_history.reset();
     m_historyCursor = 0;
     m_historyBytes = 0;
     m_error.clear();
 }
 const BitmapFile &BitmapPaintSession::file() const { return m_file; }
-const RasterLayer &BitmapPaintSession::previewPixels() const { return m_preview; }
+const RasterLayer &BitmapPaintSession::previewPixels() const { return m_file.pixels(); }
 const BrushPreset &BitmapPaintSession::brushPreset() const { return m_preset; }
 bool BitmapPaintSession::setBrushPreset(const BrushPreset &preset,bool preserveProtectedTexture)
 {
@@ -108,20 +130,29 @@ std::size_t BitmapPaintSession::historyEntryBudget() const noexcept
     return m_historyLimits.maximumEntries == 0 ? 0 : m_historyLimits.maximumBytes;
 }
 
-EngineErrorCode BitmapPaintSession::applyEdit(std::expected<BitmapPixelDelta, EngineErrorCode> delta)
+EngineErrorCode BitmapPaintSession::applyEdit(std::expected<BitmapPixelDelta, EngineErrorCode> delta,
+                                              EditApplication application)
 {
+    const bool pixelsAlreadyApplied = application == EditApplication::AlreadyApplied;
+    const bool cancelActiveFirst = application == EditApplication::ApplyAfterCancellingStroke;
     if (!delta) {
         m_error = delta.error() == EngineErrorCode::BudgetExceeded
                 ? "Bitmap edit exceeds the history budget." : "Invalid bitmap edit bounds.";
         return delta.error();
     }
-    if (delta->empty()) return EngineErrorCode::None;
+    if (delta->empty()) {
+        if (cancelActiveFirst) resetStrokePixels(true);
+        else if (pixelsAlreadyApplied && m_strokeTransaction)
+            m_file.restoreStrokePixels(m_strokeStart, {}, m_modifiedOnRollback);
+        return EngineErrorCode::None;
+    }
 
     const auto bytes = delta->retainedBytes();
     if (!m_history) m_history.emplace();
     auto &history = *m_history;
     history.push_back(std::move(*delta));
-    if (!m_file.applyPixelDelta(history.back())) {
+    if (cancelActiveFirst) resetStrokePixels(true);
+    if (!pixelsAlreadyApplied && !m_file.applyPixelDelta(history.back())) {
         history.pop_back();
         m_error = "Bitmap pixel delta does not match the open file.";
         return EngineErrorCode::InvalidState;
@@ -149,8 +180,11 @@ void BitmapPaintSession::finishStroke(BitmapPaintUpdate &result)
         resetStrokePixels(false);
         return;
     }
+    bool changed = false;
     try {
-        result.code = applyEdit(BitmapPixelDelta::between(m_file.pixels(), m_preview, m_dirty, historyEntryBudget()));
+        auto delta = BitmapPixelDelta::between(m_strokeStart, m_file.pixels(), m_dirty, historyEntryBudget());
+        changed = delta && !delta->empty();
+        result.code = applyEdit(std::move(delta), EditApplication::AlreadyApplied);
     } catch (const std::exception &error) {
         result.code = EngineErrorCode::InvalidState;
         m_error = error.what();
@@ -165,15 +199,22 @@ void BitmapPaintSession::finishStroke(BitmapPaintUpdate &result)
     if (m_activeBrush.material.erodible.enabled && m_activePresetRevision == m_presetRevision)
         m_preset.material.erodible.wear = m_stream.tipWear;
     ++m_nextSeed;
+    synchronizeStrokeStart(m_dirty);
     resetStrokePixels(false);
     result.committed = true;
+    if (changed && !save()) {
+        // The pixel edit and undo entry already exist. Preserve both so the caller can retry publication.
+        result.accepted = false;
+        result.code = EngineErrorCode::IoFailure;
+        result.error = m_error;
+    }
 }
 BitmapPaintUpdate BitmapPaintSession::appendPoint(const StrokePoint &point, bool finish, BrushState *startingBrush)
 {
     auto stream = startingBrush ? RasterDabStream{} : m_stream;
     const auto &brush = startingBrush ? *startingBrush : m_activeBrush;
     const auto dabs = appendRasterDabsWithLimit(stream, point, brush, m_limits.maxDabsPerEvent, finish);
-    RasterSourceSampler sampler{&m_file.pixels(),[](const void *context,DevicePixelPoint p) {
+    RasterSourceSampler sampler{&m_strokeStart,[](const void *context,DevicePixelPoint p) {
         return rasterLayerPixelAt(*static_cast<const RasterLayer *>(context),p);
     },{},m_file.width(),m_file.height()};
     const DevicePixelRect canvas{{}, m_file.width(), m_file.height()};
@@ -184,6 +225,8 @@ BitmapPaintUpdate BitmapPaintSession::appendPoint(const StrokePoint &point, bool
     if (startingBrush) {
         replacedPreview = m_dirty;
         resetStrokePixels(true);
+        m_strokeTransaction = true;
+        m_modifiedOnRollback = m_file.isModified();
         m_activeBrush = std::move(*startingBrush);
         m_activePresetRevision = m_presetRevision;
     }
@@ -193,7 +236,7 @@ BitmapPaintUpdate BitmapPaintSession::appendPoint(const StrokePoint &point, bool
         bounds = uniteDevicePixelRects(bounds, {sample.position, 1, 1});
     }
     accumulateStrokeSamples(m_pending,samples);
-    copyStrokePreviewSamplePixels(m_preview,m_file.pixels(),m_pending,samples,erase);
+    m_file.writeStrokeSamples(m_strokeStart, m_pending, samples, erase);
     m_dirty = uniteDevicePixelRects(m_dirty,bounds);
     m_stream = stream;
     m_error.clear();
@@ -268,7 +311,7 @@ bool BitmapPaintSession::stepHistory(bool forward)
         return false;
     }
     m_historyCursor = forward ? index + 1 : index;
-    synchronizePreview(delta.bounds());
+    synchronizeStrokeStart(delta.bounds());
     return true;
 }
 bool BitmapPaintSession::undo() { return stepHistory(false); }
@@ -286,11 +329,13 @@ bool BitmapPaintSession::clear(std::uint32_t argb)
 {
     if (!m_file.isOpen()) { m_error = "No bitmap file is open."; return false; }
     try {
-        if (applyEdit(BitmapPixelDelta::forFill(m_file.pixels(), argb, historyEntryBudget())) != EngineErrorCode::None) {
+        if (applyEdit(BitmapPixelDelta::forFill(m_strokeStart, argb, historyEntryBudget()),
+                      EditApplication::ApplyAfterCancellingStroke)
+                != EngineErrorCode::None) {
             return false;
         }
         resetStrokePixels(false);
-        std::fill(m_preview.pixels.begin(), m_preview.pixels.end(), argb);
+        std::fill(m_strokeStart.pixels.begin(), m_strokeStart.pixels.end(), argb);
         m_error.clear();
         return true;
     } catch (const std::exception &error) { m_error = error.what(); return false; }

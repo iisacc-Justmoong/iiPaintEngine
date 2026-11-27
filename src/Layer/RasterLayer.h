@@ -44,6 +44,13 @@ void copyStrokeCompositeSamplePixels(RasterLayer &layer,
                                      const StrokeCompositeBuffer &buffer,
                                      const std::vector<RasterSample> &samples);
 
+// Write each sampled stroke result into the actual target using its stroke-start pixel.
+// The target and stroke-start snapshot must be distinct, with matching valid storage.
+// Returns true when at least one target pixel changed; invalid buffers are ignored.
+bool writeStrokeSamplePixels(RasterLayer &target, const RasterLayer &strokeStart,
+                             const StrokeCompositeBuffer &accumulated, std::span<const RasterSample> samples,
+                             bool erase) noexcept;
+
 // Recompute only touched preview pixels from committed pixels plus pending coverage.
 void copyStrokePreviewSamplePixels(RasterLayer &preview, const RasterLayer &committed,
                                    const StrokeCompositeBuffer &pending, std::span<const RasterSample> samples,

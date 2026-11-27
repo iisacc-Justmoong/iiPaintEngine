@@ -1442,7 +1442,10 @@ HistoryStack readHistory(const ArchiveFields &values,
     readCommands(history.undoCommands, undoPrefix, undoCount);
     readCommands(history.redoCommands, redoPrefix, redoCount);
     if (history.nextSequence <= maxSequence) {
-        history.nextSequence = maxSequence + 1;
+        // A legacy archive may contain the maximum identifier. Keep that history
+        // readable but leave no identifier available for a new command.
+        history.nextSequence = maxSequence == std::numeric_limits<std::uint64_t>::max()
+                ? maxSequence : maxSequence + 1;
     }
     return history;
 }
@@ -1551,9 +1554,19 @@ DocumentArchive readDocumentArchive(std::string_view payload, DocumentArchiveRea
     const ArchiveFields values(payload);
 
     DocumentArchive archive;
-    archive.formatMagic = readString(values, {"formatMagic"}, "iiPaintDocument");
-    const std::uint32_t sourceFormatVersion = readNumber<std::uint32_t>(values, {"formatVersion"}, 1);
+    // Legacy single-surface files may omit the identity, but an explicit identity
+    // must never silently fall back to a valid one when the input is damaged.
+    archive.formatMagic = readString(values, {"formatMagic"}, values.contains({"formatMagic"}) ? "" : "iiPaintDocument");
+    if (archive.formatMagic != "iiPaintDocument") {
+        throw std::invalid_argument("Invalid document archive magic.");
+    }
+    const auto sourceFormatVersion = values.contains({"formatVersion"})
+            ? readArchiveSize(values, {"formatVersion"}, std::numeric_limits<std::uint32_t>::max())
+            : 1;
     archive.formatVersion = documentArchiveFormatVersion;
+    if (sourceFormatVersion == 0) {
+        throw std::invalid_argument("Invalid document archive version.");
+    }
     if (sourceFormatVersion > documentArchiveFormatVersion) {
         throw std::invalid_argument("The document was created by a newer unsupported format version.");
     }
@@ -1625,7 +1638,7 @@ DocumentArchive makeDocumentArchive(PaintDocument &&document)
 // 최종 크기를 먼저 예약하여 큰 청크를 쓰는 동안 문자열 버퍼가 교체되지 않게 한다.
 std::string serializeDocumentArchive(const DocumentArchive &archive)
 {
-    if (!archive.compatible) return {};
+    if (!archive.compatible || archive.formatMagic != "iiPaintDocument") return {};
     const std::locale locale;
     ArchiveOutput sizing(locale);
     writeDocumentArchive(sizing, archive);
@@ -1640,7 +1653,7 @@ std::string serializeDocumentArchive(const DocumentArchive &archive)
 // 호출자 스트림에 직접 기록하고 짧은 쓰기나 스트림 오류를 전달한다.
 bool serializeDocumentArchiveTo(const DocumentArchive &archive, std::ostream &stream)
 {
-    if (!archive.compatible || !stream) return false;
+    if (!archive.compatible || archive.formatMagic != "iiPaintDocument" || !stream) return false;
     try {
         ArchiveOutput output(std::locale{}, nullptr, &stream);
         writeDocumentArchive(output, archive);

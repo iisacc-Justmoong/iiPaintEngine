@@ -1,0 +1,107 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:2ddf208bf1271be3423e03f27c05186bab9c2bfc681f1bba9333616b6777f7fd",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiPaintEngine",
+    "name": "iiPaintEngine",
+    "root": "SDK/iiPaintEngine",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "docs/BuildLayout.md",
+    "sha256": "20d7d7a7d5298c9c29a4b21a83fcb55498a07439a1b1919696e8092fa959dae7",
+    "bytes": 1109,
+    "line_count": 19,
+    "encoding": "utf-8",
+    "language": "en"
+  },
+  "document": {
+    "title": "Build layout",
+    "role": "guide",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "id": "b000001",
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# Build layout\n",
+      "level": 1,
+      "title": "Build layout"
+    },
+    {
+      "id": "b000002",
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n"
+    },
+    {
+      "id": "b000003",
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 8,
+      "raw": "The module and its contract tests use the repository `build/` directory.\n`IIPAINTENGINE_BUILD_EXAMPLES` defaults to `OFF`; example applications can be\nenabled explicitly in the configured build. Image and fixture data\nbelong under `resources/`, rather than in the build directory. Most painting\ntests use an in-memory `BitmapFileIO` and do not create files.\nThe compilation database is opt-in through `CMAKE_EXPORT_COMPILE_COMMANDS=ON`.\n"
+    },
+    {
+      "id": "b000004",
+      "kind": "blank",
+      "start_line": 9,
+      "end_line": 9,
+      "raw": "\n"
+    },
+    {
+      "id": "b000005",
+      "kind": "paragraph",
+      "start_line": 10,
+      "end_line": 15,
+      "raw": "The installed-consumer and upgrade tests create uniquely named temporary\nstaging trees and generated consumer sources beneath `resources/.state/`.\nEach fixture builds in its own `build/` and its consumer binaries run only as\nautomated tests. The tests remove their own trees on success; failed trees remain\navailable for diagnosis. Existing staging data is not removed. A build-only\nverification does not run those tests.\n"
+    },
+    {
+      "id": "b000006",
+      "kind": "blank",
+      "start_line": 16,
+      "end_line": 16,
+      "raw": "\n"
+    },
+    {
+      "id": "b000007",
+      "kind": "paragraph",
+      "start_line": 17,
+      "end_line": 19,
+      "raw": "A compatibility link under `build/` may temporarily retain a previously staged\npackage while an existing application build references it. Recovered project\ndata is kept separately under the ignored `resources/.recovery/` directory.\n"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "Build layout",
+      "anchor": "build-layout",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [
+      {
+        "block_id": "b000003",
+        "line": 7,
+        "text": "tests use an in-memory `BitmapFileIO` and do not create files.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      }
+    ],
+    "commands": [],
+    "links": [],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "workspace-docs",
+    "version": "manual-compatible-1",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

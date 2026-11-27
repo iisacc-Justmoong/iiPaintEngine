@@ -21,6 +21,8 @@ int main()
         if(!entry.is_regular_file()) continue;
         if(entry.path().filename()==".DS_Store" || isProviderCompanion(entry.path())) continue;
         const auto extension=entry.path().extension().string();
+        // The explicitly supported Python adapter is the only product Python source.
+        if (entry.path().lexically_relative(root).generic_string() == "src/Python/iipaintengine.py") continue;
         if(extension!=".cpp" && extension!=".h" && extension!=".hpp" && entry.path().filename()!="iiPaintEngine") {
             std::cerr << entry.path() << "\n"; return 1;
         }
@@ -32,6 +34,7 @@ int main()
             if(!entry.is_regular_file()) continue;
             const auto relative=entry.path().lexically_relative(root).generic_string();
             if (relative.starts_with("Example/FileProvider/")) continue;
+            if (relative == "tests/PythonApiTest.py") continue;
             if(entry.path().filename()==".DS_Store" || isProviderCompanion(entry.path())) continue;
             const auto e=entry.path().extension().string();
             if(e!=".cpp" && e!=".h" && e!=".cmake" && entry.path().filename()!="CMakeLists.txt") { std::cerr << entry.path() << "\n"; return 3; }

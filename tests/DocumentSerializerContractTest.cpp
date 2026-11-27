@@ -3,8 +3,10 @@
 #include <cstdint>
 #include <initializer_list>
 #include <iostream>
+#include <limits>
 #include <optional>
 #include <span>
+#include <sstream>
 #include <string>
 #include <string_view>
 #include <type_traits>
@@ -193,6 +195,51 @@ bool checkSurfacePixelCounts()
             + "document.surface.width\t8\ndocument.surface.height\t0\n@document.surface.pixels\t0\n\n");
     return empty.compatible && empty.document.surface.width == 8 && empty.document.surface.height == 0
             && empty.document.surface.pixels.empty();
+}
+
+// A declared archive identity must be valid; older single-surface files may omit it.
+bool checkArchiveIdentity()
+{
+    const std::pair<std::string_view, std::string_view> malformed[] = {
+        {"formatVersion\t0\n", "Invalid document archive version"},
+        {"formatVersion\t-1\n", "Invalid unsigned decimal for formatVersion"},
+        {"formatVersion\tinvalid\n", "Invalid unsigned decimal for formatVersion"},
+        {"formatVersion\t3garbage\n", "Invalid unsigned decimal for formatVersion"},
+        {"formatVersion\t4294967296\n", "Size exceeds archive limit for formatVersion"},
+        {"formatVersion\t5\n", "newer unsupported format version"},
+        {"formatVersion\t3\nformatMagic\t\"another document\"\n", "Invalid document archive magic"},
+        {"formatVersion\t3\nformatMagic\t\"unterminated\n", "Invalid document archive magic"},
+        {"iiPaintDocumentBinary\nformatVersion\t4\nformatMagic\t\"another document\"\n",
+         "Invalid document archive magic"},
+    };
+    // Supply the minimum legacy surface so malformed versions cannot fail for an unrelated reason.
+    const std::string legacySurface = "document.canvases.count\t1\ndocument.canvases.0.surface.width\t0\n";
+    for (const auto &[record, error] : malformed) {
+        if (!rejectsPromptly(std::string(record) + legacySurface, error)) return false;
+    }
+    const auto omitted = deserializeDocumentArchive(legacySurface);
+    const auto declared = deserializeDocumentArchive("formatVersion\t1\nformatMagic\t\"iiPaintDocument\"\n"
+                                                      + legacySurface);
+    DocumentArchive invalidOutput;
+    invalidOutput.formatMagic = "another document";
+    std::ostringstream stream;
+    stream << "untouched";
+    return omitted.compatible && declared.compatible && serializeDocumentArchive(invalidOutput).empty()
+            && !serializeDocumentArchiveTo(invalidOutput, stream) && stream.str() == "untouched";
+}
+
+// A historical maximum sequence must not wrap into a reusable zero identifier.
+bool checkHistorySequenceExhaustion()
+{
+    const auto archive = deserializeDocumentArchive(
+            "formatVersion\t3\nhistory.undo.count\t1\nhistory.undo.0.sequence\t18446744073709551615\n");
+    if (!archive.compatible || archive.history.undoCommands.size() != 1
+            || archive.history.nextSequence != std::numeric_limits<std::uint64_t>::max()) return false;
+    auto history = archive.history;
+    if (!undoHistoryCommand(history).applied || recordHistoryCommand(history, Command{})
+            || history.redoCommands.size() != 1) return false;
+    const auto reopened = deserializeDocumentArchive(serializeDocumentArchive(archive));
+    return reopened.compatible && reopened.history.nextSequence == std::numeric_limits<std::uint64_t>::max();
 }
 
 } // namespace
@@ -476,5 +523,7 @@ int main()
     const bool hexadecimalChecksPassed = checkHexadecimalIntegrity();
     const bool surfaceChecksPassed = checkSurfacePixelCounts();
     if (!hexadecimalChecksPassed || !surfaceChecksPassed) return 11;
+    if (!checkArchiveIdentity()) return 12;
+    if (!checkHistorySequenceExhaustion()) return 13;
     return 0;
 }

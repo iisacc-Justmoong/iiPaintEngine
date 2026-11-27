@@ -12,13 +12,15 @@
 #include <expected>
 #include <optional>
 
+// Reports both event acceptance and edit commitment. IoFailure may accompany a committed edit:
+// its pixels and undo entry are retained even though automatic file publication failed.
 struct BitmapPaintUpdate {
     bool accepted = false;
     bool committed = false;
     bool strokeActive = false;
     DevicePixelRect dirtyBounds{};
     std::string error;
-    // A history budget rejection ends the stroke and reports its restored preview bounds.
+    // On IoFailure a committed edit remains in memory and undo history; the file was not published.
     EngineErrorCode code = EngineErrorCode::None;
 };
 
@@ -42,11 +44,14 @@ public:
     bool createFile(const std::filesystem::path &path, int width, int height,
                     std::string_view format = "png", std::uint32_t clearArgb = 0);
     bool openFile(const std::filesystem::path &path);
+    // Save the current live pixels, including an unfinished stroke. A later cancellation marks
+    // the bitmap modified when restoring pixels makes it differ from the saved file.
     bool save(const BitmapFileWriteOptions &options = {});
     bool saveAs(const std::filesystem::path &path, std::string_view format = {},
                 const BitmapFileWriteOptions &options = {});
     void closeFile();
     const BitmapFile &file() const;
+    // Compatibility view of the live bitmap; it aliases file().pixels() during and between strokes.
     const RasterLayer &previewPixels() const;
     const BrushPreset &brushPreset() const;
     bool setBrushPreset(const BrushPreset &preset, bool preserveProtectedTexture = true);
@@ -55,6 +60,8 @@ public:
     void setBrushColor(std::uint32_t argb);
     void setEraserMode(bool enabled);
     bool strokeActive() const;
+    // Apply each accepted event to live bitmap pixels. A changed release records undo and
+    // synchronously saves with default write options; inspect both accepted and committed.
     BitmapPaintUpdate processPointerEvent(const PointerEvent &event);
     BitmapPaintUpdate advanceTime(double monotonicSeconds);
     void cancelStroke();
@@ -64,7 +71,7 @@ public:
     bool canRedo() const;
     // Exact retained delta payload and entry bytes across the cursor, as used by the session budget.
     [[nodiscard]] RasterHistoryStatistics historyStatistics() const noexcept;
-    // An undoable fill. A rejected history entry leaves the open bitmap and preview intact.
+    // An undoable fill. A rejected history entry leaves the open bitmap and active stroke intact.
     bool clear(std::uint32_t argb = 0);
     const std::string &lastError() const;
 
@@ -80,26 +87,32 @@ private:
     BrushState m_activeBrush;
     InputStrokeBuilder m_input;
     RasterDabStream m_stream;
-    StrokeCompositeBuffer m_pending;
-    RasterLayer m_preview;
+    StrokeCompositeBuffer m_pending; // Reused per-stroke coverage and color accumulation.
+    RasterLayer m_strokeStart; // Snapshot for stroke compositing, cancellation and undo delta.
     DevicePixelRect m_dirty{};
+    bool m_strokeTransaction = false;
+    bool m_modifiedOnRollback = false;
     // The cursor divides the applied prefix from the redo suffix. Queue storage is allocated on first edit.
     std::optional<std::deque<BitmapPixelDelta>> m_history;
     std::size_t m_historyCursor = 0;
     std::size_t m_historyBytes = 0;
     std::string m_error;
+    enum class EditApplication { AlreadyApplied, ApplyAfterCancellingStroke };
     // Check and record a reversible edit before retiring any previous history.
-    EngineErrorCode applyEdit(std::expected<BitmapPixelDelta, EngineErrorCode> delta);
+    EngineErrorCode applyEdit(std::expected<BitmapPixelDelta, EngineErrorCode> delta,
+                              EditApplication application);
     // A zero entry allowance also prevents allocating a nonempty delta.
     [[nodiscard]] std::size_t historyEntryBudget() const noexcept;
-    // Commit the preview, or restore the stroke's dirty bounds if it cannot be recorded.
+    // Record the completed live edit and save it, or restore its pixels if history cannot be recorded.
     void finishStroke(BitmapPaintUpdate &result);
     // Allocate buffers for a newly opened bitmap. Normal strokes reuse their storage.
     void initializePixels();
-    // Copy a clipped patch of committed pixels into the persistent preview after a rollback or history edit.
-    void synchronizePreview(DevicePixelRect bounds) noexcept;
-    // Zero the pending pixels touched by this stroke. A successful commit already matches the preview.
-    void resetStrokePixels(bool restorePreview) noexcept;
+    // Copy the current bitmap into the stroke-start snapshot after commit or a history edit.
+    void synchronizeStrokeStart(DevicePixelRect bounds) noexcept;
+    // Record whether a successful explicit save differs from the stroke-start snapshot.
+    void noteSavedStrokePixels() noexcept;
+    // Zero touched accumulation and optionally roll back the actual bitmap.
+    void resetStrokePixels(bool restoreBitmap) noexcept;
     // Prepares a fully checked event. A replacement brush is consumed only on accepted stroke start.
     BitmapPaintUpdate appendPoint(const StrokePoint &point, bool finish, BrushState *startingBrush = nullptr);
     // Apply the same delta when moving the cursor in either direction.

@@ -4,18 +4,16 @@ The library and public headers now require C++23. Applications must rebuild agai
 
 ## API mapping
 
-| Earlier API | C++23 API |
-|---|---|
-| `QtAdapter/BitmapFileItem` and QML `Iipe.BitmapFile` | `Application/BitmapPaintSession` |
-| `QtAdapter/DocumentAdapter`, `LayerListModel`, `PaintEngineController` | Same C++ value APIs under `Application/` |
-| `QString` file path | `std::filesystem::path` |
-| `QString` format/error, `QStringList` registry | `std::string`, `std::vector<std::string>` |
-| `QImage` image access | `const RasterLayer& BitmapFile::pixels()` |
-| QColor brush/background | ARGB32 `std::uint32_t` |
-| Item mouse/tablet handlers | `processPointerEvent(const PointerEvent&)` |
-| Item live preview | `previewPixels()`; observe `BitmapPaintUpdate::dirtyBounds` |
-| Item airbrush timer | Caller clock invoking `advanceTime(monotonicSeconds)` |
-| Qt/QML registration and event policy hooks | Removed; window/input policy belongs to the application |
+- Earlier API: `QtAdapter/BitmapFileItem` and QML `Iipe.BitmapFile`; C++23 API: `Application/BitmapPaintSession`
+- Earlier API: `QtAdapter/DocumentAdapter`, `LayerListModel`, `PaintEngineController`; C++23 API: Same C++ value APIs under `Application/`
+- Earlier API: `QString` file path; C++23 API: `std::filesystem::path`
+- Earlier API: `QString` format/error, `QStringList` registry; C++23 API: `std::string`, `std::vector<std::string>`
+- Earlier API: `QImage` image access; C++23 API: `const RasterLayer& BitmapFile::pixels()`
+- Earlier API: QColor brush/background; C++23 API: ARGB32 `std::uint32_t`
+- Earlier API: Item mouse/tablet handlers; C++23 API: `processPointerEvent(const PointerEvent&)`
+- Earlier API: Item live preview; C++23 API: `previewPixels()`; observe `BitmapPaintUpdate::dirtyBounds`
+- Earlier API: Item airbrush timer; C++23 API: Caller clock invoking `advanceTime(monotonicSeconds)`
+- Earlier API: Qt/QML registration and event policy hooks; C++23 API: Removed; window/input policy belongs to the application
 
 The exported target adds `cxx_std_23` to consumers. Its configuration finds the existing Qt-free iiFileProviderNative >=0.6 package for file ownership. CMake's build language is CXX only. The native installation replaces package-owned headers, including retired adapter headers.
 
@@ -23,11 +21,11 @@ The exported target adds `cxx_std_23` to consumers. Its configuration finds the 
 
 Create/open select a real bitmap file and discard previous file history/pending pixels only after success. The selected brush, color, and eraser mode survive file replacement. Failed operations report `lastError()` and preserve the current file.
 
-A press captures the selected brush and color. Moves update preview immediately, touching only sample pixels. Release records a dirty-rectangle pixel patch and commits the preview. Cancel discards pending pixels without recording history or advancing wear. A changed brush/color/eraser selection affects subsequent strokes. Protected Texture selection uses the same policy as core `selectBrushPreset`; pass false to bypass it explicitly. Undo/redo/clear cancel unfinished painting and exchange raster patches. History does not rewind the selected brush's scalar wear.
+A press captures the selected brush and color. Accepted events write sampled pixels to the actual bitmap immediately. A changed release records a dirty-rectangle pixel delta and automatically saves the whole file. Cancel restores stroke-start pixels without recording history or advancing wear. A changed brush/color/eraser selection affects subsequent strokes. Protected Texture selection uses the same policy as core `selectBrushPreset`; pass false to bypass it explicitly. Undo/redo/clear cancel unfinished painting and exchange raster patches without automatically saving. History does not rewind the selected brush's scalar wear.
 
-Preview uses the same source-over/destination-out calculations as full bitmap composition. A sample with no accumulated coverage leaves the committed pixel unchanged, including RGB bytes beneath zero alpha. Duplicate sample positions are idempotent when copied from the same pending buffer.
+Live pixel writes use the same source-over/destination-out calculations as full bitmap composition, relative to a distinct stroke-start snapshot. A sample with no accumulated coverage leaves the original pixel unchanged, including RGB bytes beneath zero alpha. Duplicate sample positions are idempotent when copied from the same accumulation buffer.
 
-`file()` is const so mutations that would bypass session history/preview cannot occur accidentally. Standalone pixel editing continues through `BitmapFile`. Saving during an unfinished stroke saves committed pixels; release first when the preview should be included. Session calls are synchronous; applications serialize calls to a given session. No GUI callbacks, threads, event queues, timers, or retained coordinate paths are introduced.
+`file()` is const so external mutations cannot bypass session history. `previewPixels()` aliases its live pixels. Standalone pixel editing continues through `BitmapFile`. Saving during an unfinished stroke includes its current pixels. After release, `accepted == false`, `committed == true` and `IoFailure` mean the edit and undo record exist but automatic saving failed; retry `save()` or use `saveAs()`. Automatic saving uses default writer options and encodes the full bitmap; undo/redo/clear need an explicit save. Session calls are synchronous; applications serialize calls to a given session. No GUI callbacks, threads, event queues, timers, or retained coordinate paths are introduced.
 
 Pressure, tilt, stylus rotation, wheel/tangential pressure, and custom scalars travel through `PointerEvent`. Mouse input uses pressure 1. Tablet hover does not paint. `RasterViewport` and `ViewportTransform` remain standard C++ utilities for view/document/device coordinate conversion. The engine does not change OS input coalescing or supply a native display window.
 
@@ -75,16 +73,14 @@ Public brush and stream layouts gained symmetry and pulled-string/catch-up setti
 
 `deserializeDocumentArchive()` applies the default limits to formats 3 and 4 and compatible legacy single-surface archives. `deserializeDocumentArchiveWithLimits()` and `deserializeDocumentArchiveView()` accept `DocumentArchiveReadLimits` through `<iiPaintEngine>`. Callers can lower individual limits, and values above the defaults are capped at those defaults. A layer at the root has depth 1.
 
-| Limit | Maximum per archive |
-| --- | ---: |
-| `maxLayers` | 10,000 layers including descendants |
-| `maxLayerDepth` | 64 levels |
-| `maxDirtyRects` | 1,000,000 rectangles across document and layer surfaces |
-| `maxHistoryCommands` | 100,000 commands across undo and redo |
-| `maxHistoryPatches` | 1,000,000 patches across undo and redo |
-| `maxBrushSources` | 10,000 brush sources |
-| `maxColorSpaces` | 1,024 color spaces |
-| `maxAssets` | 100,000 assets |
+- Limit: `maxLayers`; Maximum per archive: 10,000 layers including descendants
+- Limit: `maxLayerDepth`; Maximum per archive: 64 levels
+- Limit: `maxDirtyRects`; Maximum per archive: 1,000,000 rectangles across document and layer surfaces
+- Limit: `maxHistoryCommands`; Maximum per archive: 100,000 commands across undo and redo
+- Limit: `maxHistoryPatches`; Maximum per archive: 1,000,000 patches across undo and redo
+- Limit: `maxBrushSources`; Maximum per archive: 10,000 brush sources
+- Limit: `maxColorSpaces`; Maximum per archive: 1,024 color spaces
+- Limit: `maxAssets`; Maximum per archive: 100,000 assets
 
 Present collection counts must contain only unsigned decimal digits and fit their remaining budget. A missing count denotes an empty collection. Every declared index must have its own field from the archive schema before its collection is reserved. For example, a layer needs its `surface.width` and a history patch needs its `targetId`. Optional fields still use their existing defaults. Legacy text readers accept LF and CRLF line endings.
 

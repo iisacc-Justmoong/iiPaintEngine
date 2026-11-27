@@ -54,11 +54,11 @@ int main()
         const auto event = input(PointerEventPhase::Move,8 + i*0.4,32,1 + i*0.01);
         CHECK(paint.processPointerEvent(event).accepted && control.processPointerEvent(event).accepted);
         CHECK(paint.previewPixels().pixels == control.previewPixels().pixels);
-        CHECK(paintedCount(paint.file().pixels()) == 0);
+        CHECK(paint.file().pixels().pixels == paint.previewPixels().pixels);
     }
     const auto finalPreview = paint.previewPixels().pixels;
     CHECK(paint.save());
-    BitmapFile disk(dir.io); CHECK(disk.open(dir.path / "paint.png") && paintedCount(disk.pixels()) == 0);
+    BitmapFile disk(dir.io); CHECK(disk.open(dir.path / "paint.png") && disk.pixels().pixels == finalPreview);
     const auto release = input(PointerEventPhase::Release,48,32,2);
     CHECK(paint.processPointerEvent(release).committed && control.processPointerEvent(release).committed);
     CHECK(paint.file().pixels().pixels == finalPreview && finalPreview == control.file().pixels().pixels);
@@ -103,6 +103,34 @@ int main()
     CHECK(!paint.createFile(dir.path / "invalid.png",0,1) && paint.file().pixels().pixels == finalPreview);
     CHECK(paint.clear(0xFFFFFFFFU) && paint.undo() && paint.file().pixels().pixels == finalPreview);
     CHECK(paint.redo() && rasterLayerPixelAt(paint.file().pixels(),{0,0}) == 0xFFFFFFFFU);
+
+    // Saving a live stroke writes its current pixels. Cancelling afterwards is a new unsaved change.
+    BitmapPaintSession savedStroke(dir.io);
+    CHECK(savedStroke.createFile(dir.path / "during-stroke.png",32,32));
+    const auto initial = savedStroke.file().pixels().pixels;
+    CHECK(savedStroke.processPointerEvent(input(PointerEventPhase::Press,16,16,0)).accepted);
+    CHECK(savedStroke.file().isModified() && savedStroke.save() && !savedStroke.file().isModified());
+    BitmapFile saved(dir.io);
+    CHECK(saved.open(dir.path / "during-stroke.png") && saved.pixels().pixels == savedStroke.file().pixels().pixels);
+    savedStroke.cancelStroke();
+    CHECK(savedStroke.file().pixels().pixels == initial && savedStroke.file().isModified());
+    CHECK(savedStroke.save() && !savedStroke.file().isModified());
+
+    // Failed automatic publication keeps the live edit and its undo entry for retry.
+    const auto failurePath = dir.path / "save-failure.png";
+    BitmapPaintSession saveFailure(dir.io);
+    CHECK(saveFailure.createFile(failurePath,32,32));
+    const auto oldBytes = dir.io->files.at(failurePath);
+    CHECK(saveFailure.processPointerEvent(input(PointerEventPhase::Press,16,16,0)).accepted);
+    const auto live = saveFailure.file().pixels().pixels;
+    dir.io->rejected.insert(failurePath);
+    const auto failedSave = saveFailure.processPointerEvent(input(PointerEventPhase::Release,16,16,0.1));
+    CHECK(!failedSave.accepted && failedSave.committed && failedSave.code == EngineErrorCode::IoFailure);
+    CHECK(!saveFailure.strokeActive() && saveFailure.canUndo() && saveFailure.file().isModified());
+    CHECK(saveFailure.file().pixels().pixels == live && dir.io->files.at(failurePath) == oldBytes);
+    dir.io->rejected.erase(failurePath);
+    CHECK(saveFailure.save() && !saveFailure.file().isModified());
+    CHECK(saved.open(failurePath) && saved.pixels().pixels == live);
     paint.closeFile();
     CHECK(!paint.processPointerEvent(press).accepted && !paint.file().isOpen());
 }

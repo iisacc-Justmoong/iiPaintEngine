@@ -36,8 +36,30 @@ int main() try {
     BitmapPaintSession session(io);
     check(session.createFile(path,8,8,"png",0xFF204080U),"create through provider");
     const auto before=File::read(path);
+    const auto originalPixels=session.file().pixels().pixels;
+    PointerEvent event;
+    event.phase=PointerEventPhase::Press;
+    event.button=PointerButton::Primary;
+    event.primaryButtonDown=true;
+    event.documentPosition={4,4};
+    check(session.processPointerEvent(event).accepted && session.file().pixels().pixels!=originalPixels,
+          "press writes live bitmap pixels");
+    check(File::read(path)==before,"press does not yet publish a file");
+    event.phase=PointerEventPhase::Release;
+    event.button=PointerButton::None;
+    event.primaryButtonDown=false;
+    event.time=0.1;
+    const auto completed=session.processPointerEvent(event);
+    check(completed.accepted && completed.committed && !session.file().isModified(),
+          "release records and saves the stroke");
+    const auto afterStroke=File::read(path);
+    check(afterStroke!=before,"release published the changed file");
     BitmapFile image(io);
-    check(image.open(path) && image.width()==8 && image.height()==8,"read provider bytes");
+    check(image.open(path) && image.width()==8 && image.height()==8
+          && image.pixels().pixels==session.file().pixels().pixels,"read auto-saved provider bytes");
+    check(session.undo() && session.file().pixels().pixels==originalPixels,"undo restores live pixels");
+    check(File::read(path)==afterStroke,"undo alone does not auto-save");
+    check(session.redo() && session.file().pixels().pixels==image.pixels().pixels,"redo restores stroke");
     check(image.setPixel({2,3},0xFF50AA77U) && image.save(),"atomic replacement");
     check(File::read(path)!=before,"changed image was published");
     const auto after=File::read(path);

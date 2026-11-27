@@ -16,6 +16,25 @@ int main()
         if(preview.pixels!=reference.pixels) return 1;
         copyStrokePreviewSamplePixels(preview,committed,pending,samples,erase);
         if(preview.pixels!=reference.pixels) return 2;
+
+        auto target=committed;
+        if(!writeStrokeSamplePixels(target,committed,pending,samples,erase)) return 3;
+        if(target.pixels!=reference.pixels) return 4;
+        if(writeStrokeSamplePixels(target,committed,pending,samples,erase)) return 5;
+
+        // Mismatched or malformed storage must never write outside the target.
+        auto malformed=committed;
+        malformed.pixels.resize(1);
+        const auto before=malformed.pixels;
+        if(writeStrokeSamplePixels(malformed,committed,pending,samples,erase)
+           || malformed.pixels!=before) return 6;
+        auto wrongSize=makeRasterLayer(2,2);
+        const auto wrongBefore=wrongSize.pixels;
+        if(writeStrokeSamplePixels(wrongSize,committed,pending,samples,erase)
+           || wrongSize.pixels!=wrongBefore) return 7;
+        auto alias=committed;
+        if(writeStrokeSamplePixels(alias,alias,pending,samples,erase)
+           || alias.pixels!=committed.pixels) return 8;
     }
     return 0;
 }

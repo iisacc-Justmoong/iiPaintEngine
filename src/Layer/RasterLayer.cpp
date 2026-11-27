@@ -205,27 +205,40 @@ void copyStrokeCompositeSamplePixels(RasterLayer &layer,
     }
 }
 
+bool writeStrokeSamplePixels(RasterLayer &target, const RasterLayer &strokeStart,
+                             const StrokeCompositeBuffer &accumulated, std::span<const RasterSample> samples,
+                             bool erase) noexcept
+{
+    if (&target == &strokeStart || target.width < 0 || target.height < 0
+            || target.width != strokeStart.width || target.height != strokeStart.height
+            || target.width != accumulated.width || target.height != accumulated.height
+            || target.pixels.size() != strokeStart.pixels.size()
+            || accumulated.pixels.size() != strokeStart.pixels.size()
+            || static_cast<std::uint64_t>(target.width) * static_cast<std::uint64_t>(target.height)
+                   != target.pixels.size()) return false;
+    bool changed = false;
+    for (const auto &sample : samples) {
+        if (!contains(strokeStart, sample.position)) continue;
+        const auto index = pixelIndex(strokeStart, sample.position);
+        const auto &source = accumulated.pixels[index];
+        std::uint32_t result = strokeStart.pixels[index];
+        if (source.alpha > 0.0 && erase) {
+            const auto mask = static_cast<std::uint32_t>(std::lround(std::clamp(source.alpha,0.0,1.0) * 255)) << 24;
+            result = destinationOut(strokeStart.pixels[index], mask);
+        } else if (source.alpha > 0.0) {
+            result = unpremultiply(sourceOver(source, premultiply(strokeStart.pixels[index])));
+        }
+        changed |= target.pixels[index] != result;
+        target.pixels[index] = result;
+    }
+    return changed;
+}
+
 void copyStrokePreviewSamplePixels(RasterLayer &preview, const RasterLayer &committed,
                                    const StrokeCompositeBuffer &pending, std::span<const RasterSample> samples,
                                    bool erase)
 {
-    if (preview.width != committed.width || preview.height != committed.height
-            || preview.width != pending.width || preview.height != pending.height
-            || preview.pixels.size() != committed.pixels.size()
-            || pending.pixels.size() != committed.pixels.size()) return;
-    for (const auto &sample : samples) {
-        if (!contains(committed,sample.position)) continue;
-        const auto index = pixelIndex(committed,sample.position);
-        const auto &source = pending.pixels[index];
-        if (source.alpha <= 0.0) {
-            preview.pixels[index] = committed.pixels[index];
-            continue;
-        }
-        if (erase) {
-            const auto mask = static_cast<std::uint32_t>(std::lround(std::clamp(source.alpha,0.0,1.0) * 255)) << 24;
-            preview.pixels[index] = destinationOut(committed.pixels[index],mask);
-        } else preview.pixels[index] = unpremultiply(sourceOver(source,premultiply(committed.pixels[index])));
-    }
+    (void)writeStrokeSamplePixels(preview, committed, pending, samples, erase);
 }
 
 void compositeStrokeBufferOntoLayer(RasterLayer &layer, const StrokeCompositeBuffer &buffer)

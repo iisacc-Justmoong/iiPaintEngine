@@ -36,11 +36,9 @@ for (const auto &entry : result->brushes) {
 }
 ```
 
-| Layout | Imported content | Boundaries |
-| --- | --- | --- |
-| ABR v1/v2 | Computed tip diameter/hardness/roundness/angle/spacing; sampled mask; v2 sampled name | Legacy miscellaneous flags are not modern dynamics; anti-alias-off is reported as unsupported |
-| ABR v6/v7/v9/v10, subversion 1/2 | Every supported sampled tip and its source ID | Modern descriptors, preset names/associations, patterns, folders and tool settings are not decoded |
-| Sample encoding | 8/16-bit, raw and PackBits including no-op, literal and repeat packets | 16-bit coverage is rounded to the engine's 8-bit mask and produces a warning |
+- Layout: ABR v1/v2; Imported content: Computed tip diameter/hardness/roundness/angle/spacing; sampled mask; v2 sampled name; Boundaries: Legacy miscellaneous flags are not modern dynamics; anti-alias-off is reported as unsupported
+- Layout: ABR v6/v7/v9/v10, subversion 1/2; Imported content: Every supported sampled tip and its source ID; Boundaries: Modern descriptors, preset names/associations, patterns, folders and tool settings are not decoded
+- Layout: Sample encoding; Imported content: 8/16-bit, raw and PackBits including no-op, literal and repeat packets; Boundaries: 16-bit coverage is rounded to the engine's 8-bit mask and produces a warning
 
 Modern imports always set completeSettings to false and return a warning. They
 produce usable neutral sampled-tip presets; they do not restore a complete

@@ -3,6 +3,8 @@
 //
 
 #include "HistoryStack.h"
+#include <limits>
+#include <utility>
 
 namespace {
 
@@ -32,7 +34,11 @@ bool canRedo(const HistoryStack &history)
 
 bool recordHistoryCommand(HistoryStack &history, Command command)
 {
-    if (!command.reversible) {
+    // Reserve the maximum identifier as the exhausted sentinel. Validate before
+    // clearing redo so a rejected edit cannot destroy the current branch.
+    constexpr auto exhausted = std::numeric_limits<std::uint64_t>::max();
+    if (!command.reversible || history.nextSequence == 0 || history.nextSequence == exhausted
+            || command.sequence == exhausted) {
         return false;
     }
 
@@ -44,7 +50,7 @@ bool recordHistoryCommand(HistoryStack &history, Command command)
         history.nextSequence = command.sequence + 1;
     }
 
-    history.undoCommands.push_back(command);
+    history.undoCommands.push_back(std::move(command));
     trimUndoDepth(history);
     history.cursor = history.undoCommands.size();
     return true;

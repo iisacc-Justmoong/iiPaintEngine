@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/BRUSH_EXPANSION_VALIDATION.md",
-    "sha256": "e1434779f5416e24410c948ba39494d984a8a7bebcf4bf20321cd76a55e9dd97",
-    "bytes": 6043,
-    "line_count": 109,
+    "sha256": "0d47a29f38b95e038dc835aa390c279ba6e97fed694faf3ab488d22846be50b2",
+    "bytes": 6118,
+    "line_count": 107,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -70,79 +70,84 @@
     },
     {
       "id": "b000007",
-      "kind": "table",
       "start_line": 11,
-      "end_line": 21,
-      "raw": "| Check | Result |\n| --- | --- |\n| Before-change suite | 45/45 passed |\n| Final Release suite | 48/48 passed |\n| Address/undefined/float-cast-overflow sanitizer suite | 48/48 passed |\n| Separate consumer built from a staged installed package | Passed in both builds |\n| Source/install library identity | Matching SHA-256 in both builds |\n| C++23 translation units | Release 115/115; sanitizer 112/112 |\n| Qt in direct dependencies of engine and its Native provider | None found |\n| Generated expansion gallery | Exit 0; inspected 960 x 320 PNG |\n| Whitespace/error check | git diff --check passed |\n",
-      "columns": [
-        "Check",
-        "Result"
-      ],
-      "rows": [
-        [
-          "Before-change suite",
-          "45/45 passed"
-        ],
-        [
-          "Final Release suite",
-          "48/48 passed"
-        ],
-        [
-          "Address/undefined/float-cast-overflow sanitizer suite",
-          "48/48 passed"
-        ],
-        [
-          "Separate consumer built from a staged installed package",
-          "Passed in both builds"
-        ],
-        [
-          "Source/install library identity",
-          "Matching SHA-256 in both builds"
-        ],
-        [
-          "C++23 translation units",
-          "Release 115/115; sanitizer 112/112"
-        ],
-        [
-          "Qt in direct dependencies of engine and its Native provider",
-          "None found"
-        ],
-        [
-          "Generated expansion gallery",
-          "Exit 0; inspected 960 x 320 PNG"
-        ],
-        [
-          "Whitespace/error check",
-          "git diff --check passed"
-        ]
+      "end_line": 19,
+      "raw": "- Check: Before-change suite; Result: 45/45 passed\n- Check: Final Release suite; Result: 48/48 passed\n- Check: Address/undefined/float-cast-overflow sanitizer suite; Result: 48/48 passed\n- Check: Separate consumer built from a staged installed package; Result: Passed in both builds\n- Check: Source/install library identity; Result: Matching SHA-256 in both builds\n- Check: C++23 translation units; Result: Release 115/115; sanitizer 112/112\n- Check: Qt in direct dependencies of engine and its Native provider; Result: None found\n- Check: Generated expansion gallery; Result: Exit 0; inspected 960 x 320 PNG\n- Check: Whitespace/error check; Result: git diff --check passed\n",
+      "kind": "list",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Check: Before-change suite; Result: 45/45 passed",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Check: Final Release suite; Result: 48/48 passed",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Check: Address/undefined/float-cast-overflow sanitizer suite; Result: 48/48 passed",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Check: Separate consumer built from a staged installed package; Result: Passed in both builds",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Check: Source/install library identity; Result: Matching SHA-256 in both builds",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Check: C++23 translation units; Result: Release 115/115; sanitizer 112/112",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Check: Qt in direct dependencies of engine and its Native provider; Result: None found",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Check: Generated expansion gallery; Result: Exit 0; inspected 960 x 320 PNG",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Check: Whitespace/error check; Result: git diff --check passed",
+          "checked": null
+        }
       ]
     },
     {
       "id": "b000008",
       "kind": "blank",
-      "start_line": 22,
-      "end_line": 22,
+      "start_line": 20,
+      "end_line": 20,
       "raw": "\n"
     },
     {
       "id": "b000009",
       "kind": "paragraph",
-      "start_line": 23,
-      "end_line": 26,
+      "start_line": 21,
+      "end_line": 24,
       "raw": "Machine-readable results, source hashes, library hashes and log hashes are in the\nsource checkout's build/brush-expansion-validation.json. Logs are\nbuild/brush-baseline-tests.log, build/brush-final-tests.log and\nbuild/brush-sanitizer-tests.log. Build artifacts remain under build/.\n"
     },
     {
       "id": "b000010",
       "kind": "blank",
-      "start_line": 27,
-      "end_line": 27,
+      "start_line": 25,
+      "end_line": 25,
       "raw": "\n"
     },
     {
       "id": "b000011",
       "kind": "heading",
-      "start_line": 28,
-      "end_line": 28,
+      "start_line": 26,
+      "end_line": 26,
       "raw": "## Tested behavior\n",
       "level": 2,
       "title": "Tested behavior"
@@ -150,15 +155,15 @@
     {
       "id": "b000012",
       "kind": "blank",
-      "start_line": 29,
-      "end_line": 29,
+      "start_line": 27,
+      "end_line": 27,
       "raw": "\n"
     },
     {
       "id": "b000013",
       "kind": "list",
-      "start_line": 30,
-      "end_line": 48,
+      "start_line": 28,
+      "end_line": 46,
       "raw": "- AbrBrushImportContract: legacy v1/v2 geometry and UTF-16 names (including surrogate\n  pairs); sectioned versions 6/7/9/10 with both sample subversions; raw and PackBits\n  8/16-bit coverage; literal, repeat and no-op packets; rounded 16-bit coverage;\n  source IDs and stable local IDs; rendering a decoded tip; truncation, corrupted\n  rows, count/decoded/encoded limits and byte mutations. Partial modern settings\n  are reported instead of being represented as restored presets.\n- BrushSymmetryContract: vertical, radial and mandala placement; primary index/\n  random/color preservation; exact asymmetric-tip pixel reflection; reflected\n  secondary-mask scattering; coincident-center deduplication; maximum 64-sector\n  physical-tip/airbrush behavior; transactional event-budget failure; invalid\n  settings; preset/snapshot/document persistence; real preview, cancellation and\n  pixel undo/redo.\n- BrushStabilizationContract: no movement inside the pulled-string radius;\n  straight-line subdivision behavior; optional end-position flush; time-split\n  stationary catch-up; monotonic-time rejection; invalid radius/rate; neutral\n  defaults for older preset formats; real session clock, preview and history.\n- Existing contracts: dependency direction, absence of retained trajectories,\n  codecs, input normalization, compositing, layers, material options, archives,\n  native headers, file operations and installed-package upgrade behavior.\n",
       "items": [
         {
@@ -186,29 +191,29 @@
     {
       "id": "b000014",
       "kind": "blank",
-      "start_line": 49,
-      "end_line": 49,
+      "start_line": 47,
+      "end_line": 47,
       "raw": "\n"
     },
     {
       "id": "b000015",
       "kind": "paragraph",
-      "start_line": 50,
-      "end_line": 54,
+      "start_line": 48,
+      "end_line": 52,
       "raw": "The new contracts were introduced before implementation; the initial missing-API\nbuild failure was recorded in build/brush-extension-red.log. An additional\nasymmetric dual-mask/scatter pixel case exposed an incomplete reflection; the\nsecondary scatter's original frame and complete symmetry transform were then\ncarried through projection. The final regression remains in the suite.\n"
     },
     {
       "id": "b000016",
       "kind": "blank",
-      "start_line": 55,
-      "end_line": 55,
+      "start_line": 53,
+      "end_line": 53,
       "raw": "\n"
     },
     {
       "id": "b000017",
       "kind": "heading",
-      "start_line": 56,
-      "end_line": 56,
+      "start_line": 54,
+      "end_line": 54,
       "raw": "## Installation and dependencies\n",
       "level": 2,
       "title": "Installation and dependencies"
@@ -216,57 +221,57 @@
     {
       "id": "b000018",
       "kind": "blank",
-      "start_line": 57,
-      "end_line": 57,
+      "start_line": 55,
+      "end_line": 55,
       "raw": "\n"
     },
     {
       "id": "b000019",
       "kind": "paragraph",
-      "start_line": 58,
-      "end_line": 62,
+      "start_line": 56,
+      "end_line": 60,
       "raw": "The default host provider installation was too old for the repository's existing\niiFileProviderNative >=0.6 requirement. The already-staged Native 0.8.0 package at\nSDK/iiFileProvider/build/native-p0/install was used via its package directory and\nCMAKE_PREFIX_PATH. No provider implementation change or host-package replacement\nwas performed by this brush task.\n"
     },
     {
       "id": "b000020",
       "kind": "blank",
-      "start_line": 63,
-      "end_line": 63,
+      "start_line": 61,
+      "end_line": 61,
       "raw": "\n"
     },
     {
       "id": "b000021",
       "kind": "paragraph",
-      "start_line": 64,
-      "end_line": 69,
+      "start_line": 62,
+      "end_line": 67,
       "raw": "The installed-consumer contract stages only under\nbuild/install-upgrade-contract/prefix and\nbuild/sanitizer/build/install-upgrade-contract/prefix. It checks exact configured\npackage version, new public headers, documentation, C++23 compilation, new API\nlinkage and bitmap/mask operations. Package-version checks use PROJECT_VERSION so\nconcurrent patch releases do not leave a stale literal in the test.\n"
     },
     {
       "id": "b000022",
       "kind": "blank",
-      "start_line": 70,
-      "end_line": 70,
+      "start_line": 68,
+      "end_line": 68,
       "raw": "\n"
     },
     {
       "id": "b000023",
       "kind": "paragraph",
-      "start_line": 71,
-      "end_line": 74,
+      "start_line": 69,
+      "end_line": 72,
       "raw": "The library's direct dependencies are its existing Native provider, libc++ and\nsystem libraries. Native provider direct dependencies were inspected separately;\nthis is a Qt boundary check, not a complete transitive license audit. The new\nimplementation adds no external dependency or non-C++ source.\n"
     },
     {
       "id": "b000024",
       "kind": "blank",
-      "start_line": 75,
-      "end_line": 75,
+      "start_line": 73,
+      "end_line": 73,
       "raw": "\n"
     },
     {
       "id": "b000025",
       "kind": "heading",
-      "start_line": 76,
-      "end_line": 76,
+      "start_line": 74,
+      "end_line": 74,
       "raw": "## Reproduction\n",
       "level": 2,
       "title": "Reproduction"
@@ -274,43 +279,43 @@
     {
       "id": "b000026",
       "kind": "blank",
-      "start_line": 77,
-      "end_line": 77,
+      "start_line": 75,
+      "end_line": 75,
       "raw": "\n"
     },
     {
       "id": "b000027",
       "kind": "paragraph",
-      "start_line": 78,
-      "end_line": 79,
+      "start_line": 76,
+      "end_line": 77,
       "raw": "The following commands record the earlier pre-separation source snapshot. For\nthe current independent file-provider example, see [the bitmap I/O contract](bitmap-io.md).\n"
     },
     {
       "id": "b000028",
       "kind": "blank",
-      "start_line": 80,
-      "end_line": 80,
+      "start_line": 78,
+      "end_line": 78,
       "raw": "\n"
     },
     {
       "id": "b000029",
       "kind": "paragraph",
-      "start_line": 81,
-      "end_line": 82,
+      "start_line": 79,
+      "end_line": 80,
       "raw": "Provide a compatible iiFileProviderNative package with CMAKE_PREFIX_PATH, or use\niiFileProviderNative_DIR explicitly. This machine used:\n"
     },
     {
       "id": "b000030",
       "kind": "blank",
-      "start_line": 83,
-      "end_line": 83,
+      "start_line": 81,
+      "end_line": 81,
       "raw": "\n"
     },
     {
       "id": "b000031",
       "kind": "fenced_code",
-      "start_line": 84,
-      "end_line": 93,
+      "start_line": 82,
+      "end_line": 91,
       "raw": "```sh\nexport CMAKE_PREFIX_PATH=/Volumes/Storage/Workspace/SDK/iiFileProvider/build/native-p0/install\ncmake -S . -B build -DCMAKE_BUILD_TYPE=Release\ncmake --build build --parallel 4\nctest --test-dir build --output-on-failure --parallel 4\ncmake -S . -B build/sanitizer/build -DCMAKE_BUILD_TYPE=RelWithDebInfo -DIIPAINTENGINE_SANITIZE=ON -DIIPAINTENGINE_BUILD_EXAMPLES=OFF\ncmake --build build/sanitizer/build --parallel 4\nctest --test-dir build/sanitizer/build --output-on-failure --parallel 4\nbuild/iiPaintEngineBrushExpansionGallery build/brush-expansion-gallery.png\n```\n",
       "language": "sh",
       "code": "export CMAKE_PREFIX_PATH=/Volumes/Storage/Workspace/SDK/iiFileProvider/build/native-p0/install\ncmake -S . -B build -DCMAKE_BUILD_TYPE=Release\ncmake --build build --parallel 4\nctest --test-dir build --output-on-failure --parallel 4\ncmake -S . -B build/sanitizer/build -DCMAKE_BUILD_TYPE=RelWithDebInfo -DIIPAINTENGINE_SANITIZE=ON -DIIPAINTENGINE_BUILD_EXAMPLES=OFF\ncmake --build build/sanitizer/build --parallel 4\nctest --test-dir build/sanitizer/build --output-on-failure --parallel 4\nbuild/iiPaintEngineBrushExpansionGallery build/brush-expansion-gallery.png\n",
@@ -319,29 +324,29 @@
     {
       "id": "b000032",
       "kind": "blank",
-      "start_line": 94,
-      "end_line": 94,
+      "start_line": 92,
+      "end_line": 92,
       "raw": "\n"
     },
     {
       "id": "b000033",
       "kind": "paragraph",
-      "start_line": 95,
-      "end_line": 97,
+      "start_line": 93,
+      "end_line": 95,
       "raw": "The gallery is generated from original procedural inputs: 16-fold radial at left,\n12-sector mandala in the center and stabilized dual-axis strokes at right. It is\na workflow example, not an Adobe oracle or a latency benchmark.\n"
     },
     {
       "id": "b000034",
       "kind": "blank",
-      "start_line": 98,
-      "end_line": 98,
+      "start_line": 96,
+      "end_line": 96,
       "raw": "\n"
     },
     {
       "id": "b000035",
       "kind": "heading",
-      "start_line": 99,
-      "end_line": 99,
+      "start_line": 97,
+      "end_line": 97,
       "raw": "## Explicit remaining limits\n",
       "level": 2,
       "title": "Explicit remaining limits"
@@ -349,29 +354,29 @@
     {
       "id": "b000036",
       "kind": "blank",
-      "start_line": 100,
-      "end_line": 100,
+      "start_line": 98,
+      "end_line": 98,
       "raw": "\n"
     },
     {
       "id": "b000037",
       "kind": "paragraph",
-      "start_line": 101,
-      "end_line": 106,
+      "start_line": 99,
+      "end_line": 104,
       "raw": "Modern ABR descriptors, preset/sample associations, patterns, groups, tool capture\nand ABR export are not implemented. Sixteen-bit tip data is quantized to 8-bit\ncoverage; the painting surface remains ARGB32. Physical-tip and mixing models\nretain their documented bitmap approximations. Zoom policy, GUI integration,\nWindows/Linux/mobile execution, physical tablet input, large-brush latency,\nGPU behavior and original-application parity remain outside the verified result.\n"
     },
     {
       "id": "b000038",
       "kind": "blank",
-      "start_line": 107,
-      "end_line": 107,
+      "start_line": 105,
+      "end_line": 105,
       "raw": "\n"
     },
     {
       "id": "b000039",
       "kind": "paragraph",
-      "start_line": 108,
-      "end_line": 109,
+      "start_line": 106,
+      "end_line": 107,
       "raw": "API contracts, provenance and the remaining implementation order are in\n[BRUSH_EXPANSION.md](BRUSH_EXPANSION.md).\n"
     }
   ],
@@ -398,7 +403,7 @@
       "level": 2,
       "title": "Tested behavior",
       "anchor": "tested-behavior",
-      "start_line": 28
+      "start_line": 26
     },
     {
       "block_id": "b000017",
@@ -406,7 +411,7 @@
       "level": 2,
       "title": "Installation and dependencies",
       "anchor": "installation-and-dependencies",
-      "start_line": 56
+      "start_line": 54
     },
     {
       "block_id": "b000025",
@@ -414,7 +419,7 @@
       "level": 2,
       "title": "Reproduction",
       "anchor": "reproduction",
-      "start_line": 76
+      "start_line": 74
     },
     {
       "block_id": "b000035",
@@ -422,14 +427,14 @@
       "level": 2,
       "title": "Explicit remaining limits",
       "anchor": "explicit-remaining-limits",
-      "start_line": 99
+      "start_line": 97
     }
   ],
   "indexes": {
     "directive_candidates": [
       {
         "block_id": "b000021",
-        "line": 69,
+        "line": 67,
         "text": "concurrent patch releases do not leave a stale literal in the test.",
         "basis": "lexical_match",
         "context": "paragraph"
@@ -448,63 +453,17 @@
         "label": "the bitmap I/O contract",
         "target": "bitmap-io.md",
         "kind": "relative",
-        "line": 79
+        "line": 77
       },
       {
         "block_id": "b000039",
         "label": "BRUSH_EXPANSION.md",
         "target": "BRUSH_EXPANSION.md",
         "kind": "relative",
-        "line": 109
+        "line": 107
       }
     ],
-    "tables": [
-      {
-        "block_id": "b000007",
-        "columns": [
-          "Check",
-          "Result"
-        ],
-        "rows": [
-          [
-            "Before-change suite",
-            "45/45 passed"
-          ],
-          [
-            "Final Release suite",
-            "48/48 passed"
-          ],
-          [
-            "Address/undefined/float-cast-overflow sanitizer suite",
-            "48/48 passed"
-          ],
-          [
-            "Separate consumer built from a staged installed package",
-            "Passed in both builds"
-          ],
-          [
-            "Source/install library identity",
-            "Matching SHA-256 in both builds"
-          ],
-          [
-            "C++23 translation units",
-            "Release 115/115; sanitizer 112/112"
-          ],
-          [
-            "Qt in direct dependencies of engine and its Native provider",
-            "None found"
-          ],
-          [
-            "Generated expansion gallery",
-            "Exit 0; inspected 960 x 320 PNG"
-          ],
-          [
-            "Whitespace/error check",
-            "git diff --check passed"
-          ]
-        ]
-      }
-    ]
+    "tables": []
   },
   "provenance": {
     "generator": "workspace-docs",

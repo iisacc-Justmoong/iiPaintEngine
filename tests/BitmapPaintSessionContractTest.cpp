@@ -23,24 +23,34 @@ int main()
     brush.stroke.noiseEnabled = true; brush.material.erodible.enabled = true;
     CHECK(session.setBrushPresetData(serializeBrushPreset(brush)));
     const auto original = session.file().pixels().pixels;
+    const auto originalFile = dir.io->files.at(dir.path / "paint.png");
     CHECK(session.processPointerEvent(event(PointerEventPhase::Press,16,32,0)).accepted);
-    CHECK(session.strokeActive());
+    CHECK(session.strokeActive() && session.file().pixels().pixels != original && session.file().isModified());
+    CHECK(dir.io->files.at(dir.path / "paint.png") == originalFile);
+    CHECK(session.previewPixels().pixels.data() == session.file().pixels().pixels.data());
     CHECK(session.processPointerEvent(event(PointerEventPhase::Move,48,32,1)).accepted);
-    CHECK(session.file().pixels().pixels == original);
+    CHECK(session.file().pixels().pixels == session.previewPixels().pixels);
+    CHECK(dir.io->files.at(dir.path / "paint.png") == originalFile);
     const auto preview = session.previewPixels().pixels;
     CHECK(preview != original);
     const auto release = session.processPointerEvent(event(PointerEventPhase::Release,48,32,1));
     CHECK(release.accepted && release.committed && !session.strokeActive());
     CHECK(session.file().pixels().pixels == preview);
+    BitmapFile autoSaved(dir.io);
+    CHECK(!session.file().isModified() && autoSaved.open(dir.path / "paint.png")
+          && autoSaved.pixels().pixels == preview);
+    CHECK(dir.io->files.at(dir.path / "paint.png") != originalFile);
     CHECK(session.brushPreset().material.erodible.wear > 0);
     CHECK(session.undo() && session.file().pixels().pixels == original);
     CHECK(session.redo() && session.file().pixels().pixels == preview);
     CHECK(session.save());
     BitmapFile loaded(dir.io); CHECK(loaded.open(dir.path / "paint.png") && loaded.pixels().pixels == preview);
     CHECK(session.processPointerEvent(event(PointerEventPhase::Press,16,16,2)).accepted);
+    CHECK(session.file().isModified() && session.file().pixels().pixels != preview);
     const auto wear = session.brushPreset().material.erodible.wear;
     CHECK(session.processPointerEvent(event(PointerEventPhase::Cancel,16,16,2)).accepted);
-    CHECK(session.file().pixels().pixels == preview && session.brushPreset().material.erodible.wear == wear);
+    CHECK(session.file().pixels().pixels == preview && !session.file().isModified()
+          && session.brushPreset().material.erodible.wear == wear);
     auto invalid = brush; invalid.size = std::numeric_limits<float>::quiet_NaN();
     const auto before = session.brushPresetData();
     CHECK(!session.setBrushPreset(invalid) && session.brushPresetData() == before);
@@ -61,7 +71,7 @@ int main()
     CHECK(session.processPointerEvent(event(PointerEventPhase::Press,32,32,4)).accepted);
     const auto erasedPreview = session.previewPixels().pixels;
     CHECK(erasedPreview != beforeErase);
-    CHECK(session.file().pixels().pixels == beforeErase);
+    CHECK(session.file().pixels().pixels == erasedPreview);
     CHECK(session.processPointerEvent(event(PointerEventPhase::Release,32,32,4)).committed);
     CHECK(session.file().pixels().pixels == erasedPreview);
     CHECK(session.undo() && session.file().pixels().pixels == beforeErase);

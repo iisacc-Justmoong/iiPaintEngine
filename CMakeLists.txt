@@ -16,10 +16,21 @@ option(CMAKE_EXPORT_COMPILE_COMMANDS "Generate a compilation database for develo
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 include(CTest)
+# The shared SDK contracts configure this project without imposing a public ABI dependency.
+find_package(iiSDKCore CONFIG REQUIRED COMPONENTS Contracts
+    HINTS "$ENV{HOME}/.local/SDK/iiSDKCore")
 option(IIPAINTENGINE_BUILD_SHARED "Build a shared library" ON)
 option(IIPAINTENGINE_BUILD_EXAMPLES "Build C++ bitmap examples" OFF)
 option(IIPAINTENGINE_SANITIZE "Instrument C++ sources with address and undefined behavior checks" OFF)
 option(IIPAINTENGINE_BUILD_BRUSH_TOOLS "Build the brush-authoring component" ON)
+set(_iipaint_python_default ON)
+if(EMSCRIPTEN OR CMAKE_SYSTEM_NAME STREQUAL "iOS")
+    set(_iipaint_python_default OFF)
+endif()
+option(IIPAINTENGINE_BUILD_PYTHON "Build the C ABI and install the Python bitmap API" ${_iipaint_python_default})
+if(IIPAINTENGINE_BUILD_PYTHON AND (EMSCRIPTEN OR CMAKE_SYSTEM_NAME STREQUAL "iOS"))
+    message(FATAL_ERROR "The Python bitmap API currently targets desktop Python runtimes")
+endif()
 set(IIPAINTENGINE_LIBRARY_TYPE STATIC)
 if(IIPAINTENGINE_BUILD_SHARED)
     set(IIPAINTENGINE_LIBRARY_TYPE SHARED)
@@ -47,6 +58,7 @@ endfunction()
 file(GLOB_RECURSE IIPAINTENGINE_SOURCES CONFIGURE_DEPENDS "src/*.cpp")
 # The gesture authoring component is an upper layer, not part of the streaming engine.
 list(FILTER IIPAINTENGINE_SOURCES EXCLUDE REGEX "/src/iiBrushTools/")
+list(FILTER IIPAINTENGINE_SOURCES EXCLUDE REGEX "/src/Python/")
 if(MSVC)
     set_source_files_properties(src/Brush/LocalizedBrushMath.cpp PROPERTIES COMPILE_OPTIONS "/fp:strict")
 else()
@@ -59,12 +71,13 @@ endif()
 add_library(iiPaintEngine ${IIPAINTENGINE_LIBRARY_TYPE} ${IIPAINTENGINE_SOURCES})
 iipaint_configure_shared(iiPaintEngine)
 add_library(iiPaintEngine::iiPaintEngine ALIAS iiPaintEngine)
+target_link_libraries(iiPaintEngine PRIVATE $<BUILD_INTERFACE:iiSDKCore::Contracts>)
 target_compile_features(iiPaintEngine PUBLIC cxx_std_23)
 target_include_directories(iiPaintEngine PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/iiPaintEngine>)
 target_include_directories(iiPaintEngine SYSTEM PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/third_party/stb")
-set_target_properties(iiPaintEngine PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON IMPORTED_NO_SYSTEM TRUE)
+set_target_properties(iiPaintEngine PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON IMPORTED_NO_SYSTEM TRUE POSITION_INDEPENDENT_CODE ON)
 if(APPLE AND IIPAINTENGINE_BUILD_SHARED)
     set_target_properties(iiPaintEngine PROPERTIES
         INSTALL_NAME_DIR "@rpath"
@@ -80,6 +93,29 @@ if(IIPAINTENGINE_SANITIZE)
     endif()
     target_compile_options(iiPaintEngine PUBLIC -fsanitize=address,undefined,float-cast-overflow -fno-omit-frame-pointer)
     target_link_options(iiPaintEngine PUBLIC -fsanitize=address,undefined,float-cast-overflow)
+endif()
+
+if(IIPAINTENGINE_BUILD_PYTHON)
+    # Keep the C ABI separate: native C++ consumers need neither Python nor this adapter.
+    add_library(iiPaintEngineC SHARED src/Python/PaintEngineC.cpp src/Python/RasterOperationsC.cpp)
+    add_library(iiPaintEngine::C ALIAS iiPaintEngineC)
+    target_link_libraries(iiPaintEngineC PRIVATE iiPaintEngine)
+    target_compile_features(iiPaintEngineC PRIVATE cxx_std_23)
+    target_include_directories(iiPaintEngineC PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>
+        $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/iiPaintEngine>)
+    set_target_properties(iiPaintEngineC PROPERTIES EXPORT_NAME C WINDOWS_EXPORT_ALL_SYMBOLS ON CXX_EXTENSIONS OFF)
+    if(APPLE)
+        set_target_properties(iiPaintEngineC PROPERTIES INSTALL_NAME_DIR "@rpath" BUILD_WITH_INSTALL_NAME_DIR TRUE
+            BUILD_WITH_INSTALL_RPATH TRUE INSTALL_RPATH "@loader_path")
+    elseif(UNIX)
+        set_property(TARGET iiPaintEngineC APPEND PROPERTY INSTALL_RPATH "$ORIGIN")
+    endif()
+    install(TARGETS iiPaintEngineC EXPORT iiPaintEngineCTargets
+        LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR} ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+        RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+    install(EXPORT iiPaintEngineCTargets NAMESPACE iiPaintEngine:: DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/iiPaintEngine)
+    install(FILES src/Python/iipaintengine.py DESTINATION ${CMAKE_INSTALL_LIBDIR}/python)
 endif()
 
 if(IIPAINTENGINE_BUILD_BRUSH_TOOLS)
@@ -112,7 +148,11 @@ install(TARGETS iiPaintEngine EXPORT iiPaintEngineTargets
 # Replace only the package-owned header tree when upgrading a retired API.
 install(CODE "file(REMOVE_RECURSE \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_INCLUDEDIR}/iiPaintEngine\")")
 install(FILES src/iiPaintEngine src/library.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/iiPaintEngine)
-install(DIRECTORY src/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/iiPaintEngine FILES_MATCHING PATTERN "*.h" PATTERN "iiBrushTools" EXCLUDE)
+install(DIRECTORY src/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/iiPaintEngine FILES_MATCHING PATTERN "*.h"
+    PATTERN "iiBrushTools" EXCLUDE PATTERN "Python" EXCLUDE)
+if(IIPAINTENGINE_BUILD_PYTHON)
+    install(FILES src/Python/PaintEngineC.h src/Python/RasterOperationsC.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/iiPaintEngine/Python)
+endif()
 if(IIPAINTENGINE_BUILD_BRUSH_TOOLS)
     install(FILES src/iiBrushTools/Controls.h src/iiBrushTools/Gesture.h src/iiBrushTools/PreviewQueue.h src/iiBrushTools/FrozenSource.h src/iiBrushTools/FrozenRender.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/iiPaintEngine/iiBrushTools)
 endif()
@@ -151,6 +191,21 @@ if(IIPAINTENGINE_BUILD_EXAMPLES)
     endif()
 endif()
 if(BUILD_TESTING)
+    if(IIPAINTENGINE_BUILD_PYTHON)
+        find_package(Python3 REQUIRED COMPONENTS Interpreter)
+        add_executable(iiPaintEngineCApiTests tests/Python/PaintEngineCTest.cpp)
+        target_link_libraries(iiPaintEngineCApiTests PRIVATE iiPaintEngine::C)
+        add_test(NAME iiPaintEngine.CApi COMMAND iiPaintEngineCApiTests)
+        add_executable(iiPaintEngineRasterCApiTests tests/Python/RasterOperationsCTest.cpp)
+        target_link_libraries(iiPaintEngineRasterCApiTests PRIVATE iiPaintEngine::C)
+        add_test(NAME iiPaintEngine.RasterCApi COMMAND iiPaintEngineRasterCApiTests)
+        add_test(NAME iiPaintEngine.PythonApi COMMAND ${CMAKE_COMMAND} -E env
+            "PYTHONPATH=${CMAKE_CURRENT_SOURCE_DIR}/src/Python"
+            "IIPAINTENGINE_LIBRARY=$<TARGET_FILE:iiPaintEngineC>"
+            "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/PythonApiTest.py")
+        set(_iipaint_install_python_args "-DIIPAINTENGINE_PYTHON_EXECUTABLE=${Python3_EXECUTABLE}"
+            "-DIIPAINTENGINE_INSTALL_LIBDIR=${CMAKE_INSTALL_LIBDIR}")
+    endif()
     if(NOT IIPAINTENGINE_BUILD_EXAMPLES)
         add_test(NAME iiPaintEngineDefaultTargets COMMAND ${CMAKE_COMMAND}
             "-DBUILD_DIR=${CMAKE_CURRENT_BINARY_DIR}"
@@ -236,6 +291,7 @@ if(BUILD_TESTING)
         "-DIIPAINTENGINE_GENERATOR=${CMAKE_GENERATOR}"
         "-DIIPAINTENGINE_CXX_COMPILER=${CMAKE_CXX_COMPILER}"
         "-DIIPAINTENGINE_PACKAGE_VERSION=${PROJECT_VERSION}"
+        ${_iipaint_install_python_args}
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/InstallUpgradeContractTest.cmake")
     if(APPLE)
         get_property(names DIRECTORY PROPERTY TESTS)

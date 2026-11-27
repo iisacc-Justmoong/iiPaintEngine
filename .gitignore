@@ -33,6 +33,9 @@
 *.app
 
 build*
+# Documentation is not a build artifact, including on case-insensitive filesystems.
+!docs/BuildLayout.md
+!docs/BuildLayout.agent.json
 
 # Native and WebAssembly example deployment output must stay under build/.
 /Example/bin/

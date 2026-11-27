@@ -1,4 +1,5 @@
 #include <cstddef>
+#include <limits>
 
 #include "History/HistorySnapshot.h"
 #include "History/HistoryStack.h"
@@ -137,6 +138,32 @@ int main()
     if (recordHistoryCommand(controller, notUndoable)) {
         return 1;
     }
+
+    // The maximum value is the exhausted sentinel. Rejection must not discard redo.
+    HistoryStack almostExhausted;
+    const auto maximum = std::numeric_limits<std::uint64_t>::max();
+    almostExhausted.nextSequence = maximum - 1;
+    if (!recordHistoryCommand(almostExhausted, first)
+            || almostExhausted.undoCommands.back().sequence != maximum - 1
+            || almostExhausted.nextSequence != maximum
+            || !undoHistoryCommand(almostExhausted).applied
+            || recordHistoryCommand(almostExhausted, first)
+            || almostExhausted.redoCommands.size() != 1
+            || almostExhausted.nextSequence != maximum) {
+        return 2;
+    }
+    const auto restored = redoHistoryCommand(almostExhausted);
+    if (!restored.applied || restored.command.sequence != maximum - 1
+            || almostExhausted.nextSequence != maximum) return 2;
+    HistoryStack rejectedExplicit;
+    rejectedExplicit.redoCommands.push_back(first);
+    auto maximal = first;
+    maximal.sequence = maximum;
+    if (recordHistoryCommand(rejectedExplicit, maximal) || rejectedExplicit.redoCommands.size() != 1
+            || rejectedExplicit.nextSequence != 1) return 3;
+    rejectedExplicit.nextSequence = 0;
+    if (recordHistoryCommand(rejectedExplicit, first) || rejectedExplicit.redoCommands.size() != 1
+            || rejectedExplicit.nextSequence != 0) return 4;
 
     return 0;
 }

@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/LOCAL_MASK_BRUSH.md",
-    "sha256": "bd10786c0a6d92ada62bbb3a2355d871b9100c32876ba1b944ab297084959ba5",
-    "bytes": 12286,
-    "line_count": 222,
+    "sha256": "3101f56de6135717c625f2760edfb66cfc032ba4fc0b7a8d2b4cbb1db17948ee",
+    "bytes": 12550,
+    "line_count": 220,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -145,94 +145,89 @@
     },
     {
       "id": "b000017",
-      "kind": "table",
       "start_line": 69,
-      "end_line": 80,
-      "raw": "| Option | Default | Domain and effect |\n|---|---:|---|\n| `sizePixels` | 24 | Diameter [0.01,4096] document pixels |\n| `feather` | 1 | [0,1], radial edge transition fraction |\n| `flow` | 1 | [0,1], per-dab rate; zero is inert |\n| `density` | 1 | [0,1], absolute Add coverage ceiling |\n| `strokeOpacity` | 1 | [0,1], entire stroke's maximum contribution |\n| `pressureAffectsSize` | false | Reuse existing pressure-to-size dynamics |\n| `pressureAffectsOpacity` | false | Reuse per-dab pressure opacity ceiling |\n| `autoMask` | false | Enable fixed start-color guidance |\n| `autoMaskTolerance` | .15 | [0,1], normalized RGB RMS distance threshold |\n| `mode` | Add | Add or Erase; eraser pointer forces Erase for its stroke |\n",
-      "columns": [
-        "Option",
-        "Default",
-        "Domain and effect"
-      ],
-      "rows": [
-        [
-          "`sizePixels`",
-          "24",
-          "Diameter [0.01,4096] document pixels"
-        ],
-        [
-          "`feather`",
-          "1",
-          "[0,1], radial edge transition fraction"
-        ],
-        [
-          "`flow`",
-          "1",
-          "[0,1], per-dab rate; zero is inert"
-        ],
-        [
-          "`density`",
-          "1",
-          "[0,1], absolute Add coverage ceiling"
-        ],
-        [
-          "`strokeOpacity`",
-          "1",
-          "[0,1], entire stroke's maximum contribution"
-        ],
-        [
-          "`pressureAffectsSize`",
-          "false",
-          "Reuse existing pressure-to-size dynamics"
-        ],
-        [
-          "`pressureAffectsOpacity`",
-          "false",
-          "Reuse per-dab pressure opacity ceiling"
-        ],
-        [
-          "`autoMask`",
-          "false",
-          "Enable fixed start-color guidance"
-        ],
-        [
-          "`autoMaskTolerance`",
-          ".15",
-          "[0,1], normalized RGB RMS distance threshold"
-        ],
-        [
-          "`mode`",
-          "Add",
-          "Add or Erase; eraser pointer forces Erase for its stroke"
-        ]
+      "end_line": 78,
+      "raw": "- Option: `sizePixels`; Default: 24; Domain and effect: Diameter [0.01,4096] document pixels\n- Option: `feather`; Default: 1; Domain and effect: [0,1], radial edge transition fraction\n- Option: `flow`; Default: 1; Domain and effect: [0,1], per-dab rate; zero is inert\n- Option: `density`; Default: 1; Domain and effect: [0,1], absolute Add coverage ceiling\n- Option: `strokeOpacity`; Default: 1; Domain and effect: [0,1], entire stroke's maximum contribution\n- Option: `pressureAffectsSize`; Default: false; Domain and effect: Reuse existing pressure-to-size dynamics\n- Option: `pressureAffectsOpacity`; Default: false; Domain and effect: Reuse per-dab pressure opacity ceiling\n- Option: `autoMask`; Default: false; Domain and effect: Enable fixed start-color guidance\n- Option: `autoMaskTolerance`; Default: .15; Domain and effect: [0,1], normalized RGB RMS distance threshold\n- Option: `mode`; Default: Add; Domain and effect: Add or Erase; eraser pointer forces Erase for its stroke\n",
+      "kind": "list",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Option: `sizePixels`; Default: 24; Domain and effect: Diameter [0.01,4096] document pixels",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Option: `feather`; Default: 1; Domain and effect: [0,1], radial edge transition fraction",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Option: `flow`; Default: 1; Domain and effect: [0,1], per-dab rate; zero is inert",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Option: `density`; Default: 1; Domain and effect: [0,1], absolute Add coverage ceiling",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Option: `strokeOpacity`; Default: 1; Domain and effect: [0,1], entire stroke's maximum contribution",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Option: `pressureAffectsSize`; Default: false; Domain and effect: Reuse existing pressure-to-size dynamics",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Option: `pressureAffectsOpacity`; Default: false; Domain and effect: Reuse per-dab pressure opacity ceiling",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Option: `autoMask`; Default: false; Domain and effect: Enable fixed start-color guidance",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Option: `autoMaskTolerance`; Default: .15; Domain and effect: [0,1], normalized RGB RMS distance threshold",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Option: `mode`; Default: Add; Domain and effect: Add or Erase; eraser pointer forces Erase for its stroke",
+          "checked": null
+        }
       ]
     },
     {
       "id": "b000018",
       "kind": "blank",
-      "start_line": 81,
-      "end_line": 81,
+      "start_line": 79,
+      "end_line": 79,
       "raw": "\n"
     },
     {
       "id": "b000019",
       "kind": "paragraph",
-      "start_line": 82,
-      "end_line": 86,
+      "start_line": 80,
+      "end_line": 84,
       "raw": "Invalid enum, nonfinite and out-of-domain options are rejected without replacing\nselected settings. Selecting options during a stroke affects the next stroke;\nactive options and sampled color remain frozen. Default flow 1 is an SDK choice:\nrecovered common and panel declarations differ (1 and .5), so no effective\nLightroom UI default is claimed.\n"
     },
     {
       "id": "b000020",
       "kind": "blank",
-      "start_line": 87,
-      "end_line": 87,
+      "start_line": 85,
+      "end_line": 85,
       "raw": "\n"
     },
     {
       "id": "b000021",
       "kind": "heading",
-      "start_line": 88,
-      "end_line": 88,
+      "start_line": 86,
+      "end_line": 86,
       "raw": "## Float pixel model\n",
       "level": 2,
       "title": "Float pixel model"
@@ -240,71 +235,71 @@
     {
       "id": "b000022",
       "kind": "blank",
-      "start_line": 89,
-      "end_line": 89,
+      "start_line": 87,
+      "end_line": 87,
       "raw": "\n"
     },
     {
       "id": "b000023",
       "kind": "paragraph",
-      "start_line": 90,
-      "end_line": 93,
+      "start_line": 88,
+      "end_line": 91,
       "raw": "The session resolves a procedural round `BrushPreset` and reuses\n`InputStrokeBuilder`, `RasterDabStream`, `BrushDab` placement and dab device-pixel\nbounds. Its preset placement density is always 1. **`BrushPreset::density`\nretains its existing dab-placement meaning** and serialization.\n"
     },
     {
       "id": "b000024",
       "kind": "blank",
-      "start_line": 94,
-      "end_line": 94,
+      "start_line": 92,
+      "end_line": 92,
       "raw": "\n"
     },
     {
       "id": "b000025",
       "kind": "paragraph",
-      "start_line": 95,
-      "end_line": 100,
+      "start_line": 93,
+      "end_line": 98,
       "raw": "For normalized radius distance `r`, the edge coverage is\n`clamp((1-r)*radius + .5,0,1)`. Feather 0 keeps this antialiased hard edge;\npositive feather multiplies by `clamp((1-r)/feather,0,1)`. This follows the\nexisting procedural round-tip geometry and half-pixel edge model while keeping\nfloat precision. Subpixel areas are approximate, not analytic area integrals.\nOnly pixels intersecting the mask are visited. Flow is not quantized into ARGB8.\n"
     },
     {
       "id": "b000026",
       "kind": "blank",
-      "start_line": 101,
-      "end_line": 101,
+      "start_line": 99,
+      "end_line": 99,
       "raw": "\n"
     },
     {
       "id": "b000027",
       "kind": "paragraph",
-      "start_line": 102,
-      "end_line": 105,
+      "start_line": 100,
+      "end_line": 103,
       "raw": "For one dab, `a = flow * geometricCoverage * guidanceWeight`. Pending stroke\ncoverage accumulates as `P + (1-P)*a`, limited by the dab's opacity ceiling.\nAccumulation never decreases an existing `P` when a later dab has a lower\nopacity ceiling. With pressure opacity disabled, the ceiling is 1.\n"
     },
     {
       "id": "b000028",
+      "kind": "blank",
+      "start_line": 104,
+      "end_line": 104,
+      "raw": "\n"
+    },
+    {
+      "id": "b000029",
+      "kind": "paragraph",
+      "start_line": 105,
+      "end_line": 105,
+      "raw": "Let `B` be committed coverage, `D` density and `O` stroke opacity:\n"
+    },
+    {
+      "id": "b000030",
       "kind": "blank",
       "start_line": 106,
       "end_line": 106,
       "raw": "\n"
     },
     {
-      "id": "b000029",
-      "kind": "paragraph",
-      "start_line": 107,
-      "end_line": 107,
-      "raw": "Let `B` be committed coverage, `D` density and `O` stroke opacity:\n"
-    },
-    {
-      "id": "b000030",
-      "kind": "blank",
-      "start_line": 108,
-      "end_line": 108,
-      "raw": "\n"
-    },
-    {
       "id": "b000031",
       "kind": "list",
-      "start_line": 109,
-      "end_line": 110,
+      "start_line": 107,
+      "end_line": 108,
       "raw": "- Add preview is `B + max(0,D-B)*(O*P)`.\n- Erase preview is `B*(1-O*P)`; density is ignored in Erase mode.\n",
       "items": [
         {
@@ -322,43 +317,43 @@
     {
       "id": "b000032",
       "kind": "blank",
-      "start_line": 111,
-      "end_line": 111,
+      "start_line": 109,
+      "end_line": 109,
       "raw": "\n"
     },
     {
       "id": "b000033",
       "kind": "paragraph",
-      "start_line": 112,
-      "end_line": 119,
+      "start_line": 110,
+      "end_line": 117,
       "raw": "Add cannot exceed `max(B,D)` or reduce a pixel above a newly selected lower\ndensity. Repeated dabs within a stroke cannot bypass stroke opacity. A later\nstroke uses the new committed `B` and can progress further toward density.\nFrom zero, flow 1/density .6/stroke opacity .25 gives .15 on the first stroke\nand .2625 on the next; repeated passes in the first stroke stay at .15.\nErase actually decreases float coverage. An unchanged position emits no extra\ndistance-based dab; the API creates no timer or input queue. Existing per-event\n65,536-dab limits reject excessive input before mask pixels change.\n"
     },
     {
       "id": "b000034",
       "kind": "blank",
-      "start_line": 120,
-      "end_line": 120,
+      "start_line": 118,
+      "end_line": 118,
       "raw": "\n"
     },
     {
       "id": "b000035",
       "kind": "paragraph",
-      "start_line": 121,
-      "end_line": 129,
+      "start_line": 119,
+      "end_line": 127,
       "raw": "Optional pressure switches reuse `BrushDynamics::pressureToSize` and\n`pressureToOpacity`, each set to 1 when enabled. They do not change the existing\ndynamics model. Mouse input uses neutral pressure 1; synthetic tablet input\nsupplies its measured pressure, normalized by existing dynamics. Tablet tests\ncompare pressure .25/1 at the same configured diameter, test actual coverage\nand footprint changes, and ensure later lighter contact cannot reduce prior\nAdd coverage. Disabled switches are neutral. Hover and touch follow the\nexisting input builder's non-painting policy. Cancel always discards pending\npixels. No physical tablet or Adobe pressure-response parity is claimed.\n"
     },
     {
       "id": "b000036",
       "kind": "blank",
-      "start_line": 130,
-      "end_line": 130,
+      "start_line": 128,
+      "end_line": 128,
       "raw": "\n"
     },
     {
       "id": "b000037",
       "kind": "heading",
-      "start_line": 131,
-      "end_line": 131,
+      "start_line": 129,
+      "end_line": 129,
       "raw": "## AutoMask and source guidance\n",
       "level": 2,
       "title": "AutoMask and source guidance"
@@ -366,57 +361,57 @@
     {
       "id": "b000038",
       "kind": "blank",
-      "start_line": 132,
-      "end_line": 132,
+      "start_line": 130,
+      "end_line": 130,
       "raw": "\n"
     },
     {
       "id": "b000039",
       "kind": "paragraph",
-      "start_line": 133,
-      "end_line": 138,
+      "start_line": 131,
+      "end_line": 136,
       "raw": "`setColorGuidance(std::span<const std::uint32_t>)` copies straight ARGB32 source\npixels with the mask's exact pixel count. Caller storage may be released after\nthe call. Replacing/clearing guidance while a stroke is active is rejected.\nAutoMask requires a start inside the source on a nonzero-alpha pixel and\ncaptures that nearest integer-center RGB once. Later movement keeps it fixed;\nthe next stroke samples a new reference.\n"
     },
     {
       "id": "b000040",
       "kind": "blank",
-      "start_line": 139,
-      "end_line": 139,
+      "start_line": 137,
+      "end_line": 137,
       "raw": "\n"
     },
     {
       "id": "b000041",
       "kind": "paragraph",
-      "start_line": 140,
-      "end_line": 143,
+      "start_line": 138,
+      "end_line": 141,
       "raw": "For each touched source pixel, normalized RGB RMS distance `d` is compared with\ntolerance `t`. Positive `t` uses `1-smoothstep(clamp(d/t,0,1))`, multiplied by\nsource alpha. Tolerance zero accepts exact RGB only. Alpha-zero source pixels\nalways contribute zero; hidden RGB cannot seed or enter an automatic mask.\n"
     },
     {
       "id": "b000042",
       "kind": "blank",
-      "start_line": 144,
-      "end_line": 144,
+      "start_line": 142,
+      "end_line": 142,
       "raw": "\n"
     },
     {
       "id": "b000043",
       "kind": "paragraph",
-      "start_line": 145,
-      "end_line": 151,
+      "start_line": 143,
+      "end_line": 149,
       "raw": "This is a soft color-edge restriction of actual brushed pixels. It does not\nsegment objects, flood-fill connected regions, recognize subjects, run AI,\ntransform ICC profiles or use a perceptually uniform color space. Similar\ndisconnected colors can be painted when touched. Image noise, lighting and\nsupplied color space affect selection. Callers should supply a stable original\nimage rather than a changing correction preview. Adobe AutoMask pixel parity\nhas not been established.\n"
     },
     {
       "id": "b000044",
       "kind": "blank",
-      "start_line": 152,
-      "end_line": 152,
+      "start_line": 150,
+      "end_line": 150,
       "raw": "\n"
     },
     {
       "id": "b000045",
       "kind": "heading",
-      "start_line": 153,
-      "end_line": 153,
+      "start_line": 151,
+      "end_line": 151,
       "raw": "## Pixel lifecycle and history\n",
       "level": 2,
       "title": "Pixel lifecycle and history"
@@ -424,71 +419,71 @@
     {
       "id": "b000046",
       "kind": "blank",
-      "start_line": 154,
-      "end_line": 154,
+      "start_line": 152,
+      "end_line": 152,
       "raw": "\n"
     },
     {
       "id": "b000047",
       "kind": "paragraph",
-      "start_line": 155,
-      "end_line": 160,
+      "start_line": 153,
+      "end_line": 158,
       "raw": "Every accepted event synchronously updates touched pending/preview pixels;\n`mask()` remains committed until release or `commitStroke()`. Release at an\nunchanged position commits exactly the preview. Release at a new position\nfirst paints the final segment. Empty/unchanged strokes create no history.\nCancel restores committed pixels in the changed preview rectangle and returns\nthat rectangle in `MaskPaintUpdate::dirtyBounds`.\n"
     },
     {
       "id": "b000048",
       "kind": "blank",
-      "start_line": 161,
-      "end_line": 161,
+      "start_line": 159,
+      "end_line": 159,
       "raw": "\n"
     },
     {
       "id": "b000049",
       "kind": "paragraph",
-      "start_line": 162,
-      "end_line": 167,
+      "start_line": 160,
+      "end_line": 165,
       "raw": "Undo/redo exchange dirty-rectangle float pixel patches. Clear is undoable;\nnew commits discard redo. Undo/redo/clear discard unfinished input. The input\nbuilder owns one active flag, and the existing stream owns one preceding point\nplus scalar placement state. Guidance, pending state and history contain\npixels; there is no point list, pointer event history or replayable stroke.\nInvalid finite/range/timestamp/dab-budget input preserves existing mask pixels.\n"
     },
     {
       "id": "b000050",
       "kind": "blank",
-      "start_line": 168,
-      "end_line": 168,
+      "start_line": 166,
+      "end_line": 166,
       "raw": "\n"
     },
     {
       "id": "b000051",
       "kind": "paragraph",
-      "start_line": 169,
-      "end_line": 177,
+      "start_line": 167,
+      "end_line": 175,
       "raw": "The session reuses its committed, preview and pending planes for the lifetime\nof a mask. Pending coverage has its own dirty rectangle because deposits can\naccumulate without changing visible coverage, such as on a saturated mask.\nCommit clears only that pending rectangle. Cancel and a replacement press also\nrestore the changed preview rectangle. Undo and redo restore any active\npreview before updating both planes inside the history patch. Reset work is\nproportional to the affected rectangles. Clearing the whole mask explicitly\nchanges both visible planes across its full dimensions. C++ consumers must be\nrebuilt when linking the updated class layout.\n"
     },
     {
       "id": "b000052",
       "kind": "blank",
-      "start_line": 178,
-      "end_line": 178,
+      "start_line": 176,
+      "end_line": 176,
       "raw": "\n"
     },
     {
       "id": "b000053",
       "kind": "paragraph",
-      "start_line": 179,
-      "end_line": 184,
+      "start_line": 177,
+      "end_line": 182,
       "raw": "The session owns three mask planes, an optional ARGB guidance plane and\napplication-lifetime pixel history. Callers must budget large masks/history;\nthere is no automatic backing store, history eviction or concurrent-mutation\ncontract. Borrowed coverage spans remain valid only while pixel storage is\nvalid and the caller synchronizes access. The engine owns no window, render\nthread, clock, external adjustment SDK or user image file.\n"
     },
     {
       "id": "b000054",
       "kind": "blank",
-      "start_line": 185,
-      "end_line": 185,
+      "start_line": 183,
+      "end_line": 183,
       "raw": "\n"
     },
     {
       "id": "b000055",
       "kind": "heading",
-      "start_line": 186,
-      "end_line": 186,
+      "start_line": 184,
+      "end_line": 184,
       "raw": "## Tests and installation\n",
       "level": 2,
       "title": "Tests and installation"
@@ -496,43 +491,43 @@
     {
       "id": "b000056",
       "kind": "blank",
-      "start_line": 187,
-      "end_line": 187,
+      "start_line": 185,
+      "end_line": 185,
       "raw": "\n"
     },
     {
       "id": "b000057",
       "kind": "paragraph",
-      "start_line": 188,
-      "end_line": 199,
+      "start_line": 186,
+      "end_line": 197,
       "raw": "`MaskPaintSessionContract` checks actual diameter/feather pixels, low-flow\nfloat precision, repeated accumulation, independent caps, stroke reentry,\nerasure, preview/commit/cancel, pixel history, option snapshots, pressure and\nfailure preservation. It also checks actual reset writes with guard values,\nverifies hidden accumulation is cleared, and compares every float bit of a\n2048 × 1536 mask after small strokes and history edits. `MaskAutoMaskContract`\nchecks contrasting edges, reference\nfreezing/resampling, source-copy lifetime, tolerance, partial/zero alpha and\nmissing/invalid guidance. Public umbrella and staged install consumer tests\ncompile and execute the new API. Full Release and ASan/UBSan suites run under\n`build/`; install tests write only to `build/` staging prefixes. Host fixtures\ndo not establish physical pen input or Lightroom runtime parity.\n"
     },
     {
       "id": "b000058",
       "kind": "blank",
-      "start_line": 200,
-      "end_line": 200,
+      "start_line": 198,
+      "end_line": 198,
       "raw": "\n"
     },
     {
       "id": "b000059",
       "kind": "paragraph",
-      "start_line": 201,
-      "end_line": 204,
+      "start_line": 199,
+      "end_line": 202,
       "raw": "On macOS the shared target explicitly uses `@rpath/libiiPaintEngine.dylib` for\nboth build and install IDs. An old cache's absolute install-name directory must\nnot bind a newly linked consumer to an earlier installed SDK. The staged\ninstallation contract verifies this actual ID before compiling the consumer.\n"
     },
     {
       "id": "b000060",
       "kind": "blank",
-      "start_line": 205,
-      "end_line": 205,
+      "start_line": 203,
+      "end_line": 203,
       "raw": "\n"
     },
     {
       "id": "b000061",
       "kind": "heading",
-      "start_line": 206,
-      "end_line": 206,
+      "start_line": 204,
+      "end_line": 204,
       "raw": "## Scanline rasterization\n",
       "level": 2,
       "title": "Scanline rasterization"
@@ -540,43 +535,43 @@
     {
       "id": "b000062",
       "kind": "blank",
-      "start_line": 207,
-      "end_line": 207,
+      "start_line": 205,
+      "end_line": 205,
       "raw": "\n"
     },
     {
       "id": "b000063",
       "kind": "paragraph",
-      "start_line": 208,
-      "end_line": 210,
+      "start_line": 206,
+      "end_line": 208,
       "raw": "Each event selects its Auto Mask path before visiting any pixels. The unguided\npath uses geometry and coverage alone. The guided path reads colors where the\ngeometric coverage is positive. Overlapping dabs are composited in stream order.\n"
     },
     {
       "id": "b000064",
       "kind": "blank",
-      "start_line": 211,
-      "end_line": 211,
+      "start_line": 209,
+      "end_line": 209,
       "raw": "\n"
     },
     {
       "id": "b000065",
       "kind": "paragraph",
-      "start_line": 212,
-      "end_line": 215,
+      "start_line": 210,
+      "end_line": 213,
       "raw": "The distance pass evaluates normalized squared distances in blocks of up to 32\npixels from each clipped row. Compilers can vectorize their double-precision\nsquare roots. The scalar `hypot` formula handles the narrow band around the zero\ncoverage cutoff, where rounding can change whether a pixel needs a write.\n"
     },
     {
       "id": "b000066",
       "kind": "blank",
-      "start_line": 216,
-      "end_line": 216,
+      "start_line": 214,
+      "end_line": 214,
       "raw": "\n"
     },
     {
       "id": "b000067",
       "kind": "paragraph",
-      "start_line": 217,
-      "end_line": 222,
+      "start_line": 215,
+      "end_line": 220,
       "raw": "Each row contributes the first and last changed X coordinates of its preview\npixels and its newly nonzero pending pixels. This keeps the two dirty rectangles\nindependent and bounds their merges by the number of rows processed per dab.\n`MaskDabRaster` compares both float planes within 1 ULP of the original scalar\ncalculation and compares the rectangles exactly. Its cases cover clipping,\nrotated ellipses, overlapping dabs, feathering, Add, Erase, and Auto Mask.\n"
     }
   ],
@@ -611,7 +606,7 @@
       "level": 2,
       "title": "Float pixel model",
       "anchor": "float-pixel-model",
-      "start_line": 88
+      "start_line": 86
     },
     {
       "block_id": "b000037",
@@ -619,7 +614,7 @@
       "level": 2,
       "title": "AutoMask and source guidance",
       "anchor": "automask-and-source-guidance",
-      "start_line": 131
+      "start_line": 129
     },
     {
       "block_id": "b000045",
@@ -627,7 +622,7 @@
       "level": 2,
       "title": "Pixel lifecycle and history",
       "anchor": "pixel-lifecycle-and-history",
-      "start_line": 153
+      "start_line": 151
     },
     {
       "block_id": "b000055",
@@ -635,7 +630,7 @@
       "level": 2,
       "title": "Tests and installation",
       "anchor": "tests-and-installation",
-      "start_line": 186
+      "start_line": 184
     },
     {
       "block_id": "b000061",
@@ -643,7 +638,7 @@
       "level": 2,
       "title": "Scanline rasterization",
       "anchor": "scanline-rasterization",
-      "start_line": 206
+      "start_line": 204
     }
   ],
   "indexes": {
@@ -671,49 +666,49 @@
       },
       {
         "block_id": "b000027",
-        "line": 104,
+        "line": 102,
         "text": "Accumulation never decreases an existing `P` when a later dab has a lower",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000035",
-        "line": 122,
+        "line": 120,
         "text": "`pressureToOpacity`, each set to 1 when enabled. They do not change the existing",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000043",
-        "line": 149,
+        "line": 147,
         "text": "supplied color space affect selection. Callers should supply a stable original",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000051",
-        "line": 176,
+        "line": 174,
         "text": "changes both visible planes across its full dimensions. C++ consumers must be",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000053",
-        "line": 180,
+        "line": 178,
         "text": "application-lifetime pixel history. Callers must budget large masks/history;",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000057",
-        "line": 199,
+        "line": 197,
         "text": "do not establish physical pen input or Lightroom runtime parity.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000059",
-        "line": 202,
+        "line": 200,
         "text": "both build and install IDs. An old cache's absolute install-name directory must",
         "basis": "lexical_match",
         "context": "paragraph"
@@ -757,68 +752,7 @@
         "line": 29
       }
     ],
-    "tables": [
-      {
-        "block_id": "b000017",
-        "columns": [
-          "Option",
-          "Default",
-          "Domain and effect"
-        ],
-        "rows": [
-          [
-            "`sizePixels`",
-            "24",
-            "Diameter [0.01,4096] document pixels"
-          ],
-          [
-            "`feather`",
-            "1",
-            "[0,1], radial edge transition fraction"
-          ],
-          [
-            "`flow`",
-            "1",
-            "[0,1], per-dab rate; zero is inert"
-          ],
-          [
-            "`density`",
-            "1",
-            "[0,1], absolute Add coverage ceiling"
-          ],
-          [
-            "`strokeOpacity`",
-            "1",
-            "[0,1], entire stroke's maximum contribution"
-          ],
-          [
-            "`pressureAffectsSize`",
-            "false",
-            "Reuse existing pressure-to-size dynamics"
-          ],
-          [
-            "`pressureAffectsOpacity`",
-            "false",
-            "Reuse per-dab pressure opacity ceiling"
-          ],
-          [
-            "`autoMask`",
-            "false",
-            "Enable fixed start-color guidance"
-          ],
-          [
-            "`autoMaskTolerance`",
-            ".15",
-            "[0,1], normalized RGB RMS distance threshold"
-          ],
-          [
-            "`mode`",
-            "Add",
-            "Add or Erase; eraser pointer forces Erase for its stroke"
-          ]
-        ]
-      }
-    ]
+    "tables": []
   },
   "provenance": {
     "generator": "workspace-docs",

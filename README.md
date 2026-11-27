@@ -11,7 +11,12 @@ foreground pigment or hidden-RGB fringes. See [wet brush sampling](docs/WET_BRUS
 The 0.5.2 [selection and raster-edit corrections](docs/SELECTION_RASTER_EDIT.md) remain included.
 
 
-iiPaintEngine is a C++23 bitmap painting library. Its public API uses the C++ standard library; its bundled image codec is MIT-licensed stb, compiled inside a C++23 translation unit. File access is supplied through `BitmapFileIO`; applications may connect the separate iiFileProvider adapter. The engine has no peer SDK, GUI framework, event loop or image plugin dependency.
+iiPaintEngine is a C++23 bitmap painting library. Its public API uses the C++ standard library; its bundled image codec is MIT-licensed stb, compiled inside a C++23 translation unit. File access is supplied through `BitmapFileIO`; applications may connect the separate iiFileProvider adapter. Its build references the iiSDKCore Contracts target; the installed engine's public API does not require that target, a GUI framework, event loop or image plugin.
+
+Selection, pixel editing, perspective and mesh transforms, and brush preset
+capture are available as non-destructive C++ and Python operations. The caller
+owns the input, returned patches, session state and history orchestration. See
+the [raster operations contract](docs/RASTER_OPERATIONS.md).
 
 Brush authoring is also available as the optional `iiPaintEngine::BrushTools`
 component, integrated from iiBrushTools. It provides whole-gesture taper,
@@ -24,18 +29,31 @@ find_package(iiPaintEngine 0.5 CONFIG REQUIRED COMPONENTS BrushTools)
 target_link_libraries(my_app PRIVATE iiPaintEngine::BrushTools)
 ```
 
-Set `IIPAINTENGINE_BUILD_BRUSH_TOOLS=OFF` to build only the base engine.
+Set `IIPAINTENGINE_BUILD_BRUSH_TOOLS=OFF` to omit the authoring component.
+
+An optional desktop C ABI and Python bitmap session expose streaming input,
+live pixels, bounded history, presets and encoded image bytes. They use no
+host file access and do not add a Python dependency to the C++ engine. See the
+[Python and hardening guide](docs/PAINT_ENGINE_HARDENING.md).
 
 ## Build and install
 
-A C++23 compiler and standard library with `std::expected`, and CMake 3.31 or later are required. The engine builds without other SDK packages. Build artifacts belong under `build/`; runtime and test resources belong under `resources/`. Example applications are disabled by default and can be explicitly enabled with `-DIIPAINTENGINE_BUILD_EXAMPLES=ON`. See [build layout](docs/BuildLayout.md) for the remaining legacy test-staging limitations.
+A C++23 compiler and standard library with `std::expected`, CMake 3.31 or later, and the iiSDKCore Contracts package are required to build. Set `CMAKE_PREFIX_PATH` to the iiSDKCore installation when it is not under `~/.local/SDK/iiSDKCore`. Build artifacts belong under `build/`; runtime and test resources belong under `resources/`. Example applications are disabled by default and can be explicitly enabled with `-DIIPAINTENGINE_BUILD_EXAMPLES=ON`. See [build layout](docs/BuildLayout.md) for the remaining legacy test-staging limitations.
+
+The Python adapter is enabled by default on desktop and can be disabled with
+`-DIIPAINTENGINE_BUILD_PYTHON=OFF`; its tests require a Python 3 interpreter.
 
 ```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel
+iisdk-builder build --mode library --project . --project-build-directory --platform host
 ctest --test-dir build --output-on-failure
-cmake --install build
 ```
+
+The direct-build option requires a current iiSDKBuilder. It retains a compatible
+existing CMake cache and stages its install under `build/`; it does not install
+the package into the configured system prefix.
+
+After building, `python3 install.py --prefix /path/to/prefix` is an equivalent
+cross-platform installer; omit `--prefix` to use the configured CMake prefix.
 
 The default top-level install prefix is `~/.local/SDK/iiPaintEngine`. The exported package requires C++23 transitively and uses a single native layout: `include/iiPaintEngine`, `lib`, and `lib/cmake/iiPaintEngine`. It does not select prebuilt Qt platform packages. To consume a package built for the application's platform:
 
@@ -51,7 +69,7 @@ An earlier macOS installation mirrored the native package under `platforms/macos
 
 ## Bitmap painting
 
-`BitmapPaintSession` owns an open `BitmapFile`, the selected brush, immediate preview pixels, pending stroke pixels, and dirty-rectangle pixel history. Every delivered pointer event is rasterized synchronously. An application controls its window, display, clock, and input delivery separately.
+`BitmapPaintSession` owns an open `BitmapFile`, the selected brush, stroke-start pixels, an accumulation buffer, and dirty-rectangle pixel history. Every accepted pointer event synchronously writes its rasterized samples into the actual open bitmap. An application controls its window, display, clock, and input delivery separately.
 
 An application provides a `BitmapFileIO` implementation. The separately built
 [file-provider adapter](Example/FileProvider/) supplies atomic publication and
@@ -86,12 +104,15 @@ int main()
     if (!paint.processPointerEvent(event).accepted) return 3;
     event.phase = PointerEventPhase::Release;
     event.primaryButtonDown = false;
-    if (!paint.processPointerEvent(event).committed) return 4;
-    return paint.save() ? 0 : 5;
+    const auto finished = paint.processPointerEvent(event);
+    if (!finished.accepted || !finished.committed) return 4;
+    return 0;
 }
 ```
 
-During a stroke, `previewPixels()` exposes the composed preview while `file().pixels()` remains committed. Release commits exactly those preview pixels. Cancel discards pending pixels. Undo/redo exchange pixel patches, without replaying input. A preset or color selected during a stroke applies to the next stroke; the active brush is a snapshot. Successful erodible-tip commits carry wear to the selected preset unless it changed during the stroke.
+During a stroke, `file().pixels()` contains the live edits and the compatibility view `previewPixels()` aliases those same pixels. A changed release records one undoable pixel delta, then synchronously saves the whole image to the open path using default write options. No-change and cancelled strokes do not auto-save. Cancel restores the stroke-start pixels. Explicit `save()` or `saveAs()` during a stroke writes its current pixels; cancelling afterward marks the restored bitmap modified when it differs from the saved file. Undo, redo and clear exchange pixel patches without replaying input and require an explicit save unless a later changed stroke auto-saves them. A preset or color selected during a stroke applies to the next stroke; the active brush is a snapshot. Successful erodible-tip commits carry wear to the selected preset unless it changed during the stroke.
+
+On automatic-save failure the release returns `accepted == false`, `committed == true` and `code == EngineErrorCode::IoFailure`: the live pixels and undo entry remain available, and `lastError()` explains the failure. Retry `save()` or use `saveAs()` for a writable format. Read-only input formats such as GIF and PSD require `saveAs()`; JPEG and other lossy or alpha-flattening writers use their normal default encoding options, and metadata is not preserved. Automatic saving encodes the complete image and can allocate image-sized buffers, so release latency grows with canvas size.
 
 Input coordinates are document pixels and time is monotonic seconds. Use the standard C++ viewport transforms when mapping a window's coordinates. For stationary airbrush emission or enabled pulled-string catch-up call `advanceTime(seconds)` from the application's clock. The engine does not create timers or coalesce events. Applications must deliver every measured event they need rendered.
 
@@ -106,7 +127,7 @@ PointerEvent → current StrokePoint → RasterDabStream (one preceding point)
 → BrushDab bitmap stamps → RasterSample pixels → StrokeCompositeBuffer → RasterLayer
 ```
 
-Neither `InputStrokeBuilder` nor `RasterDabStream` owns a point collection. A dab is projected and discarded in the current call. Pending preview and history retain pixels; they do not retain paths, vector shapes, future coordinates, or replayable drawing commands. External text, SVG, and shapes must be rasterized before crossing the engine boundary. Causal smoothing uses one preceding filtered point and one current raw pointer target.
+Neither `InputStrokeBuilder` nor `RasterDabStream` owns a point collection. A dab is projected and discarded in the current call. Stroke accumulation, the stroke-start snapshot and history retain pixels; they do not retain paths, vector shapes, future coordinates, or replayable drawing commands. External text, SVG, and shapes must be rasterized before crossing the engine boundary. Causal smoothing uses one preceding filtered point and one current raw pointer target.
 
 ## Brushes and documents
 
@@ -128,10 +149,8 @@ cancel and raster history paths.
 
 Format detection uses file contents, including extensionless files and misleading extensions. `BitmapFile` owns `std::filesystem::path`, a detected format name, editable ARGB32 pixels, and modification state. Its queries return a fixed registry matching the included codecs.
 
-| Operation | Formats |
-|---|---|
-| Read | BMP, GIF, HDR, JPEG, PIC, PNG, binary PNM (P5/P6), PSD, TGA |
-| Write / save in place | BMP, HDR, JPEG, PNG, binary PNM (P6), TGA |
+- Operation: Read; Formats: BMP, GIF, HDR, JPEG, PIC, PNG, binary PNM (P5/P6), PSD, TGA
+- Operation: Write / save in place; Formats: BMP, HDR, JPEG, PNG, binary PNM (P6), TGA
 
 Binary PNM is decoded with standard C++ code that normalizes Maxval and reads 16-bit samples in big-endian order, following the [Netpbm format specification](https://netpbm.sourceforge.net/doc/ppm.html). GIF reads its first frame. PSD reads the flattened raster composite, not layers. HDR and 16-bit data are converted to the engine's 8-bit channels. EXIF orientation and ICC color transforms are not applied; metadata and embedded profiles are not preserved. Formats previously supplied by optional Qt plugins, including TIFF, WebP, HEIF, ICO/ICNS, and JPEG 2000, are not part of this build. Vector/PDF input is rejected. Read-only formats remain editable and can be saved using `saveAs` in a supported write format.
 
@@ -156,7 +175,7 @@ All examples produce bitmap files and require no windowing runtime. The preset g
 
 The bundled stb files are pinned to commit `2c980bb59875b0d32144a71867fbdebb2f77cd20` of [nothings/stb](https://github.com/nothings/stb). [Provenance and SHA-256 hashes](third_party/stb/provenance.json) and the selected [MIT license](third_party/stb/LICENSE) accompany the package. No separate C source, assembly, Objective-C, scripting runtime, or GUI library is compiled. iiPaintEngine itself retains its [MIT license](LICENSE).
 
-Contract tests cover source/dependency boundaries, public C++23 headers, codec round trips and failure preservation, immediate preview versus commit, cancel, undo/redo, input normalization, brush options/materials, serialization, document/layer operations, and installing then compiling/running a separate C++ consumer. Sanitizer builds are available with `-DIIPAINTENGINE_SANITIZE=ON`. Host tests do not prove physical pen input or runtime operation on other platforms.
+Contract tests cover source/dependency boundaries, public C++23 headers, codec round trips and failure preservation, immediate live pixels, release-time saving and save failure, cancel, undo/redo, input normalization, brush options/materials, serialization, document/layer operations, and installing then compiling/running a separate C++ consumer. Sanitizer builds are available with `-DIIPAINTENGINE_SANITIZE=ON`. Host tests do not prove physical pen input or runtime operation on other platforms.
 
 Layer composition supports 27 pixel-layer blend modes, reproducible Dissolve samples, masked clipping chains and correct alpha weighting over transparent backdrops. See [Layer compositing](docs/LAYER_COMPOSITING.md). Brush stroke blend-mode validation retains its existing supported subset.
 

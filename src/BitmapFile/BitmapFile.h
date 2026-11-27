@@ -76,6 +76,11 @@ public:
 
 private:
     friend class BitmapPaintSession;
+    // Write a validated stroke's sampled pixels directly and mark only actual pixel changes.
+    bool writeStrokeSamples(const RasterLayer &strokeStart, const StrokeCompositeBuffer &accumulated,
+                            std::span<const RasterSample> samples, bool erase) noexcept;
+    // Restore a stroke-start rectangle and the modification state associated with that snapshot.
+    void restoreStrokePixels(const RasterLayer &strokeStart, DevicePixelRect bounds, bool modified) noexcept;
     // A session applies an encoded edit only to the file from which it was recorded.
     bool applyPixelDelta(const BitmapPixelDelta &delta) noexcept;
 

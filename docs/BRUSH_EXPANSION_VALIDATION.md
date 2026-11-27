@@ -8,17 +8,15 @@ SDK patch-release version edit was preserved. This record covers source, host
 builds, generated bitmap output and isolated installed consumers. It does not
 certify a complete Photoshop superset, original Adobe pixel parity or a deployment.
 
-| Check | Result |
-| --- | --- |
-| Before-change suite | 45/45 passed |
-| Final Release suite | 48/48 passed |
-| Address/undefined/float-cast-overflow sanitizer suite | 48/48 passed |
-| Separate consumer built from a staged installed package | Passed in both builds |
-| Source/install library identity | Matching SHA-256 in both builds |
-| C++23 translation units | Release 115/115; sanitizer 112/112 |
-| Qt in direct dependencies of engine and its Native provider | None found |
-| Generated expansion gallery | Exit 0; inspected 960 x 320 PNG |
-| Whitespace/error check | git diff --check passed |
+- Check: Before-change suite; Result: 45/45 passed
+- Check: Final Release suite; Result: 48/48 passed
+- Check: Address/undefined/float-cast-overflow sanitizer suite; Result: 48/48 passed
+- Check: Separate consumer built from a staged installed package; Result: Passed in both builds
+- Check: Source/install library identity; Result: Matching SHA-256 in both builds
+- Check: C++23 translation units; Result: Release 115/115; sanitizer 112/112
+- Check: Qt in direct dependencies of engine and its Native provider; Result: None found
+- Check: Generated expansion gallery; Result: Exit 0; inspected 960 x 320 PNG
+- Check: Whitespace/error check; Result: git diff --check passed
 
 Machine-readable results, source hashes, library hashes and log hashes are in the
 source checkout's build/brush-expansion-validation.json. Logs are

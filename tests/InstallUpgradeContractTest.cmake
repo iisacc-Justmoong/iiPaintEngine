@@ -5,13 +5,24 @@ endif()
 if(NOT DEFINED IIPAINTENGINE_PACKAGE_VERSION)
     message(FATAL_ERROR "IIPAINTENGINE_PACKAGE_VERSION is required")
 endif()
-set(test_root "${IIPAINTENGINE_BINARY_DIR}/install-upgrade-contract/${IIPAINTENGINE_PACKAGE_VERSION}")
+# Keep generated fixture inputs and isolated install data in resources; each
+# consumer is its own project and places compiler output in its own build/.
+string(RANDOM LENGTH 16 ALPHABET 0123456789abcdef test_suffix)
+set(test_root "${CMAKE_CURRENT_LIST_DIR}/../resources/.state/install-upgrade-${IIPAINTENGINE_PACKAGE_VERSION}-${test_suffix}")
 set(test_prefix "${test_root}/prefix")
-file(REMOVE_RECURSE "${test_root}")
+if(EXISTS "${test_root}")
+    message(FATAL_ERROR "Upgrade test staging directory already exists: ${test_root}")
+endif()
 file(MAKE_DIRECTORY "${test_prefix}/include/iiPaintEngine/QtAdapter")
 file(WRITE "${test_prefix}/include/iiPaintEngine/QtAdapter/BitmapFileItem.h" "retired header\n")
 file(WRITE "${test_prefix}/include/iiPaintEngine/obsolete.h" "retired header\n")
-set(install_command "${CMAKE_COMMAND}" --install "${IIPAINTENGINE_BINARY_DIR}" --prefix "${test_prefix}")
+if(IIPAINTENGINE_PYTHON_EXECUTABLE)
+    # Exercise the module's installer against this isolated prefix.
+    set(install_command "${IIPAINTENGINE_PYTHON_EXECUTABLE}" -B "${CMAKE_CURRENT_LIST_DIR}/../install.py"
+        --prefix "${test_prefix}")
+else()
+    set(install_command "${CMAKE_COMMAND}" --install "${IIPAINTENGINE_BINARY_DIR}" --prefix "${test_prefix}")
+endif()
 if(IIPAINTENGINE_INSTALL_CONFIG)
     list(APPEND install_command --config "${IIPAINTENGINE_INSTALL_CONFIG}")
 endif()
@@ -32,7 +43,29 @@ endif()
 if(NOT EXISTS "${test_prefix}/include/iiPaintEngine/Application/BitmapPaintSession.h")
     message(FATAL_ERROR "Upgrade did not install the C++ painting session")
 endif()
+if(IIPAINTENGINE_PYTHON_EXECUTABLE AND (NOT EXISTS "${test_prefix}/include/iiPaintEngine/Python/PaintEngineC.h"
+        OR NOT EXISTS "${test_prefix}/include/iiPaintEngine/Python/RasterOperationsC.h"))
+    message(FATAL_ERROR "Upgrade did not install the public C ABI header")
+endif()
+set(hardening_doc "${test_prefix}/share/iiPaintEngine/docs/PAINT_ENGINE_HARDENING.md")
+set(hardening_projection "${test_prefix}/share/iiPaintEngine/docs/PAINT_ENGINE_HARDENING.agent.json")
+if(NOT EXISTS "${hardening_doc}" OR NOT EXISTS "${hardening_projection}")
+    message(FATAL_ERROR "Upgrade did not install the paired hardening documentation")
+endif()
+file(SHA256 "${hardening_doc}" hardening_sha256)
+file(READ "${hardening_projection}" hardening_json)
+string(JSON projection_sha256 GET "${hardening_json}" source sha256)
+if(NOT hardening_sha256 STREQUAL projection_sha256)
+    message(FATAL_ERROR "Installed hardening documentation and agent projection differ")
+endif()
 foreach(relative_path IN ITEMS
+        include/iiPaintEngine/Core/RasterData.h
+        include/iiPaintEngine/Selection/SelectionOperations.h
+        include/iiPaintEngine/Tool/RasterEditOperations.h
+        include/iiPaintEngine/Transform/RasterTransformOperations.h
+        include/iiPaintEngine/Brush/BrushPresetCapture.h
+        share/iiPaintEngine/docs/RASTER_OPERATIONS.md
+        share/iiPaintEngine/docs/RASTER_OPERATIONS.agent.json
         include/iiPaintEngine/History/RasterEditHistory.h
         share/iiPaintEngine/RASTER_HISTORY.md
         share/iiPaintEngine/docs/RASTER_HISTORY.md
@@ -62,14 +95,39 @@ if(NOT EXISTS "${test_prefix}/include/iiPaintEngine/Application/MaskPaintSession
     message(FATAL_ERROR "Upgrade did not install the local mask brush API and documentation")
 endif()
 set(consumer_source_dir "${test_root}/consumer")
-set(consumer_build_dir "${test_root}/build")
+set(consumer_build_dir "${consumer_source_dir}/build")
 file(MAKE_DIRECTORY "${consumer_source_dir}")
+set(iip_find_components "")
+if(IIPAINTENGINE_PYTHON_EXECUTABLE)
+    set(iip_find_components "COMPONENTS C")
+    file(WRITE "${consumer_source_dir}/capi.c" [=[
+#include <Python/PaintEngineC.h>
+#include <Python/RasterOperationsC.h>
+int main(void) {
+    uint32_t pixel = 0xff000000U;
+    uint8_t alpha = 255;
+    IIPRasterRequest request = {0};
+    IIPRasterResult result = {0};
+    IIPRasterPixels image = {{0,0,1,1}, &pixel, 1};
+    IIPRasterMask mask = {{0,0,1,1}, &alpha, 1};
+    request.operation = IIP_RASTER_FILL;
+    request.image = image;
+    request.mask = mask;
+    request.color = 0xffff0000U;
+    request.amount = 1;
+    int status = iip_raster_execute(&request, &result, 0, 0);
+    int valid = status == IIP_OK && result.pixels && result.pixels[0] == 0xffff0000U;
+    iip_raster_result_free(&result);
+    return iip_abi_version() == 1 && valid ? 0 : 1;
+}
+]=])
+endif()
 file(WRITE "${consumer_source_dir}/CMakeLists.txt" [=[
 cmake_minimum_required(VERSION 3.31)
 project(iiPaintEngineInstalledConsumer LANGUAGES CXX)
 set(CMAKE_DISABLE_FIND_PACKAGE_Qt5 ON)
 set(CMAKE_DISABLE_FIND_PACKAGE_Qt6 ON)
-find_package(iiPaintEngine @IIPAINTENGINE_PACKAGE_VERSION@ EXACT CONFIG REQUIRED)
+find_package(iiPaintEngine @IIPAINTENGINE_PACKAGE_VERSION@ EXACT CONFIG REQUIRED @iip_find_components@)
 add_executable(iiPaintEngineInstalledConsumer main.cpp)
 target_link_libraries(iiPaintEngineInstalledConsumer PRIVATE iiPaintEngine::iiPaintEngine)
 set_target_properties(iiPaintEngineInstalledConsumer PROPERTIES CXX_EXTENSIONS OFF)
@@ -92,6 +150,24 @@ if(WIN32)
             "$<TARGET_FILE:iiPaintEngine::iiPaintEngine>"
             "$<TARGET_FILE_DIR:${consumer}>")
     endforeach()
+endif()
+if(TARGET iiPaintEngine::C)
+    enable_language(C)
+    add_executable(iiPaintEngineInstalledCApi capi.c)
+    target_link_libraries(iiPaintEngineInstalledCApi PRIVATE iiPaintEngine::C)
+    if(WIN32)
+        add_custom_command(TARGET iiPaintEngineInstalledCApi POST_BUILD
+            COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:iiPaintEngine::C>"
+                "$<TARGET_FILE_DIR:iiPaintEngineInstalledCApi>"
+            COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:iiPaintEngine::iiPaintEngine>"
+                "$<TARGET_FILE_DIR:iiPaintEngineInstalledCApi>")
+    endif()
+    add_custom_target(runInstalledCApi ALL
+        COMMAND "${CMAKE_COMMAND}" -E env
+            "DYLD_LIBRARY_PATH=$<TARGET_FILE_DIR:iiPaintEngine::C>"
+            "LD_LIBRARY_PATH=$<TARGET_FILE_DIR:iiPaintEngine::C>"
+            "$<TARGET_FILE:iiPaintEngineInstalledCApi>"
+        DEPENDS iiPaintEngineInstalledCApi VERBATIM)
 endif()
 add_custom_target(runInstalledHistory ALL
     COMMAND "${CMAKE_COMMAND}" -E env
@@ -196,6 +272,10 @@ int main(int argc, char **argv)
     point.phase=PointerEventPhase::Release; point.primaryButtonDown=false;
     if(!mask.processPointerEvent(point).committed || mask.mask().coverage[36]<.59F || mask.mask().coverage[36]>.61F) return 11;
     if(!mask.undo() || mask.mask().coverage[36]!=0 || !mask.redo()) return 12;
+    RasterImageData raster{{{0,0},1,1},{0xff000000U}};
+    RasterSelectionData selected{{{0,0},1,1},{255}};
+    auto fill = MaskedFillEvaluator{}.execute(raster, selected, 0xffff0000U);
+    if(!fill || fill->after.argb[0]!=0xffff0000U || raster.argb[0]!=0xff000000U) return 14;
     std::cout << "Installed C++23 bitmap consumer passed\n";
 }
 ]=])
@@ -226,5 +306,19 @@ endif()
 if(NOT output MATCHES "RASTER_HISTORY_OK" OR NOT output MATCHES "RASTER_HISTORY_8K_OK")
     message(FATAL_ERROR "Installed raster history consumers did not execute successfully:\n${output}")
 endif()
-# Retain successful output as evidence; execute_process otherwise hides it.
-file(WRITE "${test_root}/consumer-build-output.log" "${output}")
+if(IIPAINTENGINE_PYTHON_EXECUTABLE)
+    # Resolve the adapter from the staged installation, not from the source or current SDK.
+    execute_process(COMMAND "${CMAKE_COMMAND}" -E env
+        "PYTHONPATH=${test_prefix}/${IIPAINTENGINE_INSTALL_LIBDIR}/python" "IIPAINTENGINE_LIBRARY="
+        "DYLD_LIBRARY_PATH=${test_prefix}/${IIPAINTENGINE_INSTALL_LIBDIR}"
+        "LD_LIBRARY_PATH=${test_prefix}/${IIPAINTENGINE_INSTALL_LIBDIR}"
+        "${IIPAINTENGINE_PYTHON_EXECUTABLE}" -B "${CMAKE_CURRENT_LIST_DIR}/PythonApiTest.py"
+        RESULT_VARIABLE python_result OUTPUT_VARIABLE python_output ERROR_VARIABLE python_error)
+    if(NOT python_result EQUAL 0)
+        message(FATAL_ERROR "Installed Python bitmap API failed (${python_result}):\n${python_output}\n${python_error}")
+    endif()
+    message(STATUS "Installed Python bitmap API: ${python_output}${python_error}")
+endif()
+# CTest retains the output; remove only the staging tree created by this run.
+message(STATUS "${output}")
+file(REMOVE_RECURSE "${test_root}")

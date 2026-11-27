@@ -1,8 +1,8 @@
-# Isolate the install from all existing SDK and user data.
+# Keep this test's staged input under resources, with a separate fixture build/.
 string(RANDOM LENGTH 12 ALPHABET 0123456789abcdef suffix)
-set(root "${BINARY_DIR}/brush-tools-consumer-${suffix}")
+set(root "${SOURCE_DIR}/resources/.state/brush-tools-consumer-${suffix}")
 set(prefix "${root}/prefix")
-set(consumer "${root}/consumer")
+set(consumer "${root}/build")
 function(run_checked)
     execute_process(COMMAND ${ARGV} RESULT_VARIABLE result)
     if(NOT result EQUAL 0)

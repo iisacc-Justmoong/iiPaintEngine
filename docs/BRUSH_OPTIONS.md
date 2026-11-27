@@ -34,21 +34,19 @@ The machine-readable records and complete search limits are retained in
 the corresponding reports are `docs/BrushInterface.md` and
 `docs/BrushJavascript.md` in that project.
 
-| Observed family / main EXV lines | iiPaintEngine object contract |
-|---|---|
-| Ordinary tip, 122–168 | Existing `tip`, `shape`, size, hardness and stroke spacing |
-| Bristle, 175–219 | Existing count/length/stiffness/shape, added thickness and angle |
-| Erodible, 226–243 | Added `material.erodible`, scalar wear and `sharpenErodibleTip`; existing `shape` supplies the 2D footprint |
-| Airbrush tip, 250–297 | Added `material.airbrushTip`; existing hardness and spacing apply |
-| Shape dynamics, 308–390 | Named size/angle/roundness variations, flip jitter and tip projection; existing `tiltToEllipse`; initial stroke direction |
-| Scattering, 396–436 | Existing scatter geometry; named amount/count variation controls |
-| Texture, 446–521 | Invert, brightness, contrast, each-tip, mode, depth/floor and named depth variation |
-| Dual tip, 529–572 | Existing mask/scale/spacing/modes; secondary flip and scatter/count, more blend modes |
-| Color, 582–634 | Existing HSV/mix/per-stroke settings; mix jitter, purity and named foreground/background variation |
-| Transfer, 643–741 | Named opacity/flow/wetness/mix variations and a Mix binding target |
-| Pose, 752–793 | Explicit pressure/tilt X/tilt Y/rotation overrides |
-| Global effects, 88–109 | Noise, wet edges, existing time-based airbrush, causal smoothing, Protect Texture |
-| Mixer toolbar, `mixerBrush-1383.exv:36–44` | Existing wetness/mix/pickup/deposit; added reservoir load |
+- Observed family / main EXV lines: Ordinary tip, 122–168; iiPaintEngine object contract: Existing `tip`, `shape`, size, hardness and stroke spacing
+- Observed family / main EXV lines: Bristle, 175–219; iiPaintEngine object contract: Existing count/length/stiffness/shape, added thickness and angle
+- Observed family / main EXV lines: Erodible, 226–243; iiPaintEngine object contract: Added `material.erodible`, scalar wear and `sharpenErodibleTip`; existing `shape` supplies the 2D footprint
+- Observed family / main EXV lines: Airbrush tip, 250–297; iiPaintEngine object contract: Added `material.airbrushTip`; existing hardness and spacing apply
+- Observed family / main EXV lines: Shape dynamics, 308–390; iiPaintEngine object contract: Named size/angle/roundness variations, flip jitter and tip projection; existing `tiltToEllipse`; initial stroke direction
+- Observed family / main EXV lines: Scattering, 396–436; iiPaintEngine object contract: Existing scatter geometry; named amount/count variation controls
+- Observed family / main EXV lines: Texture, 446–521; iiPaintEngine object contract: Invert, brightness, contrast, each-tip, mode, depth/floor and named depth variation
+- Observed family / main EXV lines: Dual tip, 529–572; iiPaintEngine object contract: Existing mask/scale/spacing/modes; secondary flip and scatter/count, more blend modes
+- Observed family / main EXV lines: Color, 582–634; iiPaintEngine object contract: Existing HSV/mix/per-stroke settings; mix jitter, purity and named foreground/background variation
+- Observed family / main EXV lines: Transfer, 643–741; iiPaintEngine object contract: Named opacity/flow/wetness/mix variations and a Mix binding target
+- Observed family / main EXV lines: Pose, 752–793; iiPaintEngine object contract: Explicit pressure/tilt X/tilt Y/rotation overrides
+- Observed family / main EXV lines: Global effects, 88–109; iiPaintEngine object contract: Noise, wet edges, existing time-based airbrush, causal smoothing, Protect Texture
+- Observed family / main EXV lines: Mixer toolbar, `mixerBrush-1383.exv:36–44`; iiPaintEngine object contract: Existing wetness/mix/pickup/deposit; added reservoir load
 
 UI IDs such as `szjt`, `fpop` and `step` are container-local view identifiers.
 Menu resources 805/806 and 1351–1363 do not identify serialized enum values.
@@ -77,13 +75,11 @@ tip decoder added in 0.5 is documented in BRUSH_EXPANSION.md.
 `scatterCountVariation`, `textureDepthVariation`, `colorMixVariation`,
 `opacityVariation`, `flowVariation`, `wetnessVariation`, `mixVariation`.
 
-| Field | Default | Supported domain |
-|---|---|---|
-| `enabled` | false | bool |
-| `control` | Off | Off, Fade, PenPressure, PenTilt, StylusWheel, StylusRotation, InitialDirection, Direction |
-| `jitter` | 0 | [0,1] |
-| `minimum` | 0 | [0,1], floor for scalar variations |
-| `fadeSteps` | 25 | integer [1,9999], emitted marks |
+- Field: `enabled`; Default: false; Supported domain: bool
+- Field: `control`; Default: Off; Supported domain: Off, Fade, PenPressure, PenTilt, StylusWheel, StylusRotation, InitialDirection, Direction
+- Field: `jitter`; Default: 0; Supported domain: [0,1]
+- Field: `minimum`; Default: 0; Supported domain: [0,1], floor for scalar variations
+- Field: `fadeSteps`; Default: 25; Supported domain: integer [1,9999], emitted marks
 
 The order is pose substitution, legacy property responses, named variations,
 then existing ordered `bindings`. A binding can deliberately replace the result
@@ -136,15 +132,13 @@ input history. Setting it false applies color changes per mark.
 
 Both `material.texture` and `paperGrain` gain these fields:
 
-| Field | Default | Domain / effect |
-|---|---|---|
-| `invert` | false | Reverse adjusted pattern alpha |
-| `brightness` | 0 | [-1,1], additive normalized tone |
-| `contrast` | 0 | [-1,1], contrast multiplier `1+contrast` around 0.5 |
-| `depth` | 1 | [0,1], zero hides pattern modulation |
-| `minimumDepth` | 0 | [0,1], floor of effective depth |
-| `textureEachTip` | false | True selects tip-local texture coordinates and depth dynamics |
-| `blendMode` | Multiply | Multiply, Subtract, Darken, Lighten, ColorDodge, ColorBurn, LinearBurn, HardMix, Height, LinearHeight |
+- Field: `invert`; Default: false; Domain / effect: Reverse adjusted pattern alpha
+- Field: `brightness`; Default: 0; Domain / effect: [-1,1], additive normalized tone
+- Field: `contrast`; Default: 0; Domain / effect: [-1,1], contrast multiplier `1+contrast` around 0.5
+- Field: `depth`; Default: 1; Domain / effect: [0,1], zero hides pattern modulation
+- Field: `minimumDepth`; Default: 0; Domain / effect: [0,1], floor of effective depth
+- Field: `textureEachTip`; Default: false; Domain / effect: True selects tip-local texture coordinates and depth dynamics
+- Field: `blendMode`; Default: Multiply; Domain / effect: Multiply, Subtract, Darken, Lighten, ColorDodge, ColorBurn, LinearBurn, HardMix, Height, LinearHeight
 
 Brightness/contrast are clamped before inversion. The selected scalar blend
 combines brush coverage and pattern alpha; `strength * effectiveDepth` mixes
@@ -281,5 +275,5 @@ flow. The options are also copied into the resolved rasterizer state.
 preserving the original color. When false, the engine also varies RGB channels
 independently using the same document coordinates, grain size, and stroke seed.
 The choice does not alter alpha coverage or the defaults of existing brushes and
-is saved in the preset. The preview and committed stroke use the same noise
-calculation for the same inputs and seed.
+is saved in the preset. Live pixel writes use the coordinate- and seed-based
+noise calculation for each rasterized sample.

@@ -195,6 +195,25 @@ bool BitmapFile::applyPixelDelta(const BitmapPixelDelta &delta) noexcept
     return true;
 }
 
+// Only the active session may write into the owned bitmap without a separate file replacement.
+bool BitmapFile::writeStrokeSamples(const RasterLayer &strokeStart, const StrokeCompositeBuffer &accumulated,
+                                   std::span<const RasterSample> samples, bool erase) noexcept
+{
+    const bool changed = writeStrokeSamplePixels(m_pixels, strokeStart, accumulated, samples, erase);
+    m_modified |= changed;
+    return changed;
+}
+
+// Both planes have equal dimensions; bounds came from clipped raster samples.
+void BitmapFile::restoreStrokePixels(const RasterLayer &strokeStart, DevicePixelRect bounds, bool modified) noexcept
+{
+    for (int y = 0; y < bounds.height; ++y) {
+        const auto start = static_cast<std::size_t>(bounds.origin.y + y) * m_pixels.width + bounds.origin.x;
+        std::copy_n(strokeStart.pixels.data() + start, bounds.width, m_pixels.pixels.data() + start);
+    }
+    m_modified = modified;
+}
+
 bool BitmapFile::applyStrokePixels(const StrokeCompositeBuffer &stroke, bool destinationOut)
 {
     if (!isOpen() || stroke.width != m_pixels.width || stroke.height != m_pixels.height
