@@ -59,3 +59,30 @@ public:
     [[nodiscard]] RasterResult<RasterSelectionData> execute(const RasterImageData &image,
             std::uint32_t argb, std::uint8_t tolerance) const;
 };
+
+enum class SelectionColorExpansionMode { Contiguous, Similar };
+// Premultiplied RGB ignores hidden color under zero alpha and matches the
+// canvas wand's straight-ARGB sampling convention; alpha remains a dimension.
+enum class SelectionColorMetric { StraightRGBA, PremultipliedRGBA };
+// Explicit limits bound unique colors and color-bucket probes/comparisons.
+// The caller owns these values; no settings or global resources are consulted.
+struct SelectionColorExpansionOptions {
+    SelectionColorExpansionMode mode = SelectionColorExpansionMode::Contiguous;
+    SelectionColorMetric metric = SelectionColorMetric::StraightRGBA;
+    PixelConnectivity connectivity = PixelConnectivity::Four;
+    double tolerance = 0; // Finite normalized maximum channel distance, 0..1.
+    std::uint32_t maximumUniqueColors = 1000000;
+    std::uint32_t maximumColorComparisons = 200000000;
+};
+
+// Add matching pixels relative to the fixed colors of an existing selection.
+// Image and mask must have equal bounds; a nonzero mask sample is a reference.
+// Original partial coverage is retained and new coverage is 255. The result
+// owns its storage; inputs are borrowed for the call and never modified.
+// Empty selections, invalid options, and exhausted budgets fail without output.
+// Concurrent calls are safe when their borrowed inputs are not being changed.
+class SelectionColorExpansion final {
+public:
+    [[nodiscard]] RasterResult<RasterSelectionData> execute(const RasterImageData& image,
+        const RasterSelectionData& selection, const SelectionColorExpansionOptions& options = {}) const;
+};

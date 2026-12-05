@@ -3,6 +3,7 @@
 from array import array
 import math
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 import iipaintengine as pe
 
 from iipaintengine import EngineError, Limits, PaintSession
@@ -25,6 +26,29 @@ class RasterOperationsTest(unittest.TestCase):
         self.assertFalse(state.active)
         self.assertEqual(pe.SimilarColorSelector().execute(image, 0xFF000000, 0).alpha, (255,) * 3)
         self.assertEqual(pe.ContiguousSelectionGrower().execute(image, (0, 0), 0).alpha, (255,) * 3)
+        selected_colors = pe.RasterImage((5, 9, 7, 1),
+            (0xFF112233, 0xFF112233, 0xFF998877, 0xFF112233, 0xFF998877, 0xFF44BB55, 0xFF44BB55))
+        seeds = pe.RasterSelection((5, 9, 7, 1), (128, 0, 0, 0, 0, 255, 0))
+        self.assertEqual(pe.SelectionColorExpansion().execute(selected_colors, seeds, "contiguous").alpha,
+                         (128, 255, 0, 0, 0, 255, 255))
+        self.assertEqual(pe.SelectionColorExpansion().execute(selected_colors, seeds, "similar").alpha,
+                         (128, 255, 0, 255, 0, 255, 255))
+        diagonal = pe.RasterImage((0, 0, 3, 3), (0xFF000000, 0xFFFFFFFF, 0xFFFFFFFF,
+                                                  0xFFFFFFFF, 0xFF000000, 0xFFFFFFFF,
+                                                  0xFFFFFFFF, 0xFFFFFFFF, 0xFF000000))
+        one = pe.RasterSelection((0, 0, 3, 3), (128, 0, 0, 0, 0, 0, 0, 0, 0))
+        self.assertEqual(pe.SelectionColorExpansion().execute(diagonal, one, "contiguous", connectivity=4).alpha,
+                         one.alpha)
+        self.assertEqual(pe.SelectionColorExpansion().execute(diagonal, one, "contiguous", connectivity=8).alpha,
+                         (128, 0, 0, 0, 255, 0, 0, 0, 255))
+        transparent = pe.RasterImage((0, 0, 3, 1), (0x00FF0000, 0x000000FF, 0xFF000000))
+        transparent_seed = pe.RasterSelection((0, 0, 3, 1), (128, 0, 0))
+        self.assertEqual(pe.SelectionColorExpansion().execute(transparent, transparent_seed, "similar",
+                                                              metric="premultiplied").alpha, (128, 255, 0))
+        with self.assertRaises(EngineError):
+            pe.SelectionColorExpansion().execute(selected_colors, seeds, "similar", maximum_color_comparisons=1)
+        with self.assertRaises(ValueError):
+            pe.SelectionColorExpansion().execute(selected_colors, seeds, "contiguous", connectivity=6)
         filled = pe.MaskedFillEvaluator().execute(image, mask, 0xFFFF0000)
         self.assertEqual(filled.after.pixels, (0xFF000000, 0xFF800000, 0xFFFF0000))
         clear = pe.SelectionClearPatch().execute(image, mask)
@@ -173,6 +197,30 @@ class PaintSessionTest(unittest.TestCase):
             session.close()
             with self.assertRaises(RuntimeError):
                 session.clear()
+
+
+class SelectionNeighborhoodPythonTest(unittest.TestCase):
+    def test_border_smooth_and_failures(self):
+        budget = pe.SelectionNeighborhoodBudget(10000, 1000000, 1000000)
+        original = pe.RasterSelection((0, 0, 3, 3), (255,) * 9)
+        border = pe.SelectionCenteredBorder().execute(original, 2, budget)
+        self.assertEqual(border.bounds, original.bounds)
+        self.assertEqual(border.alpha, (255, 255, 255, 255, 0, 255, 255, 255, 255))
+        self.assertEqual(original.alpha, (255,) * 9)
+        binary = pe.RasterSelection((0, 0, 3, 3), (255, 255, 255, 255, 255, 0, 0, 0, 0))
+        self.assertEqual(pe.SelectionMedianSmoother().execute(binary, 1, budget).alpha[4], 255)
+        with self.assertRaises(pe.EngineError) as invalid:
+            pe.SelectionCenteredBorder().execute(original, 0, budget)
+        self.assertEqual(invalid.exception.code, "invalid_argument")
+        with self.assertRaises(pe.EngineError) as exceeded:
+            pe.SelectionMedianSmoother().execute(original, 1, pe.SelectionNeighborhoodBudget(1, 1, 1))
+        self.assertEqual(exceeded.exception.code, "budget_exceeded")
+        self.assertEqual(original.alpha, (255,) * 9)
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            results = list(pool.map(lambda _: pe.SelectionCenteredBorder().execute(original, 2, budget), range(32)))
+        self.assertTrue(all(value == border for value in results))
+        self.assertEqual(original.alpha, (255,) * 9)
+
 
 
 if __name__ == "__main__":

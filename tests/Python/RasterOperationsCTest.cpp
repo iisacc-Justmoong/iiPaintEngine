@@ -30,5 +30,16 @@ int main()
         std::cerr << "C raster input validation or failure cleanup failed\n";
         iip_raster_result_free(&result); return 1;
     }
+    std::array<std::uint8_t,2> seeds{128,0};
+    request={}; request.operation=IIP_RASTER_SELECTION_COLOR_EXPANSION;
+    request.image={{0,0,2,1},pixels.data(),pixels.size()};
+    request.mask={{0,0,2,1},seeds.data(),seeds.size()};
+    request.mode=0; request.radius=10; request.color=10;
+    if (iip_raster_execute(&request,&result,message.data(),message.size()) != IIP_OK ||
+        !result.mask || result.count!=2 || result.mask[0]!=128 || result.mask[1]!=255 || seeds[0]!=128) {
+        std::cerr << "C selection color expansion contract: " << message.data() << '\n';
+        iip_raster_result_free(&result); return 1;
+    }
+    iip_raster_result_free(&result);
     return 0;
 }

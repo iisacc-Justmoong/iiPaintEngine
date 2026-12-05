@@ -21,7 +21,7 @@
       "document_id": "urn:iisacc:document:f69301d14f06921c3457ef5bbbe123ee2efb3617d009c4aa379f78902af1e9e7",
       "source": "README.md",
       "agent_json": "docs/Entrypoints/README.agent.json",
-      "source_sha256": "dafdc6af92fa2b5880176b819a83f3069d45e4783e12e124336cdc1616debb44",
+      "source_sha256": "6c93222be8db999b3c58e177a74fd8c4582f15ffe79f2ba9528ccb0b143038e3",
       "role": "overview"
     },
     {
@@ -140,7 +140,7 @@
       "document_id": "urn:iisacc:document:95d5a51cc125f8de876579470499b85369971ab051a8d157e64304aad9c96926",
       "source": "docs/RASTER_OPERATIONS.md",
       "agent_json": "docs/RASTER_OPERATIONS.agent.json",
-      "source_sha256": "34a12e5d53d6f0d905f096c3d7c60ac40c9416065866333df0dab0d791cb1297",
+      "source_sha256": "fba3a64b6ae211cbfba01625a35c4019a3b1f737c8de4171c218c7012b426a33",
       "role": "guide"
     },
     {
@@ -183,6 +183,13 @@
       "source": "docs/documentation-structure.md",
       "agent_json": "docs/documentation-structure.agent.json",
       "source_sha256": "b05643d3c6dab71b491086dfe5b7c3bb8697e580cfc442cd114a2b81b6044bbc",
+      "role": "guide"
+    },
+    {
+      "document_id": "urn:iisacc:document:08f3a81642e18db0114248c8667230c2be4cabb43adfd63f1de0f98472734c10",
+      "source": "docs/SELECTION_BORDER_SMOOTH.md",
+      "agent_json": "docs/SELECTION_BORDER_SMOOTH.agent.json",
+      "source_sha256": "a0cda6a55fe6a3e99ebec99734a5bb9cb79d42525fff81303e2230b8cffb0884",
       "role": "guide"
     }
   ],

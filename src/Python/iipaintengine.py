@@ -10,6 +10,7 @@ from array import array
 import ctypes
 import ctypes.util
 from dataclasses import dataclass
+import math
 import os
 from pathlib import Path
 import sys
@@ -606,6 +607,48 @@ class SelectionMorphology:
         return _run_raster(request)[3]
 
 
+@dataclass(frozen=True)
+class SelectionNeighborhoodBudget:
+    """Caller-supplied pixel, operation and temporary-buffer limits."""
+    maximum_pixels: int
+    maximum_operations: int
+    maximum_scratch_bytes: int
+
+
+def _selection_neighborhood(operation, selection, parameter, budget):
+    """Borrow a mask for one bounded call and return an independently owned value."""
+    if not isinstance(budget, SelectionNeighborhoodBudget):
+        raise TypeError("expected SelectionNeighborhoodBudget")
+    keep = []
+    view = _mask_view(selection, keep)
+    limits = tuple(_uint(value, 2**64 - 1) for value in
+                   (budget.maximum_pixels, budget.maximum_operations, budget.maximum_scratch_bytes))
+    # A per-call function wrapper avoids mutating a shared ctypes function's
+    # argument metadata while independent threads are making native calls.
+    prototype = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_int, ctypes.POINTER(_RasterMask), _u32,
+                                 ctypes.c_uint64, ctypes.c_uint64, ctypes.c_uint64,
+                                 ctypes.POINTER(_RasterResult), _error, _size)
+    function = prototype(("iip_selection_neighborhood_execute", _lib))
+    result = _RasterResult()
+    try:
+        _call(function, operation, ctypes.byref(view), _uint(parameter), *limits, ctypes.byref(result))
+        return RasterSelection(_rect_tuple(result.bounds), tuple(result.mask[:result.count]))
+    finally:
+        _raster_free(ctypes.byref(result))
+
+
+class SelectionCenteredBorder:
+    """Select a centered band around an existing finite selection boundary."""
+    def execute(self, selection, width, budget):
+        return _selection_neighborhood(1, selection, width, budget)
+
+
+class SelectionMedianSmoother:
+    """Smooth selection coverage using the bounded square-neighborhood median."""
+    def execute(self, selection, radius, budget):
+        return _selection_neighborhood(2, selection, radius, budget)
+
+
 class ContiguousSelectionGrower:
     """Select the seed-relative RGBA color region with four- or eight-way connectivity."""
     def execute(self, image, seed, tolerance, connectivity=4):
@@ -620,6 +663,28 @@ class SimilarColorSelector:
     def execute(self, image, color, tolerance):
         request, keep = _request(5), []
         request.image, request.color, request.tolerance = _image_view(image, keep), _argb(color), _uint(tolerance, 255)
+        return _run_raster(request)[3]
+
+
+class SelectionColorExpansion:
+    """Expand existing colors while preserving the caller-owned source mask.
+
+    Grow uses fixed reference colors and the requested connectivity; similar
+    searches the entire image. Explicit limits bound unique colors and search
+    probes. Errors leave both immutable inputs unchanged.
+    """
+    def execute(self, image, selection, operation, tolerance=0.0, connectivity=4, metric="straight",
+                maximum_unique_colors=1000000, maximum_color_comparisons=200000000):
+        if (operation not in ("contiguous", "similar") or connectivity not in (4, 8) or
+                metric not in ("straight", "premultiplied") or isinstance(tolerance, bool) or
+                not isinstance(tolerance, (int, float)) or not math.isfinite(tolerance) or not 0 <= tolerance <= 1):
+            raise ValueError("invalid color expansion operation, connectivity, metric, or tolerance")
+        request, keep = _request(17), []
+        request.image, request.mask = _image_view(image, keep), _mask_view(selection, keep)
+        request.mode = 0 if operation == "similar" else connectivity
+        request.amount, request.flag = float(tolerance), int(metric == "premultiplied")
+        request.radius = _uint(maximum_unique_colors)
+        request.color = _uint(maximum_color_comparisons)
         return _run_raster(request)[3]
 
 

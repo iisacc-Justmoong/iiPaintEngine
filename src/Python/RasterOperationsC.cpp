@@ -3,6 +3,7 @@
 #include "Brush/BrushPresetCapture.h"
 #include "Brush/BrushPresetSerializer.h"
 #include "Selection/SelectionOperations.h"
+#include "Selection/SelectionNeighborhood.h"
 #include "Tool/RasterEditOperations.h"
 #include "Transform/RasterTransformOperations.h"
 #include <algorithm>
@@ -75,6 +76,7 @@ template <typename T> T take(RasterResult<T> result)
     case RasterOperationError::InvalidState: throw BridgeFailure{IIP_ENGINE_ERROR,"Invalid raster session state."};
     case RasterOperationError::InvalidTransform: throw BridgeFailure{IIP_ENGINE_ERROR,"Invalid or degenerate transform."};
     case RasterOperationError::BudgetExceeded: throw BridgeFailure{IIP_BUDGET_EXCEEDED,"Raster operation work budget exceeded."};
+    case RasterOperationError::AllocationFailure: throw BridgeFailure{IIP_OUT_OF_MEMORY,"Out of memory."};
     }
     throw BridgeFailure{IIP_ENGINE_ERROR,"Unknown raster operation failure."};
 }
@@ -160,6 +162,18 @@ extern "C" int iip_raster_execute(const IIPRasterRequest *request, IIPRasterResu
         case IIP_RASTER_SIMILAR:
             if (r.tolerance>255) invalid("Invalid color tolerance.");
             output.setMask(take(SimilarColorSelector{}.execute(image(r.image),r.color,static_cast<std::uint8_t>(r.tolerance)))); break;
+        case IIP_RASTER_SELECTION_COLOR_EXPANSION: {
+            if ((r.mode!=0 && r.mode!=4 && r.mode!=8) || (r.flag!=0 && r.flag!=1) ||
+                !std::isfinite(r.amount) || r.amount<0 || r.amount>1 || !r.radius || !r.color)
+                invalid("Invalid selection color expansion policy.");
+            SelectionColorExpansionOptions options;
+            options.mode=r.mode==0 ? SelectionColorExpansionMode::Similar : SelectionColorExpansionMode::Contiguous;
+            options.metric=r.flag ? SelectionColorMetric::PremultipliedRGBA : SelectionColorMetric::StraightRGBA;
+            options.connectivity=r.mode==8 ? PixelConnectivity::Eight : PixelConnectivity::Four;
+            options.tolerance=r.amount;
+            options.maximumUniqueColors=r.radius; options.maximumColorComparisons=r.color;
+            output.setMask(take(SelectionColorExpansion{}.execute(image(r.image),mask(r.mask),options))); break;
+        }
         case IIP_RASTER_SELECTION_TRANSFORM:
             output.setMask(take(SelectionTransformSession{}.execute(mask(r.mask),mapping(r.mapping),rect(r.bounds),interpolation(r.mode)))); break;
         case IIP_RASTER_CUT: {
@@ -217,5 +231,44 @@ extern "C" int iip_raster_execute(const IIPRasterRequest *request, IIPRasterResu
         errorText(error,capacity,exception.what()); return IIP_ENGINE_ERROR;
     } catch (...) {
         errorText(error,capacity,"Unknown raster bridge error."); return IIP_ENGINE_ERROR;
+    }
+}
+
+extern "C" int iip_selection_neighborhood_execute(int operation, const IIPRasterMask *selection,
+    std::uint32_t parameter, std::uint64_t maximumPixels, std::uint64_t maximumOperations,
+    std::uint64_t maximumScratchBytes, IIPRasterResult *result, char *error, std::size_t capacity) noexcept
+{
+    if (result) *result = {};
+    errorText(error, capacity, "");
+    try {
+        if (!selection || !result || (operation != 1 && operation != 2) ||
+            !maximumPixels || !maximumOperations || !maximumScratchBytes)
+            invalid("Invalid selection neighborhood request.");
+        const auto bounds = rect(selection->bounds);
+        if (!rasterBoundsValid(bounds) || !selection->data ||
+            selection->count != std::size_t(bounds.width) * std::size_t(bounds.height))
+            invalid("Invalid raster selection view.");
+        const auto count = static_cast<std::uint64_t>(selection->count);
+        // The C ABI copies the input and returns a separately allocated output.
+        // Reserve both payloads before allowing the C++ kernel any scratch.
+        if (count > maximumPixels || count > maximumScratchBytes / 2 ||
+            maximumScratchBytes - 2 * count == 0)
+            throw BridgeFailure{IIP_BUDGET_EXCEEDED,"Selection neighborhood budget exceeded."};
+        const SelectionNeighborhoodBudget budget{maximumPixels, maximumOperations, maximumScratchBytes - 2 * count};
+        const auto input = mask(*selection);
+        const auto filtered = operation == 1 ? take(SelectionCenteredBorder{}.execute(input, parameter, budget))
+                                             : take(SelectionMedianSmoother{}.execute(input, parameter, budget));
+        OutputGuard output;
+        output.setMask(filtered);
+        output.release(result);
+        return IIP_OK;
+    } catch (const BridgeFailure &failure) {
+        errorText(error, capacity, failure.message); return failure.status;
+    } catch (const std::bad_alloc &) {
+        errorText(error, capacity, "Out of memory."); return IIP_OUT_OF_MEMORY;
+    } catch (const std::exception &exception) {
+        errorText(error, capacity, exception.what()); return IIP_ENGINE_ERROR;
+    } catch (...) {
+        errorText(error, capacity, "Unknown selection neighborhood error."); return IIP_ENGINE_ERROR;
     }
 }

@@ -25,8 +25,10 @@ struct RasterEditPatchData {
     RasterImageData after;
 };
 
-// All failures leave supplied data unchanged; allocation failures remain exceptions.
-enum class RasterOperationError { InvalidArgument, InvalidState, InvalidTransform, BudgetExceeded };
+// All failures leave supplied data unchanged. Existing operations may still
+// throw on allocation failure; operations documenting AllocationFailure
+// instead return it explicitly.
+enum class RasterOperationError { InvalidArgument, InvalidState, InvalidTransform, BudgetExceeded, AllocationFailure };
 template<class T> using RasterResult = std::expected<T, RasterOperationError>;
 
 // Session transitions operate on caller-owned values; no implicit session registry exists.

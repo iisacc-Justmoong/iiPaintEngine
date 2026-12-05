@@ -63,6 +63,7 @@
 #include "Render/Renderer.h"
 #include "Selection/Selection.h"
 #include "Selection/SelectionOperations.h"
+#include "Selection/SelectionNeighborhood.h"
 #include "Stroke/Rasterizer.h"
 #include "Stroke/BrushSymmetry.h"
 #include "Stroke/StrokePoint.h"

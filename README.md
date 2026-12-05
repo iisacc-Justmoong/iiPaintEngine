@@ -2,7 +2,12 @@
 
 [Windows build and execution](docs/WindowsBuildAndRun.md)
 
-Package release: **0.5.4** (2026-10-27). Atomic raster region history adds bounded,
+Package release: **0.5.6** (2026-12-04). Centered selection borders and median
+smoothing expose explicit work and memory limits through C++, C and Python.
+The 0.5.5 release allows existing selections to be expanded by
+their fixed reference colors through the C++, C and Python APIs; work limits and
+caller-owned state are explicit. See [the raster operations contract](docs/RASTER_OPERATIONS.md).
+The 0.5.4 atomic raster region history adds bounded,
 sparse multi-plane undo with explicit rejection, eviction and conflict results.
 See [the raster history contract](docs/RASTER_HISTORY.md).
 The 0.5.3 source sampling uses overflow-safe

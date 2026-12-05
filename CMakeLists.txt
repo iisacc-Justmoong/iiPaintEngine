@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.31)
-project(iiPaintEngine VERSION 0.5.4 LANGUAGES CXX)
+project(iiPaintEngine VERSION 0.5.6 LANGUAGES CXX)
 include(./cmake/ModuleImports.cmake)
 
 
@@ -199,6 +199,9 @@ if(BUILD_TESTING)
         add_executable(iiPaintEngineRasterCApiTests tests/Python/RasterOperationsCTest.cpp)
         target_link_libraries(iiPaintEngineRasterCApiTests PRIVATE iiPaintEngine::C)
         add_test(NAME iiPaintEngine.RasterCApi COMMAND iiPaintEngineRasterCApiTests)
+        add_executable(iiPaintEngineSelectionNeighborhoodCApiTests tests/Python/SelectionNeighborhoodCTest.cpp)
+        target_link_libraries(iiPaintEngineSelectionNeighborhoodCApiTests PRIVATE iiPaintEngine::C)
+        add_test(NAME iiPaintEngine.SelectionNeighborhoodCApi COMMAND iiPaintEngineSelectionNeighborhoodCApiTests)
         add_test(NAME iiPaintEngine.PythonApi COMMAND ${CMAKE_COMMAND} -E env
             "PYTHONPATH=${CMAKE_CURRENT_SOURCE_DIR}/src/Python"
             "IIPAINTENGINE_LIBRARY=$<TARGET_FILE:iiPaintEngineC>"
