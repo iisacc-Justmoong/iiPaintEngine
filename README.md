@@ -128,10 +128,8 @@ cancel and raster history paths.
 
 Format detection uses file contents, including extensionless files and misleading extensions. `BitmapFile` owns `std::filesystem::path`, a detected format name, editable ARGB32 pixels, and modification state. Its queries return a fixed registry matching the included codecs.
 
-| Operation | Formats |
-|---|---|
-| Read | BMP, GIF, HDR, JPEG, PIC, PNG, binary PNM (P5/P6), PSD, TGA |
-| Write / save in place | BMP, HDR, JPEG, PNG, binary PNM (P6), TGA |
+- Read: BMP, GIF, HDR, JPEG, PIC, PNG, binary PNM (P5/P6), PSD, TGA.
+- Write / save in place: BMP, HDR, JPEG, PNG, binary PNM (P6), TGA.
 
 Binary PNM is decoded with standard C++ code that normalizes Maxval and reads 16-bit samples in big-endian order, following the [Netpbm format specification](https://netpbm.sourceforge.net/doc/ppm.html). GIF reads its first frame. PSD reads the flattened raster composite, not layers. HDR and 16-bit data are converted to the engine's 8-bit channels. EXIF orientation and ICC color transforms are not applied; metadata and embedded profiles are not preserved. Formats previously supplied by optional Qt plugins, including TIFF, WebP, HEIF, ICO/ICNS, and JPEG 2000, are not part of this build. Vector/PDF input is rejected. Read-only formats remain editable and can be saved using `saveAs` in a supported write format.
 
@@ -164,9 +162,10 @@ Layer composition supports 27 pixel-layer blend modes, reproducible Dissolve sam
 
 SPDX-License-Identifier: Apache-2.0
 
-The original code and documentation in this repository are licensed under the
-[Apache License 2.0](LICENSE). Third-party code, libraries, fonts, tools, and model
-weights retain their respective licenses.
+iiPaintEngine is licensed under the [Apache License 2.0](LICENSE) (SPDX `Apache-2.0`).
+The copyright notice is `Copyright (c) 2026 iisacc`; attribution is in [NOTICE](NOTICE).
+See [docs/License.md](docs/License.md) for the Korean statement. Third-party and
+vendored code retain their own licenses, including the bundled [stb MIT license](third_party/stb/LICENSE).
 
 <!-- workspace-docs:readme:start -->
 ## Documentation entry points
@@ -176,3 +175,10 @@ weights retain their respective licenses.
 - Human documentation: [documentation index](docs/README.md).
 - Structured agent documentation: [agent index](docs/agent-index.json).
 <!-- workspace-docs:readme:end -->
+
+---
+수정: Codex (GPT-6) · 2026-12-10 02:17 KST · 병합 충돌과 라이선스 범위 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-10T02:17:52+09:00 | 병합 충돌과 라이선스 문서 동기화.
