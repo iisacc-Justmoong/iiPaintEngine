@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/README.md",
-    "sha256": "3bd9d75761b0822faab08f554e91f1059f7ea87984f334c017917513838b8449",
-    "bytes": 2330,
-    "line_count": 33,
+    "sha256": "5a1a67083d25ee9e3ea81a0e99eb9226e90aeaf50c3b7136f658523fb18337db",
+    "bytes": 3061,
+    "line_count": 38,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -76,116 +76,193 @@
       "raw": "\n"
     },
     {
-      "id": "b000008",
-      "kind": "table",
+      "kind": "list",
       "start_line": 8,
-      "end_line": 32,
-      "raw": "| Document | Agent JSON |\n| --- | --- |\n| [`AGENT.md`](../AGENT.md) | [JSON](entrypoints/AGENT.agent.json) |\n| [`README.md`](../README.md) | [JSON](entrypoints/README.agent.json) |\n| [`docs/BRUSHES.md`](BRUSHES.md) | [JSON](BRUSHES.agent.json) |\n| [`docs/BRUSH_EXPANSION.md`](BRUSH_EXPANSION.md) | [JSON](BRUSH_EXPANSION.agent.json) |\n| [`docs/BRUSH_EXPANSION_VALIDATION.md`](BRUSH_EXPANSION_VALIDATION.md) | [JSON](BRUSH_EXPANSION_VALIDATION.agent.json) |\n| [`docs/BRUSH_OPTIONS.md`](BRUSH_OPTIONS.md) | [JSON](BRUSH_OPTIONS.agent.json) |\n| [`docs/BrushTools.md`](BrushTools.md) | [JSON](BrushTools.agent.json) |\n| [`docs/BuildLayout.md`](BuildLayout.md) | [JSON](BuildLayout.agent.json) |\n| [`docs/CXX23_MIGRATION.md`](CXX23_MIGRATION.md) | [JSON](CXX23_MIGRATION.agent.json) |\n| [`docs/DynamicLinking.md`](DynamicLinking.md) | [JSON](DynamicLinking.agent.json) |\n| [`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md) | [JSON](FILE_PROVIDER.agent.json) |\n| [`docs/LAYER_COMPOSITING.md`](LAYER_COMPOSITING.md) | [JSON](LAYER_COMPOSITING.agent.json) |\n| [`docs/LOCALIZED_BRUSH_MATH.md`](LOCALIZED_BRUSH_MATH.md) | [JSON](LOCALIZED_BRUSH_MATH.agent.json) |\n| [`docs/LOCAL_MASK_BRUSH.md`](LOCAL_MASK_BRUSH.md) | [JSON](LOCAL_MASK_BRUSH.agent.json) |\n| [`docs/License.md`](License.md) | [JSON](License.agent.json) |\n| [`docs/PERFORMANCE.md`](PERFORMANCE.md) | [JSON](PERFORMANCE.agent.json) |\n| [`docs/PHOTOSHOP_BRUSH_ACCUMULATION.md`](PHOTOSHOP_BRUSH_ACCUMULATION.md) | [JSON](PHOTOSHOP_BRUSH_ACCUMULATION.agent.json) |\n| [`docs/RASTER_HISTORY.md`](RASTER_HISTORY.md) | [JSON](RASTER_HISTORY.agent.json) |\n| [`docs/SELECTION_RASTER_EDIT.md`](SELECTION_RASTER_EDIT.md) | [JSON](SELECTION_RASTER_EDIT.agent.json) |\n| [`docs/WET_BRUSH_SAMPLING.md`](WET_BRUSH_SAMPLING.md) | [JSON](WET_BRUSH_SAMPLING.agent.json) |\n| [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md) | [JSON](WindowsBuildAndRun.agent.json) |\n| [`docs/bitmap-io.md`](bitmap-io.md) | [JSON](bitmap-io.agent.json) |\n| [`docs/documentation-structure.md`](documentation-structure.md) | [JSON](documentation-structure.agent.json) |\n",
-      "columns": [
-        "Document",
-        "Agent JSON"
+      "end_line": 30,
+      "raw": "- 문서: [`AGENT.md`](../AGENT.md); 에이전트 JSON: [JSON](entrypoints/AGENT.agent.json)\n- 문서: [`README.md`](../README.md); 에이전트 JSON: [JSON](entrypoints/README.agent.json)\n- 문서: [`docs/BRUSHES.md`](BRUSHES.md); 에이전트 JSON: [JSON](BRUSHES.agent.json)\n- 문서: [`docs/BRUSH_EXPANSION.md`](BRUSH_EXPANSION.md); 에이전트 JSON: [JSON](BRUSH_EXPANSION.agent.json)\n- 문서: [`docs/BRUSH_EXPANSION_VALIDATION.md`](BRUSH_EXPANSION_VALIDATION.md); 에이전트 JSON: [JSON](BRUSH_EXPANSION_VALIDATION.agent.json)\n- 문서: [`docs/BRUSH_OPTIONS.md`](BRUSH_OPTIONS.md); 에이전트 JSON: [JSON](BRUSH_OPTIONS.agent.json)\n- 문서: [`docs/BrushTools.md`](BrushTools.md); 에이전트 JSON: [JSON](BrushTools.agent.json)\n- 문서: [`docs/BuildLayout.md`](BuildLayout.md); 에이전트 JSON: [JSON](BuildLayout.agent.json)\n- 문서: [`docs/CXX23_MIGRATION.md`](CXX23_MIGRATION.md); 에이전트 JSON: [JSON](CXX23_MIGRATION.agent.json)\n- 문서: [`docs/DynamicLinking.md`](DynamicLinking.md); 에이전트 JSON: [JSON](DynamicLinking.agent.json)\n- 문서: [`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md); 에이전트 JSON: [JSON](FILE_PROVIDER.agent.json)\n- 문서: [`docs/LAYER_COMPOSITING.md`](LAYER_COMPOSITING.md); 에이전트 JSON: [JSON](LAYER_COMPOSITING.agent.json)\n- 문서: [`docs/LOCALIZED_BRUSH_MATH.md`](LOCALIZED_BRUSH_MATH.md); 에이전트 JSON: [JSON](LOCALIZED_BRUSH_MATH.agent.json)\n- 문서: [`docs/LOCAL_MASK_BRUSH.md`](LOCAL_MASK_BRUSH.md); 에이전트 JSON: [JSON](LOCAL_MASK_BRUSH.agent.json)\n- 문서: [`docs/License.md`](License.md); 에이전트 JSON: [JSON](License.agent.json)\n- 문서: [`docs/PERFORMANCE.md`](PERFORMANCE.md); 에이전트 JSON: [JSON](PERFORMANCE.agent.json)\n- 문서: [`docs/PHOTOSHOP_BRUSH_ACCUMULATION.md`](PHOTOSHOP_BRUSH_ACCUMULATION.md); 에이전트 JSON: [JSON](PHOTOSHOP_BRUSH_ACCUMULATION.agent.json)\n- 문서: [`docs/RASTER_HISTORY.md`](RASTER_HISTORY.md); 에이전트 JSON: [JSON](RASTER_HISTORY.agent.json)\n- 문서: [`docs/SELECTION_RASTER_EDIT.md`](SELECTION_RASTER_EDIT.md); 에이전트 JSON: [JSON](SELECTION_RASTER_EDIT.agent.json)\n- 문서: [`docs/WET_BRUSH_SAMPLING.md`](WET_BRUSH_SAMPLING.md); 에이전트 JSON: [JSON](WET_BRUSH_SAMPLING.agent.json)\n- 문서: [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md); 에이전트 JSON: [JSON](WindowsBuildAndRun.agent.json)\n- 문서: [`docs/bitmap-io.md`](bitmap-io.md); 에이전트 JSON: [JSON](bitmap-io.agent.json)\n- 문서: [`docs/documentation-structure.md`](documentation-structure.md); 에이전트 JSON: [JSON](documentation-structure.agent.json)\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "문서: [`AGENT.md`](../AGENT.md); 에이전트 JSON: [JSON](entrypoints/AGENT.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`README.md`](../README.md); 에이전트 JSON: [JSON](entrypoints/README.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`docs/BRUSHES.md`](BRUSHES.md); 에이전트 JSON: [JSON](BRUSHES.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`docs/BRUSH_EXPANSION.md`](BRUSH_EXPANSION.md); 에이전트 JSON: [JSON](BRUSH_EXPANSION.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`docs/BRUSH_EXPANSION_VALIDATION.md`](BRUSH_EXPANSION_VALIDATION.md); 에이전트 JSON: [JSON](BRUSH_EXPANSION_VALIDATION.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`docs/BRUSH_OPTIONS.md`](BRUSH_OPTIONS.md); 에이전트 JSON: [JSON](BRUSH_OPTIONS.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`docs/BrushTools.md`](BrushTools.md); 에이전트 JSON: [JSON](BrushTools.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`docs/BuildLayout.md`](BuildLayout.md); 에이전트 JSON: [JSON](BuildLayout.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`docs/CXX23_MIGRATION.md`](CXX23_MIGRATION.md); 에이전트 JSON: [JSON](CXX23_MIGRATION.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`docs/DynamicLinking.md`](DynamicLinking.md); 에이전트 JSON: [JSON](DynamicLinking.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md); 에이전트 JSON: [JSON](FILE_PROVIDER.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`docs/LAYER_COMPOSITING.md`](LAYER_COMPOSITING.md); 에이전트 JSON: [JSON](LAYER_COMPOSITING.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`docs/LOCALIZED_BRUSH_MATH.md`](LOCALIZED_BRUSH_MATH.md); 에이전트 JSON: [JSON](LOCALIZED_BRUSH_MATH.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`docs/LOCAL_MASK_BRUSH.md`](LOCAL_MASK_BRUSH.md); 에이전트 JSON: [JSON](LOCAL_MASK_BRUSH.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`docs/License.md`](License.md); 에이전트 JSON: [JSON](License.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`docs/PERFORMANCE.md`](PERFORMANCE.md); 에이전트 JSON: [JSON](PERFORMANCE.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`docs/PHOTOSHOP_BRUSH_ACCUMULATION.md`](PHOTOSHOP_BRUSH_ACCUMULATION.md); 에이전트 JSON: [JSON](PHOTOSHOP_BRUSH_ACCUMULATION.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`docs/RASTER_HISTORY.md`](RASTER_HISTORY.md); 에이전트 JSON: [JSON](RASTER_HISTORY.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`docs/SELECTION_RASTER_EDIT.md`](SELECTION_RASTER_EDIT.md); 에이전트 JSON: [JSON](SELECTION_RASTER_EDIT.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`docs/WET_BRUSH_SAMPLING.md`](WET_BRUSH_SAMPLING.md); 에이전트 JSON: [JSON](WET_BRUSH_SAMPLING.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md); 에이전트 JSON: [JSON](WindowsBuildAndRun.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`docs/bitmap-io.md`](bitmap-io.md); 에이전트 JSON: [JSON](bitmap-io.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "문서: [`docs/documentation-structure.md`](documentation-structure.md); 에이전트 JSON: [JSON](documentation-structure.agent.json)",
+          "checked": null
+        }
       ],
-      "rows": [
-        [
-          "[`AGENT.md`](../AGENT.md)",
-          "[JSON](entrypoints/AGENT.agent.json)"
-        ],
-        [
-          "[`README.md`](../README.md)",
-          "[JSON](entrypoints/README.agent.json)"
-        ],
-        [
-          "[`docs/BRUSHES.md`](BRUSHES.md)",
-          "[JSON](BRUSHES.agent.json)"
-        ],
-        [
-          "[`docs/BRUSH_EXPANSION.md`](BRUSH_EXPANSION.md)",
-          "[JSON](BRUSH_EXPANSION.agent.json)"
-        ],
-        [
-          "[`docs/BRUSH_EXPANSION_VALIDATION.md`](BRUSH_EXPANSION_VALIDATION.md)",
-          "[JSON](BRUSH_EXPANSION_VALIDATION.agent.json)"
-        ],
-        [
-          "[`docs/BRUSH_OPTIONS.md`](BRUSH_OPTIONS.md)",
-          "[JSON](BRUSH_OPTIONS.agent.json)"
-        ],
-        [
-          "[`docs/BrushTools.md`](BrushTools.md)",
-          "[JSON](BrushTools.agent.json)"
-        ],
-        [
-          "[`docs/BuildLayout.md`](BuildLayout.md)",
-          "[JSON](BuildLayout.agent.json)"
-        ],
-        [
-          "[`docs/CXX23_MIGRATION.md`](CXX23_MIGRATION.md)",
-          "[JSON](CXX23_MIGRATION.agent.json)"
-        ],
-        [
-          "[`docs/DynamicLinking.md`](DynamicLinking.md)",
-          "[JSON](DynamicLinking.agent.json)"
-        ],
-        [
-          "[`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md)",
-          "[JSON](FILE_PROVIDER.agent.json)"
-        ],
-        [
-          "[`docs/LAYER_COMPOSITING.md`](LAYER_COMPOSITING.md)",
-          "[JSON](LAYER_COMPOSITING.agent.json)"
-        ],
-        [
-          "[`docs/LOCALIZED_BRUSH_MATH.md`](LOCALIZED_BRUSH_MATH.md)",
-          "[JSON](LOCALIZED_BRUSH_MATH.agent.json)"
-        ],
-        [
-          "[`docs/LOCAL_MASK_BRUSH.md`](LOCAL_MASK_BRUSH.md)",
-          "[JSON](LOCAL_MASK_BRUSH.agent.json)"
-        ],
-        [
-          "[`docs/License.md`](License.md)",
-          "[JSON](License.agent.json)"
-        ],
-        [
-          "[`docs/PERFORMANCE.md`](PERFORMANCE.md)",
-          "[JSON](PERFORMANCE.agent.json)"
-        ],
-        [
-          "[`docs/PHOTOSHOP_BRUSH_ACCUMULATION.md`](PHOTOSHOP_BRUSH_ACCUMULATION.md)",
-          "[JSON](PHOTOSHOP_BRUSH_ACCUMULATION.agent.json)"
-        ],
-        [
-          "[`docs/RASTER_HISTORY.md`](RASTER_HISTORY.md)",
-          "[JSON](RASTER_HISTORY.agent.json)"
-        ],
-        [
-          "[`docs/SELECTION_RASTER_EDIT.md`](SELECTION_RASTER_EDIT.md)",
-          "[JSON](SELECTION_RASTER_EDIT.agent.json)"
-        ],
-        [
-          "[`docs/WET_BRUSH_SAMPLING.md`](WET_BRUSH_SAMPLING.md)",
-          "[JSON](WET_BRUSH_SAMPLING.agent.json)"
-        ],
-        [
-          "[`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md)",
-          "[JSON](WindowsBuildAndRun.agent.json)"
-        ],
-        [
-          "[`docs/bitmap-io.md`](bitmap-io.md)",
-          "[JSON](bitmap-io.agent.json)"
-        ],
-        [
-          "[`docs/documentation-structure.md`](documentation-structure.md)",
-          "[JSON](documentation-structure.agent.json)"
-        ]
-      ]
+      "id": "b000008"
     },
     {
       "id": "b000009",
       "kind": "html",
+      "start_line": 31,
+      "end_line": 31,
+      "raw": "<!-- workspace-docs:document-map:end -->\n"
+    },
+    {
+      "id": "b000010",
+      "kind": "blank",
+      "start_line": 32,
+      "end_line": 32,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
       "start_line": 33,
       "end_line": 33,
-      "raw": "<!-- workspace-docs:document-map:end -->\n"
+      "raw": "---\n",
+      "id": "b000011"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 34,
+      "end_line": 34,
+      "raw": "수정: Codex (GPT-6) · 2026-12-10 02:17 KST · 병합 충돌과 라이선스 범위 정리\n",
+      "id": "b000012"
+    },
+    {
+      "id": "b000013",
+      "kind": "blank",
+      "start_line": 35,
+      "end_line": 35,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 36,
+      "end_line": 36,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000014"
+    },
+    {
+      "id": "b000015",
+      "kind": "blank",
+      "start_line": 37,
+      "end_line": 37,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 38,
+      "end_line": 38,
+      "raw": "- 변경: Codex | 2026-12-10T02:17:52+09:00 | 병합 충돌과 라이선스 문서 동기화.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-10T02:17:52+09:00 | 병합 충돌과 라이선스 문서 동기화.",
+          "checked": null
+        }
+      ],
+      "id": "b000016"
     }
   ],
   "outline": [
@@ -204,6 +281,14 @@
       "title": "Human and agent document map",
       "anchor": "human-and-agent-document-map",
       "start_line": 4
+    },
+    {
+      "block_id": "b000014",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 36
     }
   ],
   "indexes": {
@@ -215,430 +300,328 @@
         "label": "`AGENT.md`",
         "target": "../AGENT.md",
         "kind": "relative",
-        "line": 10
+        "line": 8
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "entrypoints/AGENT.agent.json",
         "kind": "relative",
-        "line": 10
+        "line": 8
       },
       {
         "block_id": "b000008",
         "label": "`README.md`",
         "target": "../README.md",
         "kind": "relative",
-        "line": 11
+        "line": 9
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "entrypoints/README.agent.json",
         "kind": "relative",
-        "line": 11
+        "line": 9
       },
       {
         "block_id": "b000008",
         "label": "`docs/BRUSHES.md`",
         "target": "BRUSHES.md",
         "kind": "relative",
-        "line": 12
+        "line": 10
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "BRUSHES.agent.json",
         "kind": "relative",
-        "line": 12
+        "line": 10
       },
       {
         "block_id": "b000008",
         "label": "`docs/BRUSH_EXPANSION.md`",
         "target": "BRUSH_EXPANSION.md",
         "kind": "relative",
-        "line": 13
+        "line": 11
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "BRUSH_EXPANSION.agent.json",
         "kind": "relative",
-        "line": 13
+        "line": 11
       },
       {
         "block_id": "b000008",
         "label": "`docs/BRUSH_EXPANSION_VALIDATION.md`",
         "target": "BRUSH_EXPANSION_VALIDATION.md",
         "kind": "relative",
-        "line": 14
+        "line": 12
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "BRUSH_EXPANSION_VALIDATION.agent.json",
         "kind": "relative",
-        "line": 14
+        "line": 12
       },
       {
         "block_id": "b000008",
         "label": "`docs/BRUSH_OPTIONS.md`",
         "target": "BRUSH_OPTIONS.md",
         "kind": "relative",
-        "line": 15
+        "line": 13
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "BRUSH_OPTIONS.agent.json",
         "kind": "relative",
-        "line": 15
+        "line": 13
       },
       {
         "block_id": "b000008",
         "label": "`docs/BrushTools.md`",
         "target": "BrushTools.md",
         "kind": "relative",
-        "line": 16
+        "line": 14
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "BrushTools.agent.json",
         "kind": "relative",
-        "line": 16
+        "line": 14
       },
       {
         "block_id": "b000008",
         "label": "`docs/BuildLayout.md`",
         "target": "BuildLayout.md",
         "kind": "relative",
-        "line": 17
+        "line": 15
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "BuildLayout.agent.json",
         "kind": "relative",
-        "line": 17
+        "line": 15
       },
       {
         "block_id": "b000008",
         "label": "`docs/CXX23_MIGRATION.md`",
         "target": "CXX23_MIGRATION.md",
         "kind": "relative",
-        "line": 18
+        "line": 16
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "CXX23_MIGRATION.agent.json",
         "kind": "relative",
-        "line": 18
+        "line": 16
       },
       {
         "block_id": "b000008",
         "label": "`docs/DynamicLinking.md`",
         "target": "DynamicLinking.md",
         "kind": "relative",
-        "line": 19
+        "line": 17
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "DynamicLinking.agent.json",
         "kind": "relative",
-        "line": 19
+        "line": 17
       },
       {
         "block_id": "b000008",
         "label": "`docs/FILE_PROVIDER.md`",
         "target": "FILE_PROVIDER.md",
         "kind": "relative",
-        "line": 20
+        "line": 18
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "FILE_PROVIDER.agent.json",
         "kind": "relative",
-        "line": 20
+        "line": 18
       },
       {
         "block_id": "b000008",
         "label": "`docs/LAYER_COMPOSITING.md`",
         "target": "LAYER_COMPOSITING.md",
         "kind": "relative",
-        "line": 21
+        "line": 19
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "LAYER_COMPOSITING.agent.json",
         "kind": "relative",
-        "line": 21
+        "line": 19
       },
       {
         "block_id": "b000008",
         "label": "`docs/LOCALIZED_BRUSH_MATH.md`",
         "target": "LOCALIZED_BRUSH_MATH.md",
         "kind": "relative",
-        "line": 22
+        "line": 20
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "LOCALIZED_BRUSH_MATH.agent.json",
         "kind": "relative",
-        "line": 22
+        "line": 20
       },
       {
         "block_id": "b000008",
         "label": "`docs/LOCAL_MASK_BRUSH.md`",
         "target": "LOCAL_MASK_BRUSH.md",
         "kind": "relative",
-        "line": 23
+        "line": 21
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "LOCAL_MASK_BRUSH.agent.json",
         "kind": "relative",
-        "line": 23
+        "line": 21
       },
       {
         "block_id": "b000008",
         "label": "`docs/License.md`",
         "target": "License.md",
         "kind": "relative",
-        "line": 24
+        "line": 22
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "License.agent.json",
         "kind": "relative",
-        "line": 24
+        "line": 22
       },
       {
         "block_id": "b000008",
         "label": "`docs/PERFORMANCE.md`",
         "target": "PERFORMANCE.md",
         "kind": "relative",
-        "line": 25
+        "line": 23
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "PERFORMANCE.agent.json",
         "kind": "relative",
-        "line": 25
+        "line": 23
       },
       {
         "block_id": "b000008",
         "label": "`docs/PHOTOSHOP_BRUSH_ACCUMULATION.md`",
         "target": "PHOTOSHOP_BRUSH_ACCUMULATION.md",
         "kind": "relative",
-        "line": 26
+        "line": 24
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "PHOTOSHOP_BRUSH_ACCUMULATION.agent.json",
         "kind": "relative",
-        "line": 26
+        "line": 24
       },
       {
         "block_id": "b000008",
         "label": "`docs/RASTER_HISTORY.md`",
         "target": "RASTER_HISTORY.md",
         "kind": "relative",
-        "line": 27
+        "line": 25
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "RASTER_HISTORY.agent.json",
         "kind": "relative",
-        "line": 27
+        "line": 25
       },
       {
         "block_id": "b000008",
         "label": "`docs/SELECTION_RASTER_EDIT.md`",
         "target": "SELECTION_RASTER_EDIT.md",
         "kind": "relative",
-        "line": 28
+        "line": 26
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "SELECTION_RASTER_EDIT.agent.json",
         "kind": "relative",
-        "line": 28
+        "line": 26
       },
       {
         "block_id": "b000008",
         "label": "`docs/WET_BRUSH_SAMPLING.md`",
         "target": "WET_BRUSH_SAMPLING.md",
         "kind": "relative",
-        "line": 29
+        "line": 27
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "WET_BRUSH_SAMPLING.agent.json",
         "kind": "relative",
-        "line": 29
+        "line": 27
       },
       {
         "block_id": "b000008",
         "label": "`docs/WindowsBuildAndRun.md`",
         "target": "WindowsBuildAndRun.md",
         "kind": "relative",
-        "line": 30
+        "line": 28
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "WindowsBuildAndRun.agent.json",
         "kind": "relative",
-        "line": 30
+        "line": 28
       },
       {
         "block_id": "b000008",
         "label": "`docs/bitmap-io.md`",
         "target": "bitmap-io.md",
         "kind": "relative",
-        "line": 31
+        "line": 29
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "bitmap-io.agent.json",
         "kind": "relative",
-        "line": 31
+        "line": 29
       },
       {
         "block_id": "b000008",
         "label": "`docs/documentation-structure.md`",
         "target": "documentation-structure.md",
         "kind": "relative",
-        "line": 32
+        "line": 30
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "documentation-structure.agent.json",
         "kind": "relative",
-        "line": 32
+        "line": 30
       }
     ],
-    "tables": [
-      {
-        "block_id": "b000008",
-        "columns": [
-          "Document",
-          "Agent JSON"
-        ],
-        "rows": [
-          [
-            "[`AGENT.md`](../AGENT.md)",
-            "[JSON](entrypoints/AGENT.agent.json)"
-          ],
-          [
-            "[`README.md`](../README.md)",
-            "[JSON](entrypoints/README.agent.json)"
-          ],
-          [
-            "[`docs/BRUSHES.md`](BRUSHES.md)",
-            "[JSON](BRUSHES.agent.json)"
-          ],
-          [
-            "[`docs/BRUSH_EXPANSION.md`](BRUSH_EXPANSION.md)",
-            "[JSON](BRUSH_EXPANSION.agent.json)"
-          ],
-          [
-            "[`docs/BRUSH_EXPANSION_VALIDATION.md`](BRUSH_EXPANSION_VALIDATION.md)",
-            "[JSON](BRUSH_EXPANSION_VALIDATION.agent.json)"
-          ],
-          [
-            "[`docs/BRUSH_OPTIONS.md`](BRUSH_OPTIONS.md)",
-            "[JSON](BRUSH_OPTIONS.agent.json)"
-          ],
-          [
-            "[`docs/BrushTools.md`](BrushTools.md)",
-            "[JSON](BrushTools.agent.json)"
-          ],
-          [
-            "[`docs/BuildLayout.md`](BuildLayout.md)",
-            "[JSON](BuildLayout.agent.json)"
-          ],
-          [
-            "[`docs/CXX23_MIGRATION.md`](CXX23_MIGRATION.md)",
-            "[JSON](CXX23_MIGRATION.agent.json)"
-          ],
-          [
-            "[`docs/DynamicLinking.md`](DynamicLinking.md)",
-            "[JSON](DynamicLinking.agent.json)"
-          ],
-          [
-            "[`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md)",
-            "[JSON](FILE_PROVIDER.agent.json)"
-          ],
-          [
-            "[`docs/LAYER_COMPOSITING.md`](LAYER_COMPOSITING.md)",
-            "[JSON](LAYER_COMPOSITING.agent.json)"
-          ],
-          [
-            "[`docs/LOCALIZED_BRUSH_MATH.md`](LOCALIZED_BRUSH_MATH.md)",
-            "[JSON](LOCALIZED_BRUSH_MATH.agent.json)"
-          ],
-          [
-            "[`docs/LOCAL_MASK_BRUSH.md`](LOCAL_MASK_BRUSH.md)",
-            "[JSON](LOCAL_MASK_BRUSH.agent.json)"
-          ],
-          [
-            "[`docs/License.md`](License.md)",
-            "[JSON](License.agent.json)"
-          ],
-          [
-            "[`docs/PERFORMANCE.md`](PERFORMANCE.md)",
-            "[JSON](PERFORMANCE.agent.json)"
-          ],
-          [
-            "[`docs/PHOTOSHOP_BRUSH_ACCUMULATION.md`](PHOTOSHOP_BRUSH_ACCUMULATION.md)",
-            "[JSON](PHOTOSHOP_BRUSH_ACCUMULATION.agent.json)"
-          ],
-          [
-            "[`docs/RASTER_HISTORY.md`](RASTER_HISTORY.md)",
-            "[JSON](RASTER_HISTORY.agent.json)"
-          ],
-          [
-            "[`docs/SELECTION_RASTER_EDIT.md`](SELECTION_RASTER_EDIT.md)",
-            "[JSON](SELECTION_RASTER_EDIT.agent.json)"
-          ],
-          [
-            "[`docs/WET_BRUSH_SAMPLING.md`](WET_BRUSH_SAMPLING.md)",
-            "[JSON](WET_BRUSH_SAMPLING.agent.json)"
-          ],
-          [
-            "[`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md)",
-            "[JSON](WindowsBuildAndRun.agent.json)"
-          ],
-          [
-            "[`docs/bitmap-io.md`](bitmap-io.md)",
-            "[JSON](bitmap-io.agent.json)"
-          ],
-          [
-            "[`docs/documentation-structure.md`](documentation-structure.md)",
-            "[JSON](documentation-structure.agent.json)"
-          ]
-        ]
-      }
-    ]
+    "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

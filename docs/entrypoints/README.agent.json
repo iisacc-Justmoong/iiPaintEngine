@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "README.md",
-    "sha256": "9a1197d9ecb3912a41d1fbbd2e8c755d742fb848948b87efdd5f3fd6f89a02df",
-    "bytes": 13440,
-    "line_count": 187,
+    "sha256": "9cbc2e341be77c3925781eaccd556fc50ef8c2061b21ac84f78f31548653bce5",
+    "bytes": 13350,
+    "line_count": 184,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -63,39 +63,46 @@
       "id": "b000006",
       "kind": "blank",
       "start_line": 12,
-      "end_line": 13,
-      "raw": "\n\n"
+      "end_line": 12,
+      "raw": "\n"
     },
     {
       "id": "b000007",
+      "kind": "blank",
+      "start_line": 13,
+      "end_line": 13,
+      "raw": "\n"
+    },
+    {
+      "id": "b000008",
       "kind": "paragraph",
       "start_line": 14,
       "end_line": 14,
       "raw": "iiPaintEngine is a C++23 bitmap painting library. Its public API uses the C++ standard library; its bundled image codec is MIT-licensed stb, compiled inside a C++23 translation unit. File access is supplied through `BitmapFileIO`; applications may connect the separate iiFileProvider adapter. The engine has no peer SDK, GUI framework, event loop or image plugin dependency.\n"
     },
     {
-      "id": "b000008",
+      "id": "b000009",
       "kind": "blank",
       "start_line": 15,
       "end_line": 15,
       "raw": "\n"
     },
     {
-      "id": "b000009",
+      "id": "b000010",
       "kind": "paragraph",
       "start_line": 16,
       "end_line": 20,
       "raw": "Brush authoring is also available as the optional `iiPaintEngine::BrushTools`\ncomponent, integrated from iiBrushTools. It provides whole-gesture taper,\ncorrection and tile generation while the base streaming engine retains no\ninput path. Existing `iiBrushTools::iiBrushTools` consumers may use the\ninstalled compatibility package. See [the authoring contract](docs/BrushTools.md).\n"
     },
     {
-      "id": "b000010",
+      "id": "b000011",
       "kind": "blank",
       "start_line": 21,
       "end_line": 21,
       "raw": "\n"
     },
     {
-      "id": "b000011",
+      "id": "b000012",
       "kind": "fenced_code",
       "start_line": 22,
       "end_line": 25,
@@ -105,28 +112,28 @@
       "closed": true
     },
     {
-      "id": "b000012",
+      "id": "b000013",
       "kind": "blank",
       "start_line": 26,
       "end_line": 26,
       "raw": "\n"
     },
     {
-      "id": "b000013",
+      "id": "b000014",
       "kind": "paragraph",
       "start_line": 27,
       "end_line": 27,
       "raw": "Set `IIPAINTENGINE_BUILD_BRUSH_TOOLS=OFF` to build only the base engine.\n"
     },
     {
-      "id": "b000014",
+      "id": "b000015",
       "kind": "blank",
       "start_line": 28,
       "end_line": 28,
       "raw": "\n"
     },
     {
-      "id": "b000015",
+      "id": "b000016",
       "kind": "heading",
       "start_line": 29,
       "end_line": 29,
@@ -135,28 +142,28 @@
       "title": "Build and install"
     },
     {
-      "id": "b000016",
+      "id": "b000017",
       "kind": "blank",
       "start_line": 30,
       "end_line": 30,
       "raw": "\n"
     },
     {
-      "id": "b000017",
+      "id": "b000018",
       "kind": "paragraph",
       "start_line": 31,
       "end_line": 31,
       "raw": "A C++23 compiler and standard library with `std::expected`, and CMake 3.31 or later are required. The engine builds without other SDK packages. Build artifacts belong under `build/`; runtime and test resources belong under `resources/`. Example applications are disabled by default and can be explicitly enabled with `-DIIPAINTENGINE_BUILD_EXAMPLES=ON`. See [build layout](docs/BuildLayout.md) for the remaining legacy test-staging limitations.\n"
     },
     {
-      "id": "b000018",
+      "id": "b000019",
       "kind": "blank",
       "start_line": 32,
       "end_line": 32,
       "raw": "\n"
     },
     {
-      "id": "b000019",
+      "id": "b000020",
       "kind": "fenced_code",
       "start_line": 33,
       "end_line": 38,
@@ -166,28 +173,28 @@
       "closed": true
     },
     {
-      "id": "b000020",
+      "id": "b000021",
       "kind": "blank",
       "start_line": 39,
       "end_line": 39,
       "raw": "\n"
     },
     {
-      "id": "b000021",
+      "id": "b000022",
       "kind": "paragraph",
       "start_line": 40,
       "end_line": 40,
       "raw": "The default top-level install prefix is `~/.local/SDK/iiPaintEngine`. The exported package requires C++23 transitively and uses a single native layout: `include/iiPaintEngine`, `lib`, and `lib/cmake/iiPaintEngine`. It does not select prebuilt Qt platform packages. To consume a package built for the application's platform:\n"
     },
     {
-      "id": "b000022",
+      "id": "b000023",
       "kind": "blank",
       "start_line": 41,
       "end_line": 41,
       "raw": "\n"
     },
     {
-      "id": "b000023",
+      "id": "b000024",
       "kind": "fenced_code",
       "start_line": 42,
       "end_line": 46,
@@ -197,42 +204,42 @@
       "closed": true
     },
     {
-      "id": "b000024",
+      "id": "b000025",
       "kind": "blank",
       "start_line": 47,
       "end_line": 47,
       "raw": "\n"
     },
     {
-      "id": "b000025",
+      "id": "b000026",
       "kind": "paragraph",
       "start_line": 48,
       "end_line": 48,
       "raw": "An earlier macOS installation mirrored the native package under `platforms/macos`; that historical installation is not evidence that this source change has been installed.\n"
     },
     {
-      "id": "b000026",
+      "id": "b000027",
       "kind": "blank",
       "start_line": 49,
       "end_line": 49,
       "raw": "\n"
     },
     {
-      "id": "b000027",
+      "id": "b000028",
       "kind": "paragraph",
       "start_line": 50,
       "end_line": 50,
       "raw": "0.4 introduced the C++23 API/ABI migration; 0.5 extends public brush layouts and requires another consumer rebuild. Follow [the C++23 migration guide](docs/CXX23_MIGRATION.md). Upgrading replaces this package's public header tree so deleted APIs do not remain available accidentally.\n"
     },
     {
-      "id": "b000028",
+      "id": "b000029",
       "kind": "blank",
       "start_line": 51,
       "end_line": 51,
       "raw": "\n"
     },
     {
-      "id": "b000029",
+      "id": "b000030",
       "kind": "heading",
       "start_line": 52,
       "end_line": 52,
@@ -241,42 +248,42 @@
       "title": "Bitmap painting"
     },
     {
-      "id": "b000030",
+      "id": "b000031",
       "kind": "blank",
       "start_line": 53,
       "end_line": 53,
       "raw": "\n"
     },
     {
-      "id": "b000031",
+      "id": "b000032",
       "kind": "paragraph",
       "start_line": 54,
       "end_line": 54,
       "raw": "`BitmapPaintSession` owns an open `BitmapFile`, the selected brush, immediate preview pixels, pending stroke pixels, and dirty-rectangle pixel history. Every delivered pointer event is rasterized synchronously. An application controls its window, display, clock, and input delivery separately.\n"
     },
     {
-      "id": "b000032",
+      "id": "b000033",
       "kind": "blank",
       "start_line": 55,
       "end_line": 55,
       "raw": "\n"
     },
     {
-      "id": "b000033",
+      "id": "b000034",
       "kind": "paragraph",
       "start_line": 56,
       "end_line": 60,
       "raw": "An application provides a `BitmapFileIO` implementation. The separately built\n[file-provider adapter](Example/FileProvider/) supplies atomic publication and\nqueues previews. File operations without a provider fail safely. Existing callers\nmust inject a provider and rebuild after the public API/ABI change; see\n[the bitmap I/O contract](docs/bitmap-io.md).\n"
     },
     {
-      "id": "b000034",
+      "id": "b000035",
       "kind": "blank",
       "start_line": 61,
       "end_line": 61,
       "raw": "\n"
     },
     {
-      "id": "b000035",
+      "id": "b000036",
       "kind": "fenced_code",
       "start_line": 62,
       "end_line": 92,
@@ -286,42 +293,42 @@
       "closed": true
     },
     {
-      "id": "b000036",
+      "id": "b000037",
       "kind": "blank",
       "start_line": 93,
       "end_line": 93,
       "raw": "\n"
     },
     {
-      "id": "b000037",
+      "id": "b000038",
       "kind": "paragraph",
       "start_line": 94,
       "end_line": 94,
       "raw": "During a stroke, `previewPixels()` exposes the composed preview while `file().pixels()` remains committed. Release commits exactly those preview pixels. Cancel discards pending pixels. Undo/redo exchange pixel patches, without replaying input. A preset or color selected during a stroke applies to the next stroke; the active brush is a snapshot. Successful erodible-tip commits carry wear to the selected preset unless it changed during the stroke.\n"
     },
     {
-      "id": "b000038",
+      "id": "b000039",
       "kind": "blank",
       "start_line": 95,
       "end_line": 95,
       "raw": "\n"
     },
     {
-      "id": "b000039",
+      "id": "b000040",
       "kind": "paragraph",
       "start_line": 96,
       "end_line": 96,
       "raw": "Input coordinates are document pixels and time is monotonic seconds. Use the standard C++ viewport transforms when mapping a window's coordinates. For stationary airbrush emission or enabled pulled-string catch-up call `advanceTime(seconds)` from the application's clock. The engine does not create timers or coalesce events. Applications must deliver every measured event they need rendered.\n"
     },
     {
-      "id": "b000040",
+      "id": "b000041",
       "kind": "blank",
       "start_line": 97,
       "end_line": 97,
       "raw": "\n"
     },
     {
-      "id": "b000041",
+      "id": "b000042",
       "kind": "heading",
       "start_line": 98,
       "end_line": 98,
@@ -330,28 +337,28 @@
       "title": "Local correction masks"
     },
     {
-      "id": "b000042",
+      "id": "b000043",
       "kind": "blank",
       "start_line": 99,
       "end_line": 99,
       "raw": "\n"
     },
     {
-      "id": "b000043",
+      "id": "b000044",
       "kind": "paragraph",
       "start_line": 100,
       "end_line": 100,
       "raw": "`MaskPaintSession` creates normalized float pixel masks with diameter, feather, flow, density, stroke opacity, Add/Erase and start-color-guided AutoMask. Preview, commit, cancel, undo and redo use pixel states; no input path is retained. `PixelMask` coverage can be borrowed by a separate image-adjustment library without linking the SDKs. Optional size and opacity pressure switches reuse existing brush dynamics. See [local mask brush behavior and limits](docs/LOCAL_MASK_BRUSH.md) and [recovered localized brush numeric helpers](docs/LOCALIZED_BRUSH_MATH.md).\n"
     },
     {
-      "id": "b000044",
+      "id": "b000045",
       "kind": "blank",
       "start_line": 101,
       "end_line": 101,
       "raw": "\n"
     },
     {
-      "id": "b000045",
+      "id": "b000046",
       "kind": "heading",
       "start_line": 102,
       "end_line": 102,
@@ -360,14 +367,14 @@
       "title": "Bitmap-only contract"
     },
     {
-      "id": "b000046",
+      "id": "b000047",
       "kind": "blank",
       "start_line": 103,
       "end_line": 103,
       "raw": "\n"
     },
     {
-      "id": "b000047",
+      "id": "b000048",
       "kind": "fenced_code",
       "start_line": 104,
       "end_line": 107,
@@ -377,28 +384,28 @@
       "closed": true
     },
     {
-      "id": "b000048",
+      "id": "b000049",
       "kind": "blank",
       "start_line": 108,
       "end_line": 108,
       "raw": "\n"
     },
     {
-      "id": "b000049",
+      "id": "b000050",
       "kind": "paragraph",
       "start_line": 109,
       "end_line": 109,
       "raw": "Neither `InputStrokeBuilder` nor `RasterDabStream` owns a point collection. A dab is projected and discarded in the current call. Pending preview and history retain pixels; they do not retain paths, vector shapes, future coordinates, or replayable drawing commands. External text, SVG, and shapes must be rasterized before crossing the engine boundary. Causal smoothing uses one preceding filtered point and one current raw pointer target.\n"
     },
     {
-      "id": "b000050",
+      "id": "b000051",
       "kind": "blank",
       "start_line": 110,
       "end_line": 110,
       "raw": "\n"
     },
     {
-      "id": "b000051",
+      "id": "b000052",
       "kind": "heading",
       "start_line": 111,
       "end_line": 111,
@@ -407,70 +414,70 @@
       "title": "Brushes and documents"
     },
     {
-      "id": "b000052",
+      "id": "b000053",
       "kind": "blank",
       "start_line": 112,
       "end_line": 112,
       "raw": "\n"
     },
     {
-      "id": "b000053",
+      "id": "b000054",
       "kind": "paragraph",
       "start_line": 113,
       "end_line": 113,
       "raw": "`BrushPreset` is an editable value object for tips, shape, spacing, color, dynamics, pose, texture, secondary masks, and bitmap material effects. `resolveBrushPreset()` validates every setting and creates `BrushState`. Six editable built-in presets demonstrate pressure ink, grain pencil, soft airbrush, flat marker, color spray, and wet flat mixing. [Brush API and units](docs/BRUSHES.md) and [extended option behavior](docs/BRUSH_OPTIONS.md) document the contract.\n"
     },
     {
-      "id": "b000054",
+      "id": "b000055",
       "kind": "blank",
       "start_line": 114,
       "end_line": 114,
       "raw": "\n"
     },
     {
-      "id": "b000055",
+      "id": "b000056",
       "kind": "paragraph",
       "start_line": 115,
       "end_line": 115,
       "raw": "Preset format 4 preserves extended options and reads formats 1/2/3. Pixel document format 3 stores layer pixels, metadata, masks, brush presets, color metadata, assets, and raster history. It reads compatible format 2 single-surface documents. Unknown or incompatible content is rejected. The Photoshop investigation informed option coverage; renderer formulas remain independent bitmap models and do not establish Adobe pixel parity.\n"
     },
     {
-      "id": "b000056",
+      "id": "b000057",
       "kind": "blank",
       "start_line": 116,
       "end_line": 116,
       "raw": "\n"
     },
     {
-      "id": "b000057",
+      "id": "b000058",
       "kind": "paragraph",
       "start_line": 117,
       "end_line": 123,
       "raw": "0.5 adds [bounded ABR tip import, symmetry and stabilization](docs/BRUSH_EXPANSION.md).\nABR v1/v2 geometry and v6/v7/v9/v10 sampled tips can become editable presets;\nmodern descriptor/tool/texture settings remain explicitly unsupported. Symmetry\nincludes 64-segment radial and mandala modes, with reflected bitmap tips and\nper-event resource bounds. Pulled-string stabilization offers clock-driven\ncatch-up and optional endpoint flushing. All use the existing preview, commit,\ncancel and raster history paths.\n"
     },
     {
-      "id": "b000058",
+      "id": "b000059",
       "kind": "blank",
       "start_line": 124,
       "end_line": 124,
       "raw": "\n"
     },
     {
-      "id": "b000059",
+      "id": "b000060",
       "kind": "paragraph",
       "start_line": 125,
       "end_line": 125,
       "raw": "`Application/DocumentAdapter`, `LayerListModel`, and `PaintEngineController` provide standard C++ document/layer editing alongside the file session. Lower modules do not depend on Application; brushes do not depend on stroke execution.\n"
     },
     {
-      "id": "b000060",
+      "id": "b000061",
       "kind": "blank",
       "start_line": 126,
       "end_line": 126,
       "raw": "\n"
     },
     {
-      "id": "b000061",
+      "id": "b000062",
       "kind": "heading",
       "start_line": 127,
       "end_line": 127,
@@ -479,301 +486,271 @@
       "title": "File formats"
     },
     {
-      "id": "b000062",
+      "id": "b000063",
       "kind": "blank",
       "start_line": 128,
       "end_line": 128,
       "raw": "\n"
     },
     {
-      "id": "b000063",
+      "id": "b000064",
       "kind": "paragraph",
       "start_line": 129,
       "end_line": 129,
       "raw": "Format detection uses file contents, including extensionless files and misleading extensions. `BitmapFile` owns `std::filesystem::path`, a detected format name, editable ARGB32 pixels, and modification state. Its queries return a fixed registry matching the included codecs.\n"
     },
     {
-      "id": "b000064",
+      "id": "b000065",
       "kind": "blank",
       "start_line": 130,
       "end_line": 130,
       "raw": "\n"
     },
     {
-      "id": "b000065",
-      "kind": "table",
+      "kind": "list",
       "start_line": 131,
-      "end_line": 134,
-      "raw": "| Operation | Formats |\n|---|---|\n| Read | BMP, GIF, HDR, JPEG, PIC, PNG, binary PNM (P5/P6), PSD, TGA |\n| Write / save in place | BMP, HDR, JPEG, PNG, binary PNM (P6), TGA |\n",
-      "columns": [
-        "Operation",
-        "Formats"
+      "end_line": 132,
+      "raw": "- Read: BMP, GIF, HDR, JPEG, PIC, PNG, binary PNM (P5/P6), PSD, TGA.\n- Write / save in place: BMP, HDR, JPEG, PNG, binary PNM (P6), TGA.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Read: BMP, GIF, HDR, JPEG, PIC, PNG, binary PNM (P5/P6), PSD, TGA.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Write / save in place: BMP, HDR, JPEG, PNG, binary PNM (P6), TGA.",
+          "checked": null
+        }
       ],
-      "rows": [
-        [
-          "Read",
-          "BMP, GIF, HDR, JPEG, PIC, PNG, binary PNM (P5/P6), PSD, TGA"
-        ],
-        [
-          "Write / save in place",
-          "BMP, HDR, JPEG, PNG, binary PNM (P6), TGA"
-        ]
-      ]
+      "id": "b000066"
     },
     {
-      "id": "b000066",
+      "id": "b000067",
+      "kind": "blank",
+      "start_line": 133,
+      "end_line": 133,
+      "raw": "\n"
+    },
+    {
+      "id": "b000068",
+      "kind": "paragraph",
+      "start_line": 134,
+      "end_line": 134,
+      "raw": "Binary PNM is decoded with standard C++ code that normalizes Maxval and reads 16-bit samples in big-endian order, following the [Netpbm format specification](https://netpbm.sourceforge.net/doc/ppm.html). GIF reads its first frame. PSD reads the flattened raster composite, not layers. HDR and 16-bit data are converted to the engine's 8-bit channels. EXIF orientation and ICC color transforms are not applied; metadata and embedded profiles are not preserved. Formats previously supplied by optional Qt plugins, including TIFF, WebP, HEIF, ICO/ICNS, and JPEG 2000, are not part of this build. Vector/PDF input is rejected. Read-only formats remain editable and can be saved using `saveAs` in a supported write format.\n"
+    },
+    {
+      "id": "b000069",
       "kind": "blank",
       "start_line": 135,
       "end_line": 135,
       "raw": "\n"
     },
     {
-      "id": "b000067",
+      "id": "b000070",
       "kind": "paragraph",
       "start_line": 136,
       "end_line": 136,
-      "raw": "Binary PNM is decoded with standard C++ code that normalizes Maxval and reads 16-bit samples in big-endian order, following the [Netpbm format specification](https://netpbm.sourceforge.net/doc/ppm.html). GIF reads its first frame. PSD reads the flattened raster composite, not layers. HDR and 16-bit data are converted to the engine's 8-bit channels. EXIF orientation and ICC color transforms are not applied; metadata and embedded profiles are not preserved. Formats previously supplied by optional Qt plugins, including TIFF, WebP, HEIF, ICO/ICNS, and JPEG 2000, are not part of this build. Vector/PDF input is rejected. Read-only formats remain editable and can be saved using `saveAs` in a supported write format.\n"
+      "raw": "Maximum dimensions are 16384 per axis, maximum decoded pixels are 64 Mi, and encoded files are limited to 256 MiB. Failed create/open/save operations preserve the current object. Encoding completes in memory before the supplied file provider publishes it; the provider must preserve an existing file when publication fails.\n"
     },
     {
-      "id": "b000068",
+      "id": "b000071",
       "kind": "blank",
       "start_line": 137,
       "end_line": 137,
       "raw": "\n"
     },
     {
-      "id": "b000069",
+      "id": "b000072",
       "kind": "paragraph",
       "start_line": 138,
       "end_line": 138,
-      "raw": "Maximum dimensions are 16384 per axis, maximum decoded pixels are 64 Mi, and encoded files are limited to 256 MiB. Failed create/open/save operations preserve the current object. Encoding completes in memory before the supplied file provider publishes it; the provider must preserve an existing file when publication fails.\n"
+      "raw": "PNG/BMP/TGA preserve alpha. JPEG/PNM/HDR flatten alpha against `BitmapFileWriteOptions::backgroundArgb`. JPEG quality accepts -1 (default 90) or 0–100. `save()` preserves the detected source format; `saveAs()` uses an explicit format or the destination extension.\n"
     },
     {
-      "id": "b000070",
+      "id": "b000073",
       "kind": "blank",
       "start_line": 139,
       "end_line": 139,
       "raw": "\n"
     },
     {
-      "id": "b000071",
-      "kind": "paragraph",
+      "id": "b000074",
+      "kind": "heading",
       "start_line": 140,
       "end_line": 140,
-      "raw": "PNG/BMP/TGA preserve alpha. JPEG/PNM/HDR flatten alpha against `BitmapFileWriteOptions::backgroundArgb`. JPEG quality accepts -1 (default 90) or 0–100. `save()` preserves the detected source format; `saveAs()` uses an explicit format or the destination extension.\n"
+      "raw": "## Runnable C++ examples\n",
+      "level": 2,
+      "title": "Runnable C++ examples"
     },
     {
-      "id": "b000072",
+      "id": "b000075",
       "kind": "blank",
       "start_line": 141,
       "end_line": 141,
       "raw": "\n"
     },
     {
-      "id": "b000073",
-      "kind": "heading",
-      "start_line": 142,
-      "end_line": 142,
-      "raw": "## Runnable C++ examples\n",
-      "level": 2,
-      "title": "Runnable C++ examples"
-    },
-    {
-      "id": "b000074",
-      "kind": "blank",
-      "start_line": 143,
-      "end_line": 143,
-      "raw": "\n"
-    },
-    {
-      "id": "b000075",
+      "id": "b000076",
       "kind": "fenced_code",
-      "start_line": 144,
-      "end_line": 151,
+      "start_line": 142,
+      "end_line": 149,
       "raw": "```sh\ncmake -S Example/FileProvider -B build/file-provider-app \\\n  -DCMAKE_PREFIX_PATH=\"/path/to/iiPaintEngine;/path/to/iiFileProvider\"\ncmake --build build/file-provider-app --parallel\nbuild/file-provider-app/iiPaintEngineExample Example/FileProvider/resources/paint.png\nbuild/file-provider-app/iiPaintEngineBrushGallery Example/FileProvider/resources/brush-gallery.png\nbuild/file-provider-app/iiPaintEngineBrushExpansionGallery Example/FileProvider/resources/brush-expansion-gallery.png\n```\n",
       "language": "sh",
       "code": "cmake -S Example/FileProvider -B build/file-provider-app \\\n  -DCMAKE_PREFIX_PATH=\"/path/to/iiPaintEngine;/path/to/iiFileProvider\"\ncmake --build build/file-provider-app --parallel\nbuild/file-provider-app/iiPaintEngineExample Example/FileProvider/resources/paint.png\nbuild/file-provider-app/iiPaintEngineBrushGallery Example/FileProvider/resources/brush-gallery.png\nbuild/file-provider-app/iiPaintEngineBrushExpansionGallery Example/FileProvider/resources/brush-expansion-gallery.png\n",
       "closed": true
     },
     {
-      "id": "b000076",
+      "id": "b000077",
+      "kind": "blank",
+      "start_line": 150,
+      "end_line": 150,
+      "raw": "\n"
+    },
+    {
+      "id": "b000078",
+      "kind": "paragraph",
+      "start_line": 151,
+      "end_line": 151,
+      "raw": "All examples produce bitmap files and require no windowing runtime. The preset gallery renders all six presets; the expansion gallery demonstrates radial, mandala and stabilized strokes.\n"
+    },
+    {
+      "id": "b000079",
       "kind": "blank",
       "start_line": 152,
       "end_line": 152,
       "raw": "\n"
     },
     {
-      "id": "b000077",
-      "kind": "paragraph",
+      "id": "b000080",
+      "kind": "heading",
       "start_line": 153,
       "end_line": 153,
-      "raw": "All examples produce bitmap files and require no windowing runtime. The preset gallery renders all six presets; the expansion gallery demonstrates radial, mandala and stabilized strokes.\n"
+      "raw": "## Dependencies and validation\n",
+      "level": 2,
+      "title": "Dependencies and validation"
     },
     {
-      "id": "b000078",
+      "id": "b000081",
       "kind": "blank",
       "start_line": 154,
       "end_line": 154,
       "raw": "\n"
     },
     {
-      "id": "b000079",
-      "kind": "heading",
+      "id": "b000082",
+      "kind": "paragraph",
       "start_line": 155,
       "end_line": 155,
-      "raw": "## Dependencies and validation\n",
-      "level": 2,
-      "title": "Dependencies and validation"
+      "raw": "The bundled stb files are pinned to commit `2c980bb59875b0d32144a71867fbdebb2f77cd20` of [nothings/stb](https://github.com/nothings/stb). [Provenance and SHA-256 hashes](third_party/stb/provenance.json) and the selected [MIT license](third_party/stb/LICENSE) accompany the package. No separate C source, assembly, Objective-C, scripting runtime, or GUI library is compiled. iiPaintEngine itself is licensed under the [Apache License 2.0](LICENSE).\n"
     },
     {
-      "id": "b000080",
+      "id": "b000083",
       "kind": "blank",
       "start_line": 156,
       "end_line": 156,
       "raw": "\n"
     },
     {
-      "id": "b000081",
+      "id": "b000084",
       "kind": "paragraph",
       "start_line": 157,
       "end_line": 157,
-      "raw": "The bundled stb files are pinned to commit `2c980bb59875b0d32144a71867fbdebb2f77cd20` of [nothings/stb](https://github.com/nothings/stb). [Provenance and SHA-256 hashes](third_party/stb/provenance.json) and the selected [MIT license](third_party/stb/LICENSE) accompany the package. No separate C source, assembly, Objective-C, scripting runtime, or GUI library is compiled. iiPaintEngine itself is licensed under the [Apache License, Version 2.0](LICENSE).\n"
+      "raw": "Contract tests cover source/dependency boundaries, public C++23 headers, codec round trips and failure preservation, immediate preview versus commit, cancel, undo/redo, input normalization, brush options/materials, serialization, document/layer operations, and installing then compiling/running a separate C++ consumer. Sanitizer builds are available with `-DIIPAINTENGINE_SANITIZE=ON`. Host tests do not prove physical pen input or runtime operation on other platforms.\n"
     },
     {
-      "id": "b000082",
+      "id": "b000085",
       "kind": "blank",
       "start_line": 158,
       "end_line": 158,
       "raw": "\n"
     },
     {
-      "id": "b000083",
+      "id": "b000086",
       "kind": "paragraph",
       "start_line": 159,
       "end_line": 159,
-      "raw": "Contract tests cover source/dependency boundaries, public C++23 headers, codec round trips and failure preservation, immediate preview versus commit, cancel, undo/redo, input normalization, brush options/materials, serialization, document/layer operations, and installing then compiling/running a separate C++ consumer. Sanitizer builds are available with `-DIIPAINTENGINE_SANITIZE=ON`. Host tests do not prove physical pen input or runtime operation on other platforms.\n"
+      "raw": "Layer composition supports 27 pixel-layer blend modes, reproducible Dissolve samples, masked clipping chains and correct alpha weighting over transparent backdrops. See [Layer compositing](docs/LAYER_COMPOSITING.md). Brush stroke blend-mode validation retains its existing supported subset.\n"
     },
     {
-      "id": "b000084",
+      "id": "b000087",
       "kind": "blank",
       "start_line": 160,
       "end_line": 160,
       "raw": "\n"
     },
     {
-      "id": "b000085",
-      "kind": "paragraph",
+      "id": "b000088",
+      "kind": "heading",
       "start_line": 161,
       "end_line": 161,
-      "raw": "Layer composition supports 27 pixel-layer blend modes, reproducible Dissolve samples, masked clipping chains and correct alpha weighting over transparent backdrops. See [Layer compositing](docs/LAYER_COMPOSITING.md). Brush stroke blend-mode validation retains its existing supported subset.\n"
+      "raw": "## License\n",
+      "level": 2,
+      "title": "License"
     },
     {
-      "id": "b000086",
+      "id": "b000089",
       "kind": "blank",
       "start_line": 162,
       "end_line": 162,
       "raw": "\n"
     },
     {
-      "id": "b000087",
-      "kind": "heading",
+      "id": "b000090",
+      "kind": "paragraph",
       "start_line": 163,
       "end_line": 163,
-      "raw": "## License\n",
-      "level": 2,
-      "title": "License"
+      "raw": "SPDX-License-Identifier: Apache-2.0\n"
     },
     {
-      "id": "b000088",
+      "id": "b000091",
       "kind": "blank",
       "start_line": 164,
       "end_line": 164,
       "raw": "\n"
     },
     {
-      "id": "b000089",
       "kind": "paragraph",
       "start_line": 165,
-      "end_line": 165,
-      "raw": "SPDX-License-Identifier: Apache-2.0\n"
+      "end_line": 168,
+      "raw": "iiPaintEngine is licensed under the [Apache License 2.0](LICENSE) (SPDX `Apache-2.0`).\nThe copyright notice is `Copyright (c) 2026 iisacc`; attribution is in [NOTICE](NOTICE).\nSee [docs/License.md](docs/License.md) for the Korean statement. Third-party and\nvendored code retain their own licenses, including the bundled [stb MIT license](third_party/stb/LICENSE).\n",
+      "id": "b000092"
     },
     {
-      "id": "b000090",
+      "id": "b000093",
       "kind": "blank",
-      "start_line": 166,
-      "end_line": 166,
+      "start_line": 169,
+      "end_line": 169,
       "raw": "\n"
     },
     {
-      "id": "b000091",
-      "kind": "paragraph",
-      "start_line": 167,
-      "end_line": 171,
-      "raw": "iiPaintEngine, an iiSDK module, is licensed under the\n[Apache License, Version 2.0](LICENSE) (SPDX `Apache-2.0`).\nThe copyright notice is `Copyright (c) 2026 iisacc`. Attribution for this\ndistribution is in [NOTICE](NOTICE). The Korean statement of the same policy\nis [docs/License.md](docs/License.md).\n"
+      "id": "b000094",
+      "kind": "html",
+      "start_line": 170,
+      "end_line": 170,
+      "raw": "<!-- workspace-docs:readme:start -->\n"
     },
     {
-      "id": "b000092",
+      "id": "b000095",
+      "kind": "heading",
+      "start_line": 171,
+      "end_line": 171,
+      "raw": "## Documentation entry points\n",
+      "level": 2,
+      "title": "Documentation entry points"
+    },
+    {
+      "id": "b000096",
       "kind": "blank",
       "start_line": 172,
       "end_line": 172,
       "raw": "\n"
     },
     {
-      "id": "b000093",
-      "kind": "paragraph",
-      "start_line": 173,
-      "end_line": 174,
-      "raw": "iisacc products are licensed under the GNU Affero General Public License,\nversion 3 or later (SPDX `AGPL-3.0-or-later`).\n"
-    },
-    {
-      "id": "b000094",
-      "kind": "blank",
-      "start_line": 175,
-      "end_line": 175,
-      "raw": "\n"
-    },
-    {
-      "id": "b000095",
-      "kind": "paragraph",
-      "start_line": 176,
-      "end_line": 178,
-      "raw": "Third-party and vendored code, libraries, fonts, tools, and model weights\nkeep their original licenses. The bundled stb image codec remains under its\nselected [MIT license](third_party/stb/LICENSE).\n"
-    },
-    {
-      "id": "b000096",
-      "kind": "blank",
-      "start_line": 179,
-      "end_line": 179,
-      "raw": "\n"
-    },
-    {
       "id": "b000097",
-      "kind": "html",
-      "start_line": 180,
-      "end_line": 180,
-      "raw": "<!-- workspace-docs:readme:start -->\n"
-    },
-    {
-      "id": "b000098",
-      "kind": "heading",
-      "start_line": 181,
-      "end_line": 181,
-      "raw": "## Documentation entry points\n",
-      "level": 2,
-      "title": "Documentation entry points"
-    },
-    {
-      "id": "b000099",
-      "kind": "blank",
-      "start_line": 182,
-      "end_line": 182,
-      "raw": "\n"
-    },
-    {
-      "id": "b000100",
       "kind": "list",
-      "start_line": 183,
-      "end_line": 186,
+      "start_line": 173,
+      "end_line": 176,
       "raw": "- Human overview: this English `README.md`.\n- Agent instructions: [AGENT.md](AGENT.md).\n- Human documentation: [documentation index](docs/README.md).\n- Structured agent documentation: [agent index](docs/agent-index.json).\n",
       "items": [
         {
@@ -799,11 +776,69 @@
       ]
     },
     {
-      "id": "b000101",
+      "id": "b000098",
       "kind": "html",
-      "start_line": 187,
-      "end_line": 187,
+      "start_line": 177,
+      "end_line": 177,
       "raw": "<!-- workspace-docs:readme:end -->\n"
+    },
+    {
+      "id": "b000099",
+      "kind": "blank",
+      "start_line": 178,
+      "end_line": 178,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 179,
+      "end_line": 179,
+      "raw": "---\n",
+      "id": "b000100"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 180,
+      "end_line": 180,
+      "raw": "수정: Codex (GPT-6) · 2026-12-10 02:17 KST · 병합 충돌과 라이선스 범위 정리\n",
+      "id": "b000101"
+    },
+    {
+      "id": "b000102",
+      "kind": "blank",
+      "start_line": 181,
+      "end_line": 181,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 182,
+      "end_line": 182,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000103"
+    },
+    {
+      "id": "b000104",
+      "kind": "blank",
+      "start_line": 183,
+      "end_line": 183,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 184,
+      "end_line": 184,
+      "raw": "- 변경: Codex | 2026-12-10T02:17:52+09:00 | 병합 충돌과 라이선스 문서 동기화.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-10T02:17:52+09:00 | 병합 충돌과 라이선스 문서 동기화.",
+          "checked": null
+        }
+      ],
+      "id": "b000105"
     }
   ],
   "outline": [
@@ -816,7 +851,7 @@
       "start_line": 1
     },
     {
-      "block_id": "b000015",
+      "block_id": "b000016",
       "parent_id": "b000001",
       "level": 2,
       "title": "Build and install",
@@ -824,7 +859,7 @@
       "start_line": 29
     },
     {
-      "block_id": "b000029",
+      "block_id": "b000030",
       "parent_id": "b000001",
       "level": 2,
       "title": "Bitmap painting",
@@ -832,7 +867,7 @@
       "start_line": 52
     },
     {
-      "block_id": "b000041",
+      "block_id": "b000042",
       "parent_id": "b000001",
       "level": 2,
       "title": "Local correction masks",
@@ -840,7 +875,7 @@
       "start_line": 98
     },
     {
-      "block_id": "b000045",
+      "block_id": "b000046",
       "parent_id": "b000001",
       "level": 2,
       "title": "Bitmap-only contract",
@@ -848,7 +883,7 @@
       "start_line": 102
     },
     {
-      "block_id": "b000051",
+      "block_id": "b000052",
       "parent_id": "b000001",
       "level": 2,
       "title": "Brushes and documents",
@@ -856,7 +891,7 @@
       "start_line": 111
     },
     {
-      "block_id": "b000061",
+      "block_id": "b000062",
       "parent_id": "b000001",
       "level": 2,
       "title": "File formats",
@@ -864,99 +899,121 @@
       "start_line": 127
     },
     {
-      "block_id": "b000073",
+      "block_id": "b000074",
       "parent_id": "b000001",
       "level": 2,
       "title": "Runnable C++ examples",
       "anchor": "runnable-c-examples",
-      "start_line": 142
+      "start_line": 140
     },
     {
-      "block_id": "b000079",
+      "block_id": "b000080",
       "parent_id": "b000001",
       "level": 2,
       "title": "Dependencies and validation",
       "anchor": "dependencies-and-validation",
-      "start_line": 155
+      "start_line": 153
     },
     {
-      "block_id": "b000087",
+      "block_id": "b000088",
       "parent_id": "b000001",
       "level": 2,
       "title": "License",
       "anchor": "license",
-      "start_line": 163
+      "start_line": 161
     },
     {
-      "block_id": "b000098",
+      "block_id": "b000095",
       "parent_id": "b000001",
       "level": 2,
       "title": "Documentation entry points",
       "anchor": "documentation-entry-points",
-      "start_line": 181
+      "start_line": 171
+    },
+    {
+      "block_id": "b000103",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 182
     }
   ],
   "indexes": {
     "directive_candidates": [
       {
-        "block_id": "b000017",
+        "block_id": "b000014",
+        "line": 27,
+        "text": "Set `IIPAINTENGINE_BUILD_BRUSH_TOOLS=OFF` to build only the base engine.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000018",
         "line": 31,
         "text": "A C++23 compiler and standard library with `std::expected`, and CMake 3.31 or later are required. The engine builds without other SDK packages. Build artifacts belong under `build/`; runtime and test resources belong under `resources/`. Example applications are disabled by default and can be explicitly enabled with `-DIIPAINTENGINE_BUILD_EXAMPLES=ON`. See [build layout](docs/BuildLayout.md) for the remaining legacy test-staging limitations.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000027",
+        "block_id": "b000028",
         "line": 50,
         "text": "0.4 introduced the C++23 API/ABI migration; 0.5 extends public brush layouts and requires another consumer rebuild. Follow [the C++23 migration guide](docs/CXX23_MIGRATION.md). Upgrading replaces this package's public header tree so deleted APIs do not remain available accidentally.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000033",
+        "block_id": "b000034",
         "line": 59,
         "text": "must inject a provider and rebuild after the public API/ABI change; see",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000039",
+        "block_id": "b000040",
         "line": 96,
         "text": "Input coordinates are document pixels and time is monotonic seconds. Use the standard C++ viewport transforms when mapping a window's coordinates. For stationary airbrush emission or enabled pulled-string catch-up call `advanceTime(seconds)` from the application's clock. The engine does not create timers or coalesce events. Applications must deliver every measured event they need rendered.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000049",
+        "block_id": "b000050",
         "line": 109,
         "text": "Neither `InputStrokeBuilder` nor `RasterDabStream` owns a point collection. A dab is projected and discarded in the current call. Pending preview and history retain pixels; they do not retain paths, vector shapes, future coordinates, or replayable drawing commands. External text, SVG, and shapes must be rasterized before crossing the engine boundary. Causal smoothing uses one preceding filtered point and one current raw pointer target.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000055",
+        "block_id": "b000056",
         "line": 115,
         "text": "Preset format 4 preserves extended options and reads formats 1/2/3. Pixel document format 3 stores layer pixels, metadata, masks, brush presets, color metadata, assets, and raster history. It reads compatible format 2 single-surface documents. Unknown or incompatible content is rejected. The Photoshop investigation informed option coverage; renderer formulas remain independent bitmap models and do not establish Adobe pixel parity.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000059",
+        "block_id": "b000060",
         "line": 125,
         "text": "`Application/DocumentAdapter`, `LayerListModel`, and `PaintEngineController` provide standard C++ document/layer editing alongside the file session. Lower modules do not depend on Application; brushes do not depend on stroke execution.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000069",
-        "line": 138,
+        "block_id": "b000068",
+        "line": 134,
+        "text": "Binary PNM is decoded with standard C++ code that normalizes Maxval and reads 16-bit samples in big-endian order, following the [Netpbm format specification](https://netpbm.sourceforge.net/doc/ppm.html). GIF reads its first frame. PSD reads the flattened raster composite, not layers. HDR and 16-bit data are converted to the engine's 8-bit channels. EXIF orientation and ICC color transforms are not applied; metadata and embedded profiles are not preserved. Formats previously supplied by optional Qt plugins, including TIFF, WebP, HEIF, ICO/ICNS, and JPEG 2000, are not part of this build. Vector/PDF input is rejected. Read-only formats remain editable and can be saved using `saveAs` in a supported write format.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000070",
+        "line": 136,
         "text": "Maximum dimensions are 16384 per axis, maximum decoded pixels are 64 Mi, and encoded files are limited to 256 MiB. Failed create/open/save operations preserve the current object. Encoding completes in memory before the supplied file provider publishes it; the provider must preserve an existing file when publication fails.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000083",
-        "line": 159,
+        "block_id": "b000084",
+        "line": 157,
         "text": "Contract tests cover source/dependency boundaries, public C++23 headers, codec round trips and failure preservation, immediate preview versus commit, cancel, undo/redo, input normalization, brush options/materials, serialization, document/layer operations, and installing then compiling/running a separate C++ consumer. Sanitizer builds are available with `-DIIPAINTENGINE_SANITIZE=ON`. Host tests do not prove physical pen input or runtime operation on other platforms.",
         "basis": "lexical_match",
         "context": "paragraph"
@@ -964,12 +1021,12 @@
     ],
     "commands": [
       {
-        "block_id": "b000019",
+        "block_id": "b000020",
         "language": "sh",
         "code": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release\ncmake --build build --parallel\nctest --test-dir build --output-on-failure\ncmake --install build\n"
       },
       {
-        "block_id": "b000075",
+        "block_id": "b000076",
         "language": "sh",
         "code": "cmake -S Example/FileProvider -B build/file-provider-app \\\n  -DCMAKE_PREFIX_PATH=\"/path/to/iiPaintEngine;/path/to/iiFileProvider\"\ncmake --build build/file-provider-app --parallel\nbuild/file-provider-app/iiPaintEngineExample Example/FileProvider/resources/paint.png\nbuild/file-provider-app/iiPaintEngineBrushGallery Example/FileProvider/resources/brush-gallery.png\nbuild/file-provider-app/iiPaintEngineBrushExpansionGallery Example/FileProvider/resources/brush-expansion-gallery.png\n"
       }
@@ -1004,189 +1061,171 @@
         "line": 11
       },
       {
-        "block_id": "b000009",
+        "block_id": "b000010",
         "label": "the authoring contract",
         "target": "docs/BrushTools.md",
         "kind": "relative",
         "line": 20
       },
       {
-        "block_id": "b000017",
+        "block_id": "b000018",
         "label": "build layout",
         "target": "docs/BuildLayout.md",
         "kind": "relative",
         "line": 31
       },
       {
-        "block_id": "b000027",
+        "block_id": "b000028",
         "label": "the C++23 migration guide",
         "target": "docs/CXX23_MIGRATION.md",
         "kind": "relative",
         "line": 50
       },
       {
-        "block_id": "b000033",
+        "block_id": "b000034",
         "label": "file-provider adapter",
         "target": "Example/FileProvider/",
         "kind": "relative",
         "line": 57
       },
       {
-        "block_id": "b000033",
+        "block_id": "b000034",
         "label": "the bitmap I/O contract",
         "target": "docs/bitmap-io.md",
         "kind": "relative",
         "line": 60
       },
       {
-        "block_id": "b000043",
+        "block_id": "b000044",
         "label": "local mask brush behavior and limits",
         "target": "docs/LOCAL_MASK_BRUSH.md",
         "kind": "relative",
         "line": 100
       },
       {
-        "block_id": "b000043",
+        "block_id": "b000044",
         "label": "recovered localized brush numeric helpers",
         "target": "docs/LOCALIZED_BRUSH_MATH.md",
         "kind": "relative",
         "line": 100
       },
       {
-        "block_id": "b000053",
+        "block_id": "b000054",
         "label": "Brush API and units",
         "target": "docs/BRUSHES.md",
         "kind": "relative",
         "line": 113
       },
       {
-        "block_id": "b000053",
+        "block_id": "b000054",
         "label": "extended option behavior",
         "target": "docs/BRUSH_OPTIONS.md",
         "kind": "relative",
         "line": 113
       },
       {
-        "block_id": "b000057",
+        "block_id": "b000058",
         "label": "bounded ABR tip import, symmetry and stabilization",
         "target": "docs/BRUSH_EXPANSION.md",
         "kind": "relative",
         "line": 117
       },
       {
-        "block_id": "b000067",
+        "block_id": "b000068",
         "label": "Netpbm format specification",
         "target": "https://netpbm.sourceforge.net/doc/ppm.html",
         "kind": "external",
-        "line": 136
+        "line": 134
       },
       {
-        "block_id": "b000081",
+        "block_id": "b000082",
         "label": "nothings/stb",
         "target": "https://github.com/nothings/stb",
         "kind": "external",
-        "line": 157
+        "line": 155
       },
       {
-        "block_id": "b000081",
+        "block_id": "b000082",
         "label": "Provenance and SHA-256 hashes",
         "target": "third_party/stb/provenance.json",
         "kind": "relative",
-        "line": 157
+        "line": 155
       },
       {
-        "block_id": "b000081",
+        "block_id": "b000082",
         "label": "MIT license",
         "target": "third_party/stb/LICENSE",
         "kind": "relative",
-        "line": 157
+        "line": 155
       },
       {
-        "block_id": "b000081",
-        "label": "Apache License, Version 2.0",
+        "block_id": "b000082",
+        "label": "Apache License 2.0",
         "target": "LICENSE",
         "kind": "relative",
-        "line": 157
+        "line": 155
       },
       {
-        "block_id": "b000085",
+        "block_id": "b000086",
         "label": "Layer compositing",
         "target": "docs/LAYER_COMPOSITING.md",
         "kind": "relative",
-        "line": 161
+        "line": 159
       },
       {
-        "block_id": "b000091",
-        "label": "Apache License, Version 2.0",
+        "block_id": "b000092",
+        "label": "Apache License 2.0",
         "target": "LICENSE",
+        "kind": "relative",
+        "line": 165
+      },
+      {
+        "block_id": "b000092",
+        "label": "NOTICE",
+        "target": "NOTICE",
+        "kind": "relative",
+        "line": 166
+      },
+      {
+        "block_id": "b000092",
+        "label": "docs/License.md",
+        "target": "docs/License.md",
+        "kind": "relative",
+        "line": 167
+      },
+      {
+        "block_id": "b000092",
+        "label": "stb MIT license",
+        "target": "third_party/stb/LICENSE",
         "kind": "relative",
         "line": 168
       },
       {
-        "block_id": "b000091",
-        "label": "NOTICE",
-        "target": "NOTICE",
-        "kind": "relative",
-        "line": 170
-      },
-      {
-        "block_id": "b000091",
-        "label": "docs/License.md",
-        "target": "docs/License.md",
-        "kind": "relative",
-        "line": 171
-      },
-      {
-        "block_id": "b000095",
-        "label": "MIT license",
-        "target": "third_party/stb/LICENSE",
-        "kind": "relative",
-        "line": 178
-      },
-      {
-        "block_id": "b000100",
+        "block_id": "b000097",
         "label": "AGENT.md",
         "target": "AGENT.md",
         "kind": "relative",
-        "line": 184
+        "line": 174
       },
       {
-        "block_id": "b000100",
+        "block_id": "b000097",
         "label": "documentation index",
         "target": "docs/README.md",
         "kind": "relative",
-        "line": 185
+        "line": 175
       },
       {
-        "block_id": "b000100",
+        "block_id": "b000097",
         "label": "agent index",
         "target": "docs/agent-index.json",
         "kind": "relative",
-        "line": 186
+        "line": 176
       }
     ],
-    "tables": [
-      {
-        "block_id": "b000065",
-        "columns": [
-          "Operation",
-          "Formats"
-        ],
-        "rows": [
-          [
-            "Read",
-            "BMP, GIF, HDR, JPEG, PIC, PNG, binary PNM (P5/P6), PSD, TGA"
-          ],
-          [
-            "Write / save in place",
-            "BMP, HDR, JPEG, PNG, binary PNM (P6), TGA"
-          ]
-        ]
-      }
-    ]
+    "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

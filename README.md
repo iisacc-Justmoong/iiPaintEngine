@@ -128,10 +128,8 @@ cancel and raster history paths.
 
 Format detection uses file contents, including extensionless files and misleading extensions. `BitmapFile` owns `std::filesystem::path`, a detected format name, editable ARGB32 pixels, and modification state. Its queries return a fixed registry matching the included codecs.
 
-| Operation | Formats |
-|---|---|
-| Read | BMP, GIF, HDR, JPEG, PIC, PNG, binary PNM (P5/P6), PSD, TGA |
-| Write / save in place | BMP, HDR, JPEG, PNG, binary PNM (P6), TGA |
+- Read: BMP, GIF, HDR, JPEG, PIC, PNG, binary PNM (P5/P6), PSD, TGA.
+- Write / save in place: BMP, HDR, JPEG, PNG, binary PNM (P6), TGA.
 
 Binary PNM is decoded with standard C++ code that normalizes Maxval and reads 16-bit samples in big-endian order, following the [Netpbm format specification](https://netpbm.sourceforge.net/doc/ppm.html). GIF reads its first frame. PSD reads the flattened raster composite, not layers. HDR and 16-bit data are converted to the engine's 8-bit channels. EXIF orientation and ICC color transforms are not applied; metadata and embedded profiles are not preserved. Formats previously supplied by optional Qt plugins, including TIFF, WebP, HEIF, ICO/ICNS, and JPEG 2000, are not part of this build. Vector/PDF input is rejected. Read-only formats remain editable and can be saved using `saveAs` in a supported write format.
 
@@ -154,7 +152,7 @@ All examples produce bitmap files and require no windowing runtime. The preset g
 
 ## Dependencies and validation
 
-The bundled stb files are pinned to commit `2c980bb59875b0d32144a71867fbdebb2f77cd20` of [nothings/stb](https://github.com/nothings/stb). [Provenance and SHA-256 hashes](third_party/stb/provenance.json) and the selected [MIT license](third_party/stb/LICENSE) accompany the package. No separate C source, assembly, Objective-C, scripting runtime, or GUI library is compiled. iiPaintEngine itself is licensed under the [Apache License, Version 2.0](LICENSE).
+The bundled stb files are pinned to commit `2c980bb59875b0d32144a71867fbdebb2f77cd20` of [nothings/stb](https://github.com/nothings/stb). [Provenance and SHA-256 hashes](third_party/stb/provenance.json) and the selected [MIT license](third_party/stb/LICENSE) accompany the package. No separate C source, assembly, Objective-C, scripting runtime, or GUI library is compiled. iiPaintEngine itself is licensed under the [Apache License 2.0](LICENSE).
 
 Contract tests cover source/dependency boundaries, public C++23 headers, codec round trips and failure preservation, immediate preview versus commit, cancel, undo/redo, input normalization, brush options/materials, serialization, document/layer operations, and installing then compiling/running a separate C++ consumer. Sanitizer builds are available with `-DIIPAINTENGINE_SANITIZE=ON`. Host tests do not prove physical pen input or runtime operation on other platforms.
 
@@ -164,18 +162,10 @@ Layer composition supports 27 pixel-layer blend modes, reproducible Dissolve sam
 
 SPDX-License-Identifier: Apache-2.0
 
-iiPaintEngine, an iiSDK module, is licensed under the
-[Apache License, Version 2.0](LICENSE) (SPDX `Apache-2.0`).
-The copyright notice is `Copyright (c) 2026 iisacc`. Attribution for this
-distribution is in [NOTICE](NOTICE). The Korean statement of the same policy
-is [docs/License.md](docs/License.md).
-
-iisacc products are licensed under the GNU Affero General Public License,
-version 3 or later (SPDX `AGPL-3.0-or-later`).
-
-Third-party and vendored code, libraries, fonts, tools, and model weights
-keep their original licenses. The bundled stb image codec remains under its
-selected [MIT license](third_party/stb/LICENSE).
+iiPaintEngine is licensed under the [Apache License 2.0](LICENSE) (SPDX `Apache-2.0`).
+The copyright notice is `Copyright (c) 2026 iisacc`; attribution is in [NOTICE](NOTICE).
+See [docs/License.md](docs/License.md) for the Korean statement. Third-party and
+vendored code retain their own licenses, including the bundled [stb MIT license](third_party/stb/LICENSE).
 
 <!-- workspace-docs:readme:start -->
 ## Documentation entry points
@@ -185,3 +175,10 @@ selected [MIT license](third_party/stb/LICENSE).
 - Human documentation: [documentation index](docs/README.md).
 - Structured agent documentation: [agent index](docs/agent-index.json).
 <!-- workspace-docs:readme:end -->
+
+---
+수정: Codex (GPT-6) · 2026-12-10 02:17 KST · 병합 충돌과 라이선스 범위 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-10T02:17:52+09:00 | 병합 충돌과 라이선스 문서 동기화.

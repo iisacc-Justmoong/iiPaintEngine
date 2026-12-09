@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "AGENT.md",
-    "sha256": "d6266f4c6dc5285176bdd53d7114e11f29620a9a9e4865df0d450f3a79a7b683",
-    "bytes": 6728,
-    "line_count": 59,
+    "sha256": "12fd401fa2d414b086f6b0b96fa69f0fb1ed47f6657a935fde3cc16117a5f8b4",
+    "bytes": 6835,
+    "line_count": 64,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -275,7 +275,7 @@
       "kind": "paragraph",
       "start_line": 39,
       "end_line": 39,
-      "raw": "iisacc 제품은 GNU Affero General Public License(AGPL-3.0-or-later)이다. iiSDK 모듈은 Apache-2.0이다.\n"
+      "raw": "제3자와 벤더 코드는 원래 라이선스를 유지한다. 포함한 stb 이미지 코덱은 MIT 라이선스이다. 문서 재편 중에도 그 라이선스와 외부 원본은 보존한다.\n"
     },
     {
       "id": "b000036",
@@ -286,46 +286,32 @@
     },
     {
       "id": "b000037",
-      "kind": "paragraph",
+      "kind": "html",
       "start_line": 41,
       "end_line": 41,
-      "raw": "제3자와 벤더 코드는 원래 라이선스를 유지한다. 포함한 stb 이미지 코덱은 MIT 라이선스이다. 문서 재편 중에도 그 라이선스와 외부 원본은 보존한다.\n"
-    },
-    {
-      "id": "b000038",
-      "kind": "blank",
-      "start_line": 42,
-      "end_line": 42,
-      "raw": "\n"
-    },
-    {
-      "id": "b000039",
-      "kind": "html",
-      "start_line": 43,
-      "end_line": 43,
       "raw": "<!-- workspace-docs:agent:start -->\n"
     },
     {
-      "id": "b000040",
+      "id": "b000038",
       "kind": "heading",
-      "start_line": 44,
-      "end_line": 44,
+      "start_line": 42,
+      "end_line": 42,
       "raw": "## 문서 구조와 에이전트 탐색\n",
       "level": 2,
       "title": "문서 구조와 에이전트 탐색"
     },
     {
-      "id": "b000041",
+      "id": "b000039",
       "kind": "blank",
-      "start_line": 45,
-      "end_line": 45,
+      "start_line": 43,
+      "end_line": 43,
       "raw": "\n"
     },
     {
-      "id": "b000042",
+      "id": "b000040",
       "kind": "list",
-      "start_line": 46,
-      "end_line": 52,
+      "start_line": 44,
+      "end_line": 50,
       "raw": "- 프로젝트 루트의 `README.md`는 사람용 영문 진입 문서이며 `AGENT.md`는 에이전트 진입점이다.\n- 하위 인간용 Markdown과 구조화된 agent JSON을 함께 유지한다. Markdown이 원본이며 JSON은 원문 해시와 줄 범위를 가진 파생 문서이다.\n- 먼저 [docs/agent-index.json](docs/agent-index.json)에서 관련 문서와 JSON 투영을 찾는다. 원문 SHA-256이 다르면 현재 Markdown을 읽고 투영을 갱신한다.\n- JSON의 규칙 후보는 검색용 어휘 일치 결과이다. 과거 기록·예제·실패 상태를 현재 지시나 검증 완료로 자동 해석하지 않는다.\n- 기존 프로젝트별 규칙, 동결된 증거, 라이선스, 외부 원본, 사용자 데이터와 다른 작업의 변경을 보존한다.\n- 이 문서 재편 지침은 과거 작업의 기능 구현·배포를 자동 재개하라는 요청이 아니다. 현재 사용자의 작업 범위를 우선한다.\n- 문서를 수정하면 JSON 쌍·색인을 함께 갱신하고 검증한다. 기존 소스 변경에 대한 빌드·테스트 규칙은 계속 따른다.\n",
       "items": [
         {
@@ -366,6 +352,20 @@
       ]
     },
     {
+      "id": "b000041",
+      "kind": "blank",
+      "start_line": 51,
+      "end_line": 51,
+      "raw": "\n"
+    },
+    {
+      "id": "b000042",
+      "kind": "paragraph",
+      "start_line": 52,
+      "end_line": 52,
+      "raw": "Workspace에서 이 프로젝트의 문서를 갱신하는 명령은 다음과 같다.\n"
+    },
+    {
       "id": "b000043",
       "kind": "blank",
       "start_line": 53,
@@ -374,34 +374,78 @@
     },
     {
       "id": "b000044",
-      "kind": "paragraph",
-      "start_line": 54,
-      "end_line": 54,
-      "raw": "Workspace에서 이 프로젝트의 문서를 갱신하는 명령은 다음과 같다.\n"
-    },
-    {
-      "id": "b000045",
-      "kind": "blank",
-      "start_line": 55,
-      "end_line": 55,
-      "raw": "\n"
-    },
-    {
-      "id": "b000046",
       "kind": "fenced_code",
-      "start_line": 56,
-      "end_line": 58,
+      "start_line": 54,
+      "end_line": 56,
       "raw": "```sh\npython3 ../../Engineering/WorkspaceDocumentation/App/workspace_docs.py --workspace ../.. sync --project SDK/iiPaintEngine\n```\n",
       "language": "sh",
       "code": "python3 ../../Engineering/WorkspaceDocumentation/App/workspace_docs.py --workspace ../.. sync --project SDK/iiPaintEngine\n",
       "closed": true
     },
     {
-      "id": "b000047",
+      "id": "b000045",
       "kind": "html",
+      "start_line": 57,
+      "end_line": 57,
+      "raw": "<!-- workspace-docs:agent:end -->\n"
+    },
+    {
+      "id": "b000046",
+      "kind": "blank",
+      "start_line": 58,
+      "end_line": 58,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
       "start_line": 59,
       "end_line": 59,
-      "raw": "<!-- workspace-docs:agent:end -->\n"
+      "raw": "---\n",
+      "id": "b000047"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 60,
+      "end_line": 60,
+      "raw": "수정: Codex (GPT-6) · 2026-12-10 02:17 KST · 병합 충돌과 라이선스 범위 정리\n",
+      "id": "b000048"
+    },
+    {
+      "id": "b000049",
+      "kind": "blank",
+      "start_line": 61,
+      "end_line": 61,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 62,
+      "end_line": 62,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000050"
+    },
+    {
+      "id": "b000051",
+      "kind": "blank",
+      "start_line": 63,
+      "end_line": 63,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 64,
+      "end_line": 64,
+      "raw": "- 변경: Codex | 2026-12-10T02:17:52+09:00 | 병합 충돌과 라이선스 문서 동기화.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-10T02:17:52+09:00 | 병합 충돌과 라이선스 문서 동기화.",
+          "checked": null
+        }
+      ],
+      "id": "b000052"
     }
   ],
   "outline": [
@@ -446,12 +490,20 @@
       "start_line": 35
     },
     {
-      "block_id": "b000040",
+      "block_id": "b000038",
       "parent_id": "b000001",
       "level": 2,
       "title": "문서 구조와 에이전트 탐색",
       "anchor": "문서-구조와-에이전트-탐색",
-      "start_line": 44
+      "start_line": 42
+    },
+    {
+      "block_id": "b000050",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 62
     }
   ],
   "indexes": {
@@ -478,6 +530,13 @@
         "context": "paragraph"
       },
       {
+        "block_id": "b000013",
+        "line": 15,
+        "text": "`Example/FileProvider` 소비자가 담당한다. 제공자가 없거나 실패하면 이전 편집 상태를 보존한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
         "block_id": "b000017",
         "line": 21,
         "text": "참조하지 않는다. 이전 `iiBrushTools` CMake 이름은 설치 호환 별칭으로 유지한다.",
@@ -499,16 +558,51 @@
         "context": "paragraph"
       },
       {
-        "block_id": "b000042",
-        "line": 49,
+        "block_id": "b000027",
+        "line": 31,
+        "text": "NativeDependencyContract와 DependencyBoundary는 언어·프레임워크·계층 경계를 고정한다. NativeBitmapContract는 형식 탐지·왕복·실패 보존을, BitmapPaintSessionContract와 PreviewPixelContract는 즉시 미리보기·확정·취소·이력·시간 분사를 검증한다. 기존 brush/input/document/layer 계약을 유지하고, InstallUpgradeContract는 삭제된 헤더를 제거한 설치본을 별도 C++23 소비자가 링크하여 실행하는지 검증한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000029",
+        "line": 33,
+        "text": "공개 API나 구조체 배치 변경 시 소비자를 재빌드한다. 소스 빌드·설치·실행 증거를 구별하고 실제 펜 및 다른 플랫폼 검증 여부를 명시한다. 기존 작업과 사용자 데이터를 보존한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000035",
+        "line": 39,
+        "text": "제3자와 벤더 코드는 원래 라이선스를 유지한다. 포함한 stb 이미지 코덱은 MIT 라이선스이다. 문서 재편 중에도 그 라이선스와 외부 원본은 보존한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000040",
+        "line": 47,
         "text": "- JSON의 규칙 후보는 검색용 어휘 일치 결과이다. 과거 기록·예제·실패 상태를 현재 지시나 검증 완료로 자동 해석하지 않는다.",
+        "basis": "lexical_match",
+        "context": "list"
+      },
+      {
+        "block_id": "b000040",
+        "line": 48,
+        "text": "- 기존 프로젝트별 규칙, 동결된 증거, 라이선스, 외부 원본, 사용자 데이터와 다른 작업의 변경을 보존한다.",
+        "basis": "lexical_match",
+        "context": "list"
+      },
+      {
+        "block_id": "b000040",
+        "line": 50,
+        "text": "- 문서를 수정하면 JSON 쌍·색인을 함께 갱신하고 검증한다. 기존 소스 변경에 대한 빌드·테스트 규칙은 계속 따른다.",
         "basis": "lexical_match",
         "context": "list"
       }
     ],
     "commands": [
       {
-        "block_id": "b000046",
+        "block_id": "b000044",
         "language": "sh",
         "code": "python3 ../../Engineering/WorkspaceDocumentation/App/workspace_docs.py --workspace ../.. sync --project SDK/iiPaintEngine\n"
       }
@@ -522,17 +616,17 @@
         "line": 37
       },
       {
-        "block_id": "b000042",
+        "block_id": "b000040",
         "label": "docs/agent-index.json",
         "target": "docs/agent-index.json",
         "kind": "relative",
-        "line": 48
+        "line": 46
       }
     ],
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true
