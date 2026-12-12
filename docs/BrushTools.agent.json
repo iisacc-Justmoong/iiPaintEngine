@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/BrushTools.md",
-    "sha256": "c24df24825e9de345c5328a5de63777a225273322889471504ccd7a1c043f419",
-    "bytes": 19989,
-    "line_count": 210,
+    "sha256": "9c2bfd7262e32db68abd49ee88c7306d577f89da1160b859510c082377506b16",
+    "bytes": 20611,
+    "line_count": 216,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -562,21 +562,21 @@
       "id": "b000075",
       "kind": "paragraph",
       "start_line": 171,
-      "end_line": 176,
-      "raw": "100,000점을 한 점씩 발행하는 `PreviewQueueAllocation` 검사는 전체 점 바이트가\n한 번씩 전달되고 `take()`의 신규 할당이 0인지 확인한다. `PreviewQueueContract`는\n소스 읽기 수, 에포크 수명, 실패 후 체크포인트 복구, 100,000점 증분 결과와 지우기·\n테이퍼·사후 보정 완료 결과의 전체 렌더 픽셀 일치를 검사한다.\n`SmoothedTaper`는 정지 이벤트와 끝점 따라잡기가 포함된 획에서 전체 ARGB 타일 골든,\n획 길이, dab 수, 입력점당 생성 호출 1회와 원본 샘플링 전 예산 검사를 확인한다.\n"
+      "end_line": 182,
+      "raw": "100,000점을 한 점씩 발행하는 `PreviewQueueAllocation` 검사는 전체 점 바이트가\n한 번씩 전달되고 `take()`의 신규 할당이 0인지 확인한다. `PreviewQueueContract`는\n소스 읽기 수, 에포크 수명, 실패 후 체크포인트 복구, 100,000점 증분 결과와 지우기·\n테이퍼·사후 보정 완료 결과의 전체 렌더 픽셀 일치를 검사한다.\nWindows 공유 설치본의 소비자 검사는 실행 파일의 할당 계측이 DLL 내부에 전달되지\n않으므로 `PreviewQueueAllocation`을 생략으로 표시한다. 같은 구현의 할당 실패와\n무할당 `take()`는 소스 빌드의 직접 연결 검사로 확인하고, 설치된 DLL의 동작은\n`PreviewQueueContract`가 별도로 확인한다. 정적 설치본에서는 할당 검사도 실행한다.\n설치 소비자 검사의 임시 설치본과 소비자 빌드는 해당 `build/` 안에 생성하며,\nWindows에서는 다른 SDK 설치본보다 이 임시 설치본의 DLL을 먼저 불러온다.\n`SmoothedTaper`는 정지 이벤트와 끝점 따라잡기가 포함된 획에서 전체 ARGB 타일 골든,\n획 길이, dab 수, 입력점당 생성 호출 1회와 원본 샘플링 전 예산 검사를 확인한다.\n"
     },
     {
       "id": "b000076",
       "kind": "blank",
-      "start_line": 177,
-      "end_line": 177,
+      "start_line": 183,
+      "end_line": 183,
       "raw": "\n"
     },
     {
       "id": "b000077",
       "kind": "heading",
-      "start_line": 178,
-      "end_line": 178,
+      "start_line": 184,
+      "end_line": 184,
       "raw": "## 안정화 시상수와 유한 좌표\n",
       "level": 2,
       "title": "안정화 시상수와 유한 좌표"
@@ -584,57 +584,57 @@
     {
       "id": "b000078",
       "kind": "blank",
-      "start_line": 179,
-      "end_line": 179,
+      "start_line": 185,
+      "end_line": 185,
       "raw": "\n"
     },
     {
       "id": "b000079",
       "kind": "paragraph",
-      "start_line": 180,
-      "end_line": 183,
+      "start_line": 186,
+      "end_line": 189,
       "raw": "`Stabilization`의 시상수는 초 단위로 `0.25 × (Stabilization / 100)²`이다. 전체 획과\n증분 미리보기는 시상수를 같은 방식으로 계산한다. 안정화 값이 0이거나 시상수가\n언더플로로 0이 되면 안정화 단계를 건너뛴다. 시상수가 양수이고 입력 시각이 같으면\n내부 점은 직전 준비 점의 위치를 사용한다.\n"
     },
     {
       "id": "b000080",
       "kind": "blank",
-      "start_line": 184,
-      "end_line": 184,
+      "start_line": 190,
+      "end_line": 190,
       "raw": "\n"
     },
     {
       "id": "b000081",
       "kind": "paragraph",
-      "start_line": 185,
-      "end_line": 187,
+      "start_line": 191,
+      "end_line": 193,
       "raw": "안정화와 사후 보정으로 계산한 좌표는 래스터화 전에 유한성을 검사한다. 비유한 좌표는\n`InvalidInput`으로 거부한다. 증분 미리보기의 체크포인트와 타일은 작업이 성공한 뒤에\n갱신한다.\n"
     },
     {
       "id": "b000082",
       "kind": "blank",
-      "start_line": 188,
-      "end_line": 188,
+      "start_line": 194,
+      "end_line": 194,
       "raw": "\n"
     },
     {
       "id": "b000083",
       "kind": "paragraph",
-      "start_line": 189,
-      "end_line": 191,
+      "start_line": 195,
+      "end_line": 197,
       "raw": "`Correction`은 `Stabilization=1e-200`과 같은 시각의 입력에서 모든 위치와 누적 거리가\n유한한지 검사한다. `PreviewQueueContract`는 같은 시각의 입력을 나눠 보낸 뒤 픽셀,\n거리, dab 수가 안정화를 끈 전체 렌더와 일치하는지 검사한다.\n"
     },
     {
       "id": "b000084",
       "kind": "blank",
-      "start_line": 192,
-      "end_line": 192,
+      "start_line": 198,
+      "end_line": 198,
       "raw": "\n"
     },
     {
       "id": "b000085",
       "kind": "heading",
-      "start_line": 193,
-      "end_line": 193,
+      "start_line": 199,
+      "end_line": 199,
       "raw": "## 타일 인덱스와 원본 행 복사\n",
       "level": 2,
       "title": "타일 인덱스와 원본 행 복사"
@@ -642,43 +642,43 @@
     {
       "id": "b000086",
       "kind": "blank",
-      "start_line": 194,
-      "end_line": 194,
+      "start_line": 200,
+      "end_line": 200,
       "raw": "\n"
     },
     {
       "id": "b000087",
       "kind": "paragraph",
-      "start_line": 195,
-      "end_line": 198,
+      "start_line": 201,
+      "end_line": 204,
       "raw": "획의 래스터 샘플은 직전 타일의 주소를 재사용하며, 다른 타일에 도달하면 해시 인덱스를 조회한다.\n샘플이 S개일 때 평균 타일 탐색 비용은 O(S)이고, 반환하는 타일 T개를 기존과 같은 행·열\n순서로 정렬하는 비용은 O(T log T)이다. 미리보기 체크포인트의 타일은 해당 배치의 렌더와\n인덱스 용량 확보가 성공한 뒤 교체한다. 획을 완료하거나 취소하면 체크포인트를 해제한다.\n"
     },
     {
       "id": "b000088",
       "kind": "blank",
-      "start_line": 199,
-      "end_line": 199,
+      "start_line": 205,
+      "end_line": 205,
       "raw": "\n"
     },
     {
       "id": "b000089",
       "kind": "paragraph",
-      "start_line": 200,
-      "end_line": 206,
+      "start_line": 206,
+      "end_line": 212,
       "raw": "전체 획 렌더와 `GesturePreviewRenderer`의 오버로드에 `RenderTarget::CopySourceRow`를\n전달하면 새 타일의 원본을 행 단위로 초기화한다. 콜백은 `RasterSourceSampler`와 같은\n컨텍스트를 받으며 원본 내부의 시작 좌표에서 대상 span 전체에 불변 ARGB를 복사한다.\n원본 경계 밖의 픽셀은 투명하다. 행 콜백을 생략하면 기존 픽셀 콜백으로 타일을 초기화한다.\n습식 브러시가 임의 위치에서 원본 색을 읽을 수 있도록 행 콜백과 함께 `sampleArgb`도 제공한다.\n`renderFrozenGesture`와 `renderFrozenGestureWithPreset`은 동결 원본의 연속 픽셀 구간을 직접 복사하고,\n누락 타일을 기존의 보고 예산과 정렬 순서에 따라 기록한다.\n"
     },
     {
       "id": "b000090",
       "kind": "blank",
-      "start_line": 207,
-      "end_line": 207,
+      "start_line": 213,
+      "end_line": 213,
       "raw": "\n"
     },
     {
       "id": "b000091",
       "kind": "paragraph",
-      "start_line": 208,
-      "end_line": 210,
+      "start_line": 214,
+      "end_line": 216,
       "raw": "`GestureTileAccess`는 클립이 다른 단일·복수 타일 획에서 ARGB 골든, 반환 순서,\n실제 인덱스 조회 횟수 및 행 복사 호출 수를 검사한다. `PreviewQueueContract`와\n`FrozenSource`는 각각 원본 읽기 실패 후 재시도와 누락 구간이 있는 행의 복사를 검증한다.\n"
     }
   ],
@@ -761,7 +761,7 @@
       "level": 2,
       "title": "안정화 시상수와 유한 좌표",
       "anchor": "안정화-시상수와-유한-좌표",
-      "start_line": 178
+      "start_line": 184
     },
     {
       "block_id": "b000085",
@@ -769,7 +769,7 @@
       "level": 2,
       "title": "타일 인덱스와 원본 행 복사",
       "anchor": "타일-인덱스와-원본-행-복사",
-      "start_line": 193
+      "start_line": 199
     }
   ],
   "indexes": {

@@ -14,6 +14,7 @@ foreach(_case Controls Taper Correction Parameters Input Tiles)
         "DYLD_LIBRARY_PATH=unset:;DYLD_FALLBACK_LIBRARY_PATH=unset:;DYLD_FRAMEWORK_PATH=unset:;LD_LIBRARY_PATH=unset:")
 endforeach()
 
+get_target_property(_brush_tools_type iiPaintEngine::BrushTools TYPE)
 foreach(_contract PresetContract PresetAvailability PreviewQueueContract PreviewQueueAllocation FrozenSource)
     add_executable(consumer_${_contract} ../${_contract}Test.cpp)
     target_link_libraries(consumer_${_contract} PRIVATE iiBrushTools::iiBrushTools)
@@ -21,7 +22,13 @@ foreach(_contract PresetContract PresetAvailability PreviewQueueContract Preview
         find_package(Threads REQUIRED)
         target_link_libraries(consumer_${_contract} PRIVATE Threads::Threads)
     endif()
-    add_test(NAME Installed.${_contract} COMMAND consumer_${_contract})
+    if(WIN32 AND _brush_tools_type STREQUAL "SHARED_LIBRARY" AND _contract STREQUAL "PreviewQueueAllocation")
+        add_test(NAME Installed.${_contract} COMMAND "${CMAKE_COMMAND}" -E echo
+            "SKIP: Windows cannot inject executable allocations into the installed shared DLL")
+        set_tests_properties(Installed.${_contract} PROPERTIES SKIP_REGULAR_EXPRESSION "^SKIP:")
+    else()
+        add_test(NAME Installed.${_contract} COMMAND consumer_${_contract})
+    endif()
     set_tests_properties(Installed.${_contract} PROPERTIES ENVIRONMENT_MODIFICATION
         "DYLD_LIBRARY_PATH=unset:;DYLD_FALLBACK_LIBRARY_PATH=unset:;DYLD_FRAMEWORK_PATH=unset:;LD_LIBRARY_PATH=unset:")
 endforeach()
