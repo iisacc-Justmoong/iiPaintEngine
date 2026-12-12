@@ -202,6 +202,20 @@ void memoryBudget()
     check(controls.set(Parameter::Stabilization, 0) && controls.set(Parameter::PostCorrection, 20),
           "memory control setup failed");
 
+    // 표준 라이브러리의 정렬용 추가 할당도 같은 출력 벡터로 따로 측정한다.
+    const auto outputBytes = count * (sizeof(StrokePoint) + sizeof(double));
+    std::size_t expectedRetained = 0;
+    {
+        AllocationProbe baseline;
+        std::vector<StrokePoint> points;
+        std::vector<double> distances;
+        points.reserve(count);
+        distances.reserve(count);
+        check(!baseline.exhausted && baseline.live >= outputBytes && baseline.count == 2,
+              "allocation probe missed the baseline output buffers");
+        expectedRetained = baseline.live;
+    }
+
     std::size_t peak = 0, retained = 0;
     bool complete = false;
     {
@@ -211,9 +225,8 @@ void memoryBudget()
         peak = probe.peak;
         retained = probe.live;
     }
-    const auto outputBytes = count * (sizeof(StrokePoint) + sizeof(double));
     constexpr auto scratchBytesPerPoint = 2 * sizeof(DocumentPoint) + sizeof(double);
-    check(complete && retained == outputBytes && peak >= retained, "allocation probe missed gesture buffers");
+    check(complete && retained == expectedRetained && peak >= retained, "allocation probe missed gesture buffers");
     const auto scratch = peak - retained;
     std::cout << "points=" << count << " retained_bytes=" << retained << " peak_bytes=" << peak
               << " scratch_bytes=" << scratch << '\n';
