@@ -10,11 +10,11 @@
   },
   "source": {
     "path": "docs/BuildLayout.md",
-    "sha256": "20d7d7a7d5298c9c29a4b21a83fcb55498a07439a1b1919696e8092fa959dae7",
-    "bytes": 1109,
-    "line_count": 19,
+    "sha256": "7fd447e5847231b598a5a629443df8597549a56284b3cad02c46f46322cdd107",
+    "bytes": 1411,
+    "line_count": 23,
     "encoding": "utf-8",
-    "language": "en"
+    "language": "ko"
   },
   "document": {
     "title": "Build layout",
@@ -72,6 +72,20 @@
       "start_line": 17,
       "end_line": 19,
       "raw": "A compatibility link under `build/` may temporarily retain a previously staged\npackage while an existing application build references it. Recovered project\ndata is kept separately under the ignored `resources/.recovery/` directory.\n"
+    },
+    {
+      "id": "b000008",
+      "kind": "blank",
+      "start_line": 20,
+      "end_line": 20,
+      "raw": "\n"
+    },
+    {
+      "id": "b000009",
+      "kind": "paragraph",
+      "start_line": 21,
+      "end_line": 23,
+      "raw": "설치 패키지는 현재 `AGENTS.md`를 포함하며 기존 `AGENT.md` 경로도 유지한다.\n소스에 별도 `AGENT.md`가 없으면 현재 `AGENTS.md`의 바이트를 그 경로에 설치한다.\n업그레이드 검사는 두 문서가 각각 선택된 소스와 일치하는지도 확인한다.\n"
     }
   ],
   "outline": [
@@ -100,7 +114,7 @@
   },
   "provenance": {
     "generator": "workspace-docs",
-    "version": "manual-compatible-1",
+    "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true
   }

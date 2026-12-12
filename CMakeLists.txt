@@ -169,7 +169,14 @@ install(FILES docs/RASTER_HISTORY.md DESTINATION ${CMAKE_INSTALL_DATADIR}/iiPain
 install(DIRECTORY docs/ DESTINATION ${CMAKE_INSTALL_DATADIR}/iiPaintEngine/docs
     FILES_MATCHING PATTERN "*.md" PATTERN "*.json" PATTERN "*.iisacc.json" EXCLUDE
     PATTERN ".*.iisacc-preview" EXCLUDE PATTERN ".iisacc-temporary.lock" EXCLUDE)
-install(FILES AGENT.md LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/iiPaintEngine)
+install(FILES AGENTS.md LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/iiPaintEngine)
+# Keep the existing installed entry point even when a fresh source checkout
+# contains only the current AGENTS.md instructions.
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/AGENT.md")
+    install(FILES AGENT.md DESTINATION ${CMAKE_INSTALL_DATADIR}/iiPaintEngine)
+else()
+    install(FILES AGENTS.md DESTINATION ${CMAKE_INSTALL_DATADIR}/iiPaintEngine RENAME AGENT.md)
+endif()
 install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/iiPaintEngine)
 install(FILES third_party/stb/LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/iiPaintEngine/stb)
 install(FILES third_party/stb/provenance.json DESTINATION ${CMAKE_INSTALL_DATADIR}/iiPaintEngine)
