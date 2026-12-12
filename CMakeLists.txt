@@ -257,6 +257,11 @@ if(BUILD_TESTING)
         foreach(_contract PresetContract PresetAvailability PreviewQueueContract PreviewQueueAllocation FrozenSource)
             add_executable(iiPaintEngine${_contract}Tests "tests/BrushTools/${_contract}Test.cpp")
             target_link_libraries(iiPaintEngine${_contract}Tests PRIVATE iiPaintEngine::BrushTools)
+            if(WIN32 AND IIPAINTENGINE_BUILD_SHARED AND _contract STREQUAL "PreviewQueueAllocation")
+                # Windows에서는 실행 파일의 할당 실패 주입이 공유 DLL 내부에 전파되지 않는다.
+                # 같은 구현을 이 검사에 직접 연결하고 DLL의 동작은 PreviewQueueContract가 검사한다.
+                target_sources(iiPaintEngine${_contract}Tests PRIVATE src/iiBrushTools/PreviewQueue.cpp)
+            endif()
             if(_contract STREQUAL "FrozenSource")
                 find_package(Threads REQUIRED)
                 target_link_libraries(iiPaintEngine${_contract}Tests PRIVATE Threads::Threads)
