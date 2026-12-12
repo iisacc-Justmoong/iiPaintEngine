@@ -21,7 +21,7 @@
       "document_id": "urn:iisacc:document:f69301d14f06921c3457ef5bbbe123ee2efb3617d009c4aa379f78902af1e9e7",
       "source": "README.md",
       "agent_json": "docs/Entrypoints/README.agent.json",
-      "source_sha256": "6c93222be8db999b3c58e177a74fd8c4582f15ffe79f2ba9528ccb0b143038e3",
+      "source_sha256": "d9a9694e99e1e8c8ba8408929c1757c85705c83390910e9c119c2fdd45ba7e32",
       "role": "overview"
     },
     {
@@ -201,7 +201,7 @@
     "source_authority": "markdown"
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true
