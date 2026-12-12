@@ -159,7 +159,11 @@ DevicePixelRect united(DevicePixelRect a,DevicePixelRect b)
     const auto right=std::max(a.origin.x+a.width,b.origin.x+b.width),bottom=std::max(a.origin.y+a.height,b.origin.y+b.height);
     return {{x,y},right-x,bottom-y};
 }
-int tileCoordinate(int value) { const auto q=value/64;return value%64<0?q-1:q; }
+int tileCoordinate(int value) {
+    // 음수는 아래쪽 타일로 내림하며 최소 정수의 부호를 직접 바꾸지 않는다.
+    if (value>=0) return value/64;
+    return -1 - (-(value + 1) / 64);
+}
 struct TileStorage { DevicePixelRect bounds;RasterLayer original;StrokeCompositeBuffer pending; };
 
 using TileKey = std::pair<int, int>; // 행, 열

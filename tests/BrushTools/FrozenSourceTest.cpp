@@ -16,6 +16,23 @@ std::uint32_t color(DevicePixelPoint p) {
            ((std::uint32_t(p.y)&255U)<<8) | ((std::uint32_t(p.x)^std::uint32_t(p.y))&255U);
 }
 
+// 음수와 양수 경계의 한 픽셀은 정확히 한 타일에 속한다.
+void tile_boundaries()
+{
+    constexpr std::array positions{-65, -64, -63, -1, 0, 1, 63, 64, 65};
+    const FrozenSourceBuilder::Read read=[](DevicePixelPoint p)->std::optional<std::uint32_t>{return color(p);};
+    for (const auto y : positions) for (const auto x : positions) {
+        auto builder=FrozenSourceBuilder::create({{-128,-128},256,256},1);
+        check(bool(builder),"boundary source setup");
+        const auto captured=builder->add({{x,y},1,1},read);
+        check(captured && *captured==1 && builder->tileCount()==1,"boundary pixel captured multiple tiles");
+        const auto source=builder->freeze();
+        check(source && source->sample({x,y})==color({x,y}),"boundary pixel was not captured");
+        const auto adjacentX=x+64<128?x+64:x-64;
+        check(!source->sample({adjacentX,y}),"adjacent tile was unexpectedly captured");
+    }
+}
+
 // 한 행의 저장된 구간과 양쪽 누락 타일을 함께 읽는다.
 void row_spans()
 {
@@ -340,5 +357,5 @@ void atomic_failure() {
     check(!invalid && invalid.error().code==FrozenSourceErrorCode::InvalidBounds,"invalid bounds accepted");
 }
 }
-int main() {try {row_spans();sparse();atomic_failure();frozen_render();frozen_preset();mixer_discovery();sparse_8k_render();reentrancy();exception_recovery();independent_lifetime();std::cout<<"FROZEN_SOURCE_OK\n";}
+int main() {try {tile_boundaries();row_spans();sparse();atomic_failure();frozen_render();frozen_preset();mixer_discovery();sparse_8k_render();reentrancy();exception_recovery();independent_lifetime();std::cout<<"FROZEN_SOURCE_OK\n";}
             catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}}

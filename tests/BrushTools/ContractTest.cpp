@@ -260,7 +260,8 @@ void tilesTest()
     std::vector<StrokePoint> dense;for(int i=0;i<=128;++i) dense.push_back(point(16+i,40,i/128.));
     check(same(coarse,render(c,Tool::Paint,dense)),"collinear input partitions change raster pixels");
     auto negative=render(c,Tool::Paint,{point(-80,0,0),point(48,0,1)},{{-96,-32,192,96}});
-    check(at(negative,-64,0)!=0 && at(negative,0,0)!=0,"negative tile seam has a gap");
+    for (const int x : {-65,-64,-63,-1,0,1})
+        check(at(negative,x,0)!=0,"negative tile seam has a gap");
     check(coarse.tiles.size()<=6,"small gesture allocates full document tiles");
     RenderTarget target{{0,0,192,96},{nullptr,source,{0,0},192,96}};
     auto erased=render(c,Tool::Eraser,line(),target);

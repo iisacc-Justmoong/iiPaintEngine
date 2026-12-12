@@ -20,7 +20,9 @@ bool valid(DevicePixelRect r,bool allowEmpty=false) noexcept {
            std::int64_t(r.origin.y)+r.height<=limit;
 }
 std::int64_t tileFor(std::int64_t x) noexcept {
-    auto q=x/64; if (x%64<0) --q; return q;
+    // 음수는 아래쪽 타일로 내림하며 최소 정수의 부호를 직접 바꾸지 않는다.
+    if (x>=0) return x/64;
+    return -1 - (-(x + 1) / 64);
 }
 }
 struct FrozenSource::Data { DevicePixelRect bounds; Tiles tiles; };
