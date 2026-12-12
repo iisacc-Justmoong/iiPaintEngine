@@ -4,6 +4,7 @@
 `iiBrushTools` 네임스페이스와 헤더를 유지하며, 설치된 `iiBrushTools::iiBrushTools`
 패키지는 같은 구성요소로 연결된다. 기본 `iiPaintEngine` 대상은 작성 계층에
 의존하지 않는다. `IIPAINTENGINE_BUILD_BRUSH_TOOLS=OFF`이면 이 구성요소는 설치되지 않는다.
+배포 구성은 저장소의 Apache 2.0 `LICENSE`와 이 선택 구성요소의 별도 MIT 표기 파일을 포함한다.
 설정 직렬화는 C 로캘의 소수점과 `double` 왕복 정밀도를 사용한다. 숫자 앞의
 공백과 `+`, 중복 키와 유효하지 않은 값은 거부하고 기존 설정을 보존한다.
 부동소수 `charconv`가 없는 구형 macOS 배포 대상에서도 같은 파일을 읽고 쓴다.
