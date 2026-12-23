@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "AGENT.md",
-    "sha256": "0f3d7353cf4acc496db4f420e6a6f662a90342fbb656fef8100f8d040f7a65d0",
-    "bytes": 7529,
-    "line_count": 57,
+    "sha256": "a90e5a19bb6c588f81c3c0ac5e8b2bf789b845efd585a432616fb32ba9a83d45",
+    "bytes": 7798,
+    "line_count": 64,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -386,6 +386,64 @@
       "start_line": 57,
       "end_line": 57,
       "raw": "<!-- workspace-docs:agent:end -->\n"
+    },
+    {
+      "id": "b000046",
+      "kind": "blank",
+      "start_line": 58,
+      "end_line": 58,
+      "raw": "\n"
+    },
+    {
+      "id": "b000047",
+      "kind": "thematic_break",
+      "start_line": 59,
+      "end_line": 59,
+      "raw": "---\n"
+    },
+    {
+      "id": "b000048",
+      "kind": "paragraph",
+      "start_line": 60,
+      "end_line": 60,
+      "raw": "작성: Codex (GPT-6) · 2026-12-14 15:06 KST · 기존 AGENTS.md 계약을 필수 에이전트 진입 문서로 복원\n"
+    },
+    {
+      "id": "b000049",
+      "kind": "blank",
+      "start_line": 61,
+      "end_line": 61,
+      "raw": "\n"
+    },
+    {
+      "id": "b000050",
+      "kind": "heading",
+      "start_line": 62,
+      "end_line": 62,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록"
+    },
+    {
+      "id": "b000051",
+      "kind": "blank",
+      "start_line": 63,
+      "end_line": 63,
+      "raw": "\n"
+    },
+    {
+      "id": "b000052",
+      "kind": "list",
+      "start_line": 64,
+      "end_line": 64,
+      "raw": "- 작성: Codex | 2026-12-14T15:06:50+09:00 | 색인된 기존 AGENTS.md 계약을 AGENT.md 진입 문서로 복원.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "작성: Codex | 2026-12-14T15:06:50+09:00 | 색인된 기존 AGENTS.md 계약을 AGENT.md 진입 문서로 복원.",
+          "checked": null
+        }
+      ]
     }
   ],
   "outline": [
@@ -428,10 +486,32 @@
       "title": "문서 구조와 에이전트 탐색",
       "anchor": "문서-구조와-에이전트-탐색",
       "start_line": 42
+    },
+    {
+      "block_id": "b000050",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 62
     }
   ],
   "indexes": {
     "directive_candidates": [
+      {
+        "block_id": "b000003",
+        "line": 3,
+        "text": "iiPaintEngine은 C++23 비트맵 파일 페인팅 라이브러리이다. C++ 공개 API는 표준 라이브러리만 사용하며, 내부 이미지 코덱은 MIT 라이선스 stb를 고정 커밋으로 포함하여 C++23 번역 단위에서 컴파일한다. Python 표준 라이브러리로 별도 C ABI를 호출하는 선택형 비트맵 API를 제공한다. Qt, QML, LVRS, iiFileProvider 및 상업용 프레임워크 의존성을 추가하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000007",
+        "line": 7,
+        "text": "입력은 `PointerEvent → 현재 StrokePoint → RasterDabStream → BrushDab → RasterSample → StrokeCompositeBuffer → RasterLayer` 순서로 즉시 픽셀화한다. InputStrokeBuilder는 활성 여부만, RasterDabStream은 직전 점 하나와 거리·시간·방향·난수·스칼라 상태만 가진다. 좌표 목록, 전체 궤적, 벡터·텍스트 레이어, 미래 위치, 입력 replay는 생성하지 않는다. 외부 텍스트·SVG·도형은 엔진 진입 전에 픽셀로 변환한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
       {
         "block_id": "b000009",
         "line": 9,
@@ -440,9 +520,30 @@
         "context": "paragraph"
       },
       {
-        "block_id": "b000013",
-        "line": 15,
-        "text": "`Example/FileProvider` 소비자가 담당한다. 제공자가 없거나 실패하면 이전 편집 상태를 보존한다.",
+        "block_id": "b000011",
+        "line": 11,
+        "text": "앱은 화면, 입력 수집, 좌표 변환, 시계와 이벤트 정책을 담당한다. 시간 분사는 앱이 advanceTime에 단조 증가하는 초를 전달하여 처리한다. 엔진은 타이머나 입력 좌표 queue를 소유하지 않는다. 파일 교체·clear·undo/redo·취소는 미완성 입력을 정리한다. BitmapFile은 실제 파일 경로, 감지 형식, ARGB32 픽셀, 수정 상태를 소유한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000017",
+        "line": 21,
+        "text": "참조하지 않는다. 이전 `iiBrushTools` CMake 이름은 설치 호환 별칭으로 유지한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000019",
+        "line": 23,
+        "text": "Application은 BitmapFile/Input/Document/Layer/Brush/Stroke/Render/History 및 기타 작업 모듈을 조합한다. 하위 모듈은 Application을 참조하지 않는다. Core는 표준 타입만 사용한다. Brush는 Stroke를 참조하지 않는다. Input은 현재 StrokePoint 하나를 방출한다. Document의 내용은 Layer/DrawingSurface 픽셀이다. Render cache는 픽셀 tile과 stamp atlas만 가진다. 순환 의존성과 상향 참조를 금한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000021",
+        "line": 25,
+        "text": "`iiPaintEngine::C`와 Python API는 Application 바깥의 선택형 어댑터이다. C++ 엔진은 이 어댑터나 Python을 참조하지 않는다. 파일 바이트는 메모리에서 주고받으며 실제 경로의 읽기와 쓰기는 호출자가 담당한다. 현재 범위와 수명·오류 계약은 docs/PAINT_ENGINE_HARDENING.md에 따른다.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
@@ -454,25 +555,25 @@
         "context": "paragraph"
       },
       {
-        "block_id": "b000033",
-        "line": 37,
-        "text": "NativeDependencyContract와 DependencyBoundary는 언어·프레임워크·계층 경계를 고정한다. NativeBitmapContract는 형식 탐지·왕복·실패 보존을, BitmapPaintSessionContract와 PreviewPixelContract는 즉시 픽셀 쓰기·자동 저장·취소·이력·시간 분사를 검증한다. 기존 brush/input/document/layer 계약을 유지하고, InstallUpgradeContract는 삭제된 헤더를 제거한 설치본을 별도 C++23 소비자가 링크하여 실행하는지 검증한다.",
-        "basis": "lexical_match",
-        "context": "paragraph"
-      },
-      {
-        "block_id": "b000035",
-        "line": 39,
-        "text": "공개 API나 구조체 배치 변경 시 소비자를 재빌드한다. 소스 빌드·설치·실행 증거를 구별하고 실제 펜 및 다른 플랫폼 검증 여부를 명시한다. 기존 작업과 사용자 데이터를 보존한다.",
+        "block_id": "b000029",
+        "line": 33,
+        "text": "모든 소스 변경에는 문서와 테스트 갱신이 따른다. 빌드 디렉터리는 build/이다. iiSDKBuilder의 `--project-build-directory`를 사용하고 변경 뒤 전체 빌드와 CTest를 수행한다. 엔진과 C ABI는 C++23으로 빌드하며 Python 표준 라이브러리 어댑터와 해당 계약 테스트를 함께 유지한다. CMake는 빌드 메타데이터이다. 미래 요구를 예측한 추상화·입력 replay 모델을 추가하지 않는다.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000040",
-        "line": 48,
-        "text": "- 기존 프로젝트별 규칙, 동결된 증거, 라이선스, 외부 원본, 사용자 데이터와 다른 작업의 변경을 보존한다.",
+        "line": 47,
+        "text": "- JSON의 규칙 후보는 검색용 어휘 일치 결과이다. 과거 기록·예제·실패 상태를 현재 지시나 검증 완료로 자동 해석하지 않는다.",
         "basis": "lexical_match",
         "context": "list"
+      },
+      {
+        "block_id": "b000048",
+        "line": 60,
+        "text": "작성: Codex (GPT-6) · 2026-12-14 15:06 KST · 기존 AGENTS.md 계약을 필수 에이전트 진입 문서로 복원",
+        "basis": "lexical_match",
+        "context": "paragraph"
       }
     ],
     "commands": [
@@ -495,7 +596,7 @@
   },
   "provenance": {
     "generator": "workspace-docs",
-    "version": "manual-compatible-1",
+    "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true
   }

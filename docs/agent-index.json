@@ -13,14 +13,14 @@
     {
       "document_id": "urn:iisacc:document:2db40cab51a84cc1895cc7b78b80185b5b766c242df66dfcdf25fab383c3f934",
       "source": "AGENT.md",
-      "agent_json": "docs/Entrypoints/AGENT.agent.json",
-      "source_sha256": "0f3d7353cf4acc496db4f420e6a6f662a90342fbb656fef8100f8d040f7a65d0",
+      "agent_json": "docs/entrypoints/AGENT.agent.json",
+      "source_sha256": "a90e5a19bb6c588f81c3c0ac5e8b2bf789b845efd585a432616fb32ba9a83d45",
       "role": "instructions"
     },
     {
       "document_id": "urn:iisacc:document:f69301d14f06921c3457ef5bbbe123ee2efb3617d009c4aa379f78902af1e9e7",
       "source": "README.md",
-      "agent_json": "docs/Entrypoints/README.agent.json",
+      "agent_json": "docs/entrypoints/README.agent.json",
       "source_sha256": "d9a9694e99e1e8c8ba8408929c1757c85705c83390910e9c119c2fdd45ba7e32",
       "role": "overview"
     },
