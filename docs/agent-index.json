@@ -56,14 +56,14 @@
       "document_id": "urn:iisacc:document:dbc67197af90b412a47fcd374b22b498b2f78a0f6ef263645f038b823b84b9ca",
       "source": "docs/BrushTools.md",
       "agent_json": "docs/BrushTools.agent.json",
-      "source_sha256": "8bc752a06b3f7c86b2d6ff07a0e4869737978105657670f6be427951f13d1ed0",
+      "source_sha256": "9c2bfd7262e32db68abd49ee88c7306d577f89da1160b859510c082377506b16",
       "role": "guide"
     },
     {
       "document_id": "urn:iisacc:document:2ddf208bf1271be3423e03f27c05186bab9c2bfc681f1bba9333616b6777f7fd",
       "source": "docs/BuildLayout.md",
       "agent_json": "docs/BuildLayout.agent.json",
-      "source_sha256": "20d7d7a7d5298c9c29a4b21a83fcb55498a07439a1b1919696e8092fa959dae7",
+      "source_sha256": "7fd447e5847231b598a5a629443df8597549a56284b3cad02c46f46322cdd107",
       "role": "guide"
     },
     {

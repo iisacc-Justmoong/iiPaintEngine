@@ -13,6 +13,10 @@ int main()
         || config.find("iiSDKCore")!=std::string::npos
         || config.find("find_dependency(Qt")!=std::string::npos) return 2;
     if(!std::filesystem::exists(root/"third_party/stb/LICENSE")) return 3;
-    if(read(root/"LICENSE").find("MIT License")==std::string::npos) return 4;
+    const auto license=read(root/"LICENSE");
+    if(license.find("Apache License")==std::string::npos ||
+       license.find("Version 2.0")==std::string::npos) return 4;
+    if(read(root/"docs/BrushTools-LICENSE.txt").find("MIT License")==std::string::npos ||
+       cmake.find("install(FILES docs/BrushTools-LICENSE.txt")==std::string::npos) return 5;
     return 0;
 }
